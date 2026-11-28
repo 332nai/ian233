@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/eat/pro.js"></script>
+<title>Pro · 悉尼吃喝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--sub:#7a7772;--red:#d6342a;--gold:#e0a63a;--zh:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ef;color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100dvh}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{max-width:560px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.bk{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 4px 14px -8px rgba(0,0,0,.3)}
+.logo{font:900 18px var(--zh)}.logo i{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:8px}
+main{max-width:560px;margin:0 auto;padding:6px 18px 40px}
+.hero{background:#141414;color:#fff;border-radius:28px;padding:28px 22px 24px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hero:before{content:'';position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(224,166,58,.55),transparent 70%)}
+.tag{display:inline-block;font:800 11px/1 var(--sans);letter-spacing:.14em;padding:6px 9px;border-radius:8px;background:linear-gradient(135deg,#f6d27a,#e0a63a);color:#3a2a06;position:relative}
+.hero h1{margin:14px 0 6px;font:900 30px/1.3 var(--zh);position:relative}
+.hero h1 em{font-style:normal;color:#f6d27a}
+.hero p{margin:0;color:rgba(255,255,255,.66);position:relative}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;position:relative}
+.cmp div{background:rgba(255,255,255,.07);border-radius:16px;padding:14px}
+.cmp div.p{background:rgba(246,210,122,.14);outline:1px solid rgba(246,210,122,.45)}
+.cmp b{display:block;font:900 26px/1.2 var(--zh)}.cmp div.p b{color:#f6d27a}.cmp span{font-size:12.5px;color:rgba(255,255,255,.6)}
+ul.ft{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+ul.ft li{background:#fff;border-radius:16px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 20px -16px rgba(60,40,20,.35)}
+ul.ft li i{flex:none;width:26px;height:26px;border-radius:9px;background:#fdeee0;color:#a56a0c;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+ul.ft b{display:block;font-weight:600}ul.ft small{color:var(--sub);font-size:13px}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;margin-top:22px;border-radius:18px;background:var(--red);color:#fff;font:700 17px var(--sans);box-shadow:0 16px 30px -16px rgba(214,52,42,.8)}
+.buy small{font-weight:500;opacity:.8;font-size:13px}
+.note{text-align:center;color:var(--sub);font-size:12.5px;margin-top:8px}
+.code{margin-top:26px;background:#fff;border-radius:20px;padding:18px}
+.code h3{margin:0 0 4px;font:700 16px var(--zh)}.code p{margin:0;color:var(--sub);font-size:13px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row input{flex:1;min-width:0;border:0;background:#f3efe8;border-radius:12px;padding:12px 14px;font:600 16px var(--sans);letter-spacing:.06em;text-transform:uppercase;outline:none}
+.row input:focus{box-shadow:0 0 0 3px rgba(214,52,42,.18)}
+.row button{flex:none;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
+.row button:disabled{opacity:.4}
+.msg{margin-top:10px;font-size:13px;min-height:1.4em}.msg.err{color:var(--red)}.msg.ok{color:#1f7a4d}
+.done{background:#fff;border-radius:28px;padding:30px 22px;text-align:center;box-shadow:0 20px 50px -30px rgba(60,40,20,.5)}
+.done .tag{margin-bottom:12px}.done h1{margin:0 0 6px;font:900 28px/1.3 var(--zh)}.done p{margin:0;color:var(--sub)}
+.big{margin:20px auto 6px;display:inline-flex;align-items:center;gap:10px;background:#f6f1e7;border-radius:14px;padding:12px 16px;font:700 22px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+.big button{font:600 13px var(--sans);letter-spacing:0;color:#a56a0c;padding:4px 6px}
+.done .go{display:flex;align-items:center;justify-content:center;height:52px;margin-top:22px;border-radius:16px;background:var(--ink);color:#fff;font-weight:600}
+.done .lo{margin-top:14px;font-size:13px;color:var(--sub);text-decoration:underline}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid #eadfcc;border-top-color:var(--gold);animation:sp 1s linear infinite;margin:10px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header><a class="bk" href="/eat/" aria-label="返回首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></a><a class="logo" href="/eat/"><i></i>悉尼吃喝</a></header>
+<main id="app"></main>
+<script>
+/* Stripe Payment Link for A$1.99. Its "after payment" redirect must be
+   https://ian233.com/eat/pro/?session_id={CHECKOUT_SESSION_ID} */
+const PAY_URL='';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ERR={invalid:'这个解锁码不对，检查一下有没有输错。',revoked:'这个解锁码已经停用。',devices:'这个解锁码已经在 3 台设备上用过了。换设备请联系站长。',storage:'浏览器存储空间不够，换个浏览器试试。',empty:'先输入解锁码。',net:'连不上服务器，检查一下网络再试。',failed:'服务器出错了，稍后再试。'};
+function done(code,count,fresh){
+  $('#app').innerHTML=`<div class="done"><span class="tag">PRO</span><h1>${fresh?'解锁成功':'已解锁 Pro'}</h1><p>这台设备可以看全部 ${count||''} 家店。</p>
+   <div class="big"><span id="cd">${esc(code)}</span><button id="cp">复制</button></div>
+   <p style="font-size:13px">这是你的解锁码，换手机或电脑时输入它就能解锁，最多 3 台设备。建议截图保存。</p>
+   <a class="go" href="/eat/">开始看全部餐厅</a><button class="lo" id="lo">在这台设备上退出 Pro</button></div>`;
+  $('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{$('#cp').textContent='已复制'})};
+  $('#lo').onclick=()=>{EatPro.logout();location.replace('/eat/pro/')};
+}
+function sell(m){
+  const total=m.total||'全部',free=m.free||100;
+  $('#app').innerHTML=`<section class="hero"><span class="tag">PRO</span><h1>解锁全部 <em>${total}</em> 家</h1><p>老杨在悉尼吃过、写过点评的每一家店。</p>
+    <div class="cmp"><div><b>${free}</b><span>免费版：最新的 ${free} 家</span></div><div class="p"><b>${total}</b><span>Pro：全部店，以后新加的也有</span></div></div></section>
+   <ul class="ft">
+    <li><i>1</i><div><b>地图、全部、随便、划掉都用全部的店</b><small>五星老店、各区宝藏小馆都在里面</small></div></li>
+    <li><i>2</i><div><b>饭搭子在全部店里帮你挑</b><small>问得越具体越准，不再只从最新 100 家里选</small></div></li>
+    <li><i>3</i><div><b>一次付费，长期有效</b><small>一个解锁码最多 3 台设备</small></div></li>
+   </ul>
+   ${PAY_URL?`<a class="buy" href="${PAY_URL}">A$1.99 解锁 <small>Apple Pay、信用卡</small></a><div class="note">通过 Stripe 安全付款</div>`:`<div class="buy" style="opacity:.5">付款即将开通</div>`}
+   <div class="code"><h3>已经有解锁码？</h3><p>付款后拿到的码，形如 EAT-XXXX-XXXX</p>
+    <form class="row" id="uf"><input id="cv" placeholder="EAT-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="ub">解锁</button></form><div class="msg" id="um"></div></div>`;
+  $('#uf').onsubmit=async e=>{e.preventDefault();const b=$('#ub'),m=$('#um');b.disabled=true;m.className='msg';m.textContent='正在下载全部餐厅…';
+    const r=await EatPro.unlock($('#cv').value);b.disabled=false;
+    if(r.ok){done($('#cv').value.trim().toUpperCase(),r.count,true);return}
+    m.className='msg err';m.textContent=ERR[r.error]||ERR.net};
+}
+(async function(){
+  const sid=new URLSearchParams(location.search).get('session_id');
+  if(sid){
+    $('#app').innerHTML='<div class="done"><span class="tag">PRO</span><h1>正在确认付款</h1><div class="spin"></div><p>几秒钟就好，不要关闭页面。</p></div>';
+    let r=null;for(let k=0;k<4;k++){r=await EatPro.claim(sid);if(r.code||r.error!=='unpaid')break;await new Promise(z=>setTimeout(z,2500))}
+    if(r&&r.code){const u=await EatPro.unlock(r.code);history.replaceState(null,'','/eat/pro/');
+      if(u.ok)return done(r.code,u.count,true);
+      $('#app').innerHTML=`<div class="done"><h1>付款成功</h1><p>你的解锁码是</p><div class="big">${esc(r.code)}</div><p>${esc(ERR[u.error]||ERR.net)} 稍后在本页输入解锁码即可。</p><a class="go" href="/eat/pro/">好的</a></div>`;return}
+    $('#app').innerHTML=`<div class="done"><h1>没能确认付款</h1><p>${r&&r.error==='unpaid'?'付款还没完成，稍等一会儿刷新本页。':'如果已经扣款，请截图付款记录联系站长，我们会把解锁码发给你。'}</p><a class="go" href="/eat/pro/">返回</a></div>`;return;
+  }
+  if(EatPro.isPro)return done(EatPro.code,EatPro.count,false);
+  sell(await EatPro.meta());
+})();
+</script>
+</body>
+</html>

@@ -27,11 +27,17 @@ type Row = { rid: number; place_id: string | null; lat: number | null; lon: numb
 
 // ---------- data and table ----------
 let DATA: R[] = [], dataAt = 0;
+const PRO_FN = Deno.env.get("PRO_FN") ?? `${SB_URL}/functions/v1/pro`;
 async function data() {
   if (!DATA.length || Date.now() - dataAt > 3600_000) {
-    const r = await fetch(DATA_URL, { headers: { "cache-control": "no-cache" } });
-    if (!r.ok) throw new Error("data " + r.status);
-    DATA = await r.json(); dataAt = Date.now();
+    // every place, from the "pro" function (private repo); the public free list is the fallback
+    let rows: R[] | null = null;
+    try {
+      const r = await fetch(PRO_FN, { method: "POST", headers: { authorization: "Bearer " + SB_SVC, "content-type": "application/json" }, body: JSON.stringify({ op: "full" }) });
+      if (r.ok) rows = (await r.json()).rows;
+    } catch { /* fall back */ }
+    if (!rows) { const r = await fetch(DATA_URL, { headers: { "cache-control": "no-cache" } }); if (!r.ok) throw new Error("data " + r.status); rows = await r.json(); }
+    DATA = rows!; dataAt = Date.now();
   }
   return DATA;
 }
