@@ -1,4 +1,4 @@
-/* 悉尼吃喝 专业版: remembers on this device whether the signed in account is subscribed (the /eat/pro/ page
+/* 悉尼吃喝 内行 Insider: remembers on this device whether the signed in account is subscribed (the /eat/pro/ page
    sets it), and draws the upgrade card. All content is open to everyone for now. */
 window.EatPro=(function(){
 let st=null;try{st=JSON.parse(localStorage.getItem('eat-pro')||'null')}catch(e){}
@@ -15,6 +15,6 @@ return {
   save(v){try{localStorage.setItem('eat-pro',JSON.stringify({pro:!!v.pro,until:v.until||null,at:Date.now()}))}catch(e){}},
   clear(){try{localStorage.removeItem('eat-pro')}catch(e){}},
   /* upgrade card; empty on a subscribed device */
-  teaser(){return isPro?'':`<a class="pro-t" href="/eat/pro/"><span class="pro-k">PRO</span><span class="pro-x"><b>升级专业版，解锁悉尼 <i>1000+</i> 家店的全部内容</b><small>AI 饭搭子 · 口味推荐 · 新店雷达 · A$0.99/月</small></span><span class="pro-g">升级 →</span></a>`},
+  teaser(){return isPro?'':`<a class="pro-t" href="/eat/pro/"><span class="pro-k">INSIDER</span><span class="pro-x"><b>升级内行 Insider</b><small><i>1000+</i> 家店 · AI 饭搭子 · 活动日历 · A$0.99/月</small></span><span class="pro-g">升级 →</span></a>`},
 };
 })();
