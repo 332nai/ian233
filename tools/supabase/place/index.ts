@@ -1,4 +1,4 @@
-// 悉尼吃喝 Google 地点：Supabase Edge Function "place"
+// 悉尼小报 Google 地点：Supabase Edge Function "place"
 // Deploy: Edge Functions > Deploy a new function > Via Editor, name it "place", paste this file,
 // then turn OFF "Enforce JWT verification" for it (the site calls it with the public key only).
 // Secrets: GOOGLE_PLACES_KEY (required). SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>悉尼吃喝地图</title>
+<title>地图 · 悉尼小报</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700;6..72,800&family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#141414;--sub:#6b6b6b;--line:#141414;--hair:#dcdcdc;--red:#b42a1f;
@@ -925,7 +925,7 @@ html body .ctrl{top:118px;right:14px;border:0;box-shadow:0 10px 30px -14px rgba(
 <script src="/eat/pro.js"></script>
 </head>
 <body>
-<header><div class="hd"><button class="mb" id="mb" aria-label="menu"><i></i><i></i></button><a class="logo" href="/eat/"><i></i><span id="h1"><span>悉尼<i>吃喝</i></span></span></a><nav class="nav dnav" id="dnav"></nav><div class="hr"><button class="bk" id="rand">随便</button></div></div><button id="menu" hidden></button></header><div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>吃喝</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a><a data-v="map" href="#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="spin" href="#spin" data-zh="转一转|" data-en="Spin|"><b>转一转</b></a><a data-v="brawl" href="#brawl" data-zh="大乱斗|" data-en="Brawl|"><b>大乱斗</b></a><a class="g2" data-v="cut" data-x="1" href="/eat/cut/" data-zh="划掉|" data-en="Strike out|"><b>划掉</b></a></nav><div class="dr-f"><span></span><button id="lang" class="lk">EN</button></div></aside></div>
+<header><div class="hd"><button class="mb" id="mb" aria-label="menu"><i></i><i></i></button><a class="logo" href="/eat/"><i></i><span id="h1"><span>悉尼<i>小报</i></span></span></a><nav class="nav dnav" id="dnav"></nav><div class="hr"><button class="bk" id="rand">随便</button></div></div><button id="menu" hidden></button></header><div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a><a data-v="map" href="#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="spin" href="#spin" data-zh="转一转|" data-en="Spin|"><b>转一转</b></a><a data-v="brawl" href="#brawl" data-zh="大乱斗|" data-en="Brawl|"><b>大乱斗</b></a><a class="g2" data-v="cut" data-x="1" href="/eat/cut/" data-zh="划掉|" data-en="Strike out|"><b>划掉</b></a></nav><div class="dr-f"><span></span><button id="lang" class="lk">EN</button></div></aside></div>
 
 <div class="filters">
   <div class="row" id="cats"></div>
@@ -984,7 +984,7 @@ html body .ctrl{top:118px;right:14px;border:0;box-shadow:0 10px 30px -14px rgba(
 <div id="swMatch"></div>
 <div id="xspin" class="xv"></div><div id="xbrawl" class="xv"></div><div id="brawl"><div class="br-in" id="brIn"></div></div>
 <canvas id="fx"></canvas>
-<div id="navMask"></div><nav id="nav"><div class="nav-h">悉尼<i>吃喝</i></div><div class="tabs"><button id="tHome">首 页</button><button id="tMap" class="on">地 图</button><button id="tList">食 单</button><button id="tSpin">转一转</button><button id="tSwipe">刷一刷</button><button id="tBrawl">大乱斗</button><button id="tParty">饭局</button></div></nav>
+<div id="navMask"></div><nav id="nav"><div class="nav-h">悉尼<i>小报</i></div><div class="tabs"><button id="tHome">首 页</button><button id="tMap" class="on">地 图</button><button id="tList">食 单</button><button id="tSpin">转一转</button><button id="tSwipe">刷一刷</button><button id="tBrawl">大乱斗</button><button id="tParty">饭局</button></div></nav>
 <div id="fmask"></div><div id="fsheet"></div><button id="toMap" class="pill"></button>
 <div id="mask"></div>
 <div id="sheet"><div class="grab"></div><button class="x" id="close">关闭</button><div id="sc"></div></div>
@@ -993,10 +993,10 @@ const D=[{"id": 553, "n": "行运烧腊", "a": "Castle Mall（Castle Hill）", "
 let LANG='zh';try{const s=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(s==='en'||s==='zh')LANG=s}catch(e){}
 const TX={zh:{pall:'全部价位',pb:{a:'$30以内',b:'$30至60',c:'$60至120',d:'$120以上'},all:'全部',home:'全图',map:'地 图',list:'食 单',ph:'搜索店名、区域或菜',note:'示意地图：位置按区域近似标注。双指缩放，点圆点看介绍。',pp:'人均 $',ppx:'人均约 $',rec:'推荐：',gm:'在 Google 地图打开',cnt:n=>n+' 家',close:'关闭',inview:n=>`地图范围内 ${n} 家`,spin:'转一转',spT:'我要吃什么',ledIdle:'拉下摇杆 开转',ledSpin:'转动中 · 转动中 · 转动中',ledNone:'没有匹配的店',rg2:'区域',ct2:'菜系',rt2:'星级',lock:'锁 定',locked:'已锁定',pull:'开 转',again:'再转一次',detail:'看详情',onmap:'在地图上看',none:'这个组合没有店，解锁一格再试试。',pick:'今晚就吃这家',hint:'拖动或缩放地图，列表会跟着变化',shuf:'换一批',empty:'这一片没有符合条件的店，试试缩小地图',sw:'EN',
   rt:{'5':'五星','4':'四星','3':'三星','2':'两星',X:'一星'},ct:{zh:'中餐',jp:'日料',kr:'韩餐',west:'西餐',asia:'异国风味',cafe:'咖啡Brunch',bake:'烘焙甜品',bar:'酒吧'},
-  rg:['全图','市区CBD','东区海湾','北岸','Eastwood/Epping','Rhodes/Ryde','Burwood/Lidcombe','山区Hills','Lidcombe/Parramatta','南区'],h1:'悉尼<i>吃喝</i>',title:'悉尼吃喝'},
+  rg:['全图','市区CBD','东区海湾','北岸','Eastwood/Epping','Rhodes/Ryde','Burwood/Lidcombe','山区Hills','Lidcombe/Parramatta','南区'],h1:'悉尼<i>小报</i>',title:'悉尼小报'},
  en:{pall:'Any price',pb:{a:'Up to $30',b:'$30 to 60',c:'$60 to 120',d:'$120+'},all:'All',home:'All',map:'MAP',list:'LIST',ph:'Search name, suburb or dish',note:'Schematic map: locations are approximate by suburb. Pinch to zoom, tap a dot to read more.',pp:'$',ppx:'About $',rec:'Order: ',gm:'Open in Google Maps',cnt:n=>n+(n===1?' place':' places'),close:'Close',inview:n=>`${n} ${n===1?'place':'places'} in this map view`,spin:'SPIN',spT:'What should I eat?',ledIdle:'PULL TO PLAY',ledSpin:'SPINNING · SPINNING · SPINNING',ledNone:'NO MATCH',rg2:'AREA',ct2:'CUISINE',rt2:'RATING',lock:'HOLD',locked:'HELD',pull:'SPIN',again:'Spin again',detail:'Details',onmap:'Show on map',none:'Nothing matches this combo. Unlock a reel and try again.',pick:'TONIGHT YOU EAT HERE',hint:'Pan or zoom the map to update the list',shuf:'Shuffle',empty:'Nothing here matches. Try zooming out.',sw:'中文',
   rt:{'5':'5 stars','4':'4 stars','3':'3 stars','2':'2 stars',X:'1 star'},ct:{zh:'Chinese',jp:'Japanese',kr:'Korean',west:'Western',asia:'World',cafe:'Café & brunch',bake:'Bakery & sweets',bar:'Bars'},
-  rg:['All','CBD','Eastern bays','North Shore','Eastwood/Epping','Rhodes/Ryde','Burwood/Lidcombe','The Hills','Lidcombe/Parramatta','South'],h1:'Sydney <i>Eats</i>',title:'Sydney Eats'}};
+  rg:['All','CBD','Eastern bays','North Shore','Eastwood/Epping','Rhodes/Ryde','Burwood/Lidcombe','The Hills','Lidcombe/Parramatta','South'],h1:'Sydney <i>Bulletin</i>',title:'Sydney Bulletin'}};
 const T=()=>TX[LANG];
 const F={n:d=>LANG==='en'?d.ne:d.n,a:d=>LANG==='en'?d.ae:d.a,t:d=>LANG==='en'?d.te:d.t,d:d=>LANG==='en'?d.de:d.d,i:d=>LANG==='en'?d.ie:d.i};
 const RT=new Proxy({},{get:(o,k)=>T().rt[k]}), RO=['5','4','3','2','X'];

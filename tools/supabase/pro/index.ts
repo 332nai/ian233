@@ -1,4 +1,4 @@
-// 悉尼吃喝 专业版: Supabase Edge Function "pro"
+// 悉尼小报 专业版: Supabase Edge Function "pro"
 // Deploy: Edge Functions > Deploy a new function > Via Editor, name it "pro", paste this file,
 // then turn OFF "Enforce JWT verification" for it (it checks the user's login itself).
 // Secret (Edge Functions > Secrets): STRIPE_SECRET_KEY, a Stripe restricted key with

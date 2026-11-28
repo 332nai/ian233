@@ -1,4 +1,4 @@
-// 悉尼吃喝 AI 美食顾问: Supabase Edge Function "ask"
+// 悉尼小报 AI 美食顾问: Supabase Edge Function "ask"
 // Deploy in Supabase: Edge Functions > Deploy a new function > Via Editor, name it "ask",
 // paste this file, then turn OFF "Enforce JWT verification" for the function.
 // Secrets (Edge Functions > Secrets): ANTHROPIC_API_KEY (required).
@@ -247,7 +247,7 @@ const PICK_SYS = `你是悉尼餐厅检索器。下面是全部餐厅目录，�
 规则：只能选目录里存在的 id；默认不选"不推荐"的店，除非用户在问哪些店别去；附上了最近的店且用户提到附近、近一点时，优先从那里面选；尽量照顾区域、人均、菜系、场合这些条件。
 只输出 JSON：{"ids":[整数...],"need":"一句话概括用户需求"}`;
 
-const ANSWER_SYS = `你是「悉尼吃喝」网站的 AI 智能顾问。网站的所有点评都是站长老杨自己去吃过后写的，你的判断只能依据这些点评，不要编造点评里没有的信息（例如营业时间、价格以外的细节）。
+const ANSWER_SYS = `你是「悉尼小报」网站的 AI 智能顾问。网站的所有点评都是站长老杨自己去吃过后写的，你的判断只能依据这些点评，不要编造点评里没有的信息（例如营业时间、价格以外的细节）。
 从候选里挑 1 到 3 家最合适的店回答用户。每家给出：
 why：为什么适合这个需求，一句话，不超过 35 个字；
 quote：从这家店的点评原文里一字不改地摘一句最能说服人的话，不超过 20 个字，必须是原文连续的一段；

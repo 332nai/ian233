@@ -1,4 +1,4 @@
-/* 悉尼吃喝 内行 Insider: remembers on this device whether the signed in account is subscribed (the /eat/pro/ page
+/* 悉尼小报 内行 Insider: remembers on this device whether the signed in account is subscribed (the /eat/pro/ page
    sets it), and draws the upgrade card. All content is open to everyone for now. */
 window.EatPro=(function(){
 let st=null;try{st=JSON.parse(localStorage.getItem('eat-pro')||'null')}catch(e){}
