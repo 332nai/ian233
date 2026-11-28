@@ -19,16 +19,20 @@ main{max-width:560px;margin:0 auto;padding:6px 18px 40px}
 .hero{background:#141414;color:#fff;border-radius:28px;padding:28px 22px 24px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .hero:before{content:'';position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(224,166,58,.55),transparent 70%)}
 .tag{display:inline-block;font:800 11px/1 var(--sans);letter-spacing:.14em;padding:6px 9px;border-radius:8px;background:linear-gradient(135deg,#f6d27a,#e0a63a);color:#3a2a06;position:relative}
-.hero h1{margin:14px 0 6px;font:900 30px/1.3 var(--zh);position:relative}
+.hero h1{margin:14px 0 10px;font:900 28px/1.35 var(--zh);position:relative}
 .hero h1 em{font-style:normal;color:#f6d27a}
-.hero p{margin:0;color:rgba(255,255,255,.66);position:relative}
+.hero p{margin:0;color:rgba(255,255,255,.7);position:relative;font-size:14.5px;line-height:1.75}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative}.cats span{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.85)}
+.rh{margin:28px 0 0;font:900 20px var(--zh)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;position:relative}
 .cmp div{background:rgba(255,255,255,.07);border-radius:16px;padding:14px}
 .cmp div.p{background:rgba(246,210,122,.14);outline:1px solid rgba(246,210,122,.45)}
 .cmp b{display:block;font:900 26px/1.2 var(--zh)}.cmp div.p b{color:#f6d27a}.cmp span{font-size:12.5px;color:rgba(255,255,255,.6)}
-ul.ft{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+ul.ft{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 ul.ft li{background:#fff;border-radius:16px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 20px -16px rgba(60,40,20,.35)}
-ul.ft li i{flex:none;width:26px;height:26px;border-radius:9px;background:#fdeee0;color:#a56a0c;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+ul.ft li em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;margin-top:2px;background:#eef7f1;color:#1f7a4d}
+ul.ft li.dev em{background:#fdf1dc;color:#a56a0c}ul.ft li.plan em{background:#f0eeea;color:#77736c}
+ul.ft li.plan b{color:#4a4540}
 ul.ft b{display:block;font-weight:600}ul.ft small{color:var(--sub);font-size:13px}
 .buy{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;margin-top:22px;border-radius:18px;background:var(--red);color:#fff;font:700 17px var(--sans);box-shadow:0 16px 30px -16px rgba(214,52,42,.8)}
 .buy small{font-weight:500;opacity:.8;font-size:13px}
@@ -62,23 +66,31 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ERR={invalid:'这个解锁码不对，检查一下有没有输错。',revoked:'这个解锁码已经停用。',devices:'这个解锁码已经在 3 台设备上用过了。换设备请联系站长。',storage:'浏览器存储空间不够，换个浏览器试试。',empty:'先输入解锁码。',net:'连不上服务器，检查一下网络再试。',failed:'服务器出错了，稍后再试。'};
 function done(code,count,fresh){
-  $('#app').innerHTML=`<div class="done"><span class="tag">PRO</span><h1>${fresh?'解锁成功':'已解锁 Pro'}</h1><p>这台设备可以看全部 ${count||''} 家店。</p>
+  $('#app').innerHTML=`<div class="done"><span class="tag">PRO</span><h1>${fresh?'解锁成功':'已解锁 Pro'}</h1><p>欢迎加入 Pro。全部收录已经解锁，新功能上线时会自动出现在这里。</p>
    <div class="big"><span id="cd">${esc(code)}</span><button id="cp">复制</button></div>
    <p style="font-size:13px">这是你的解锁码，换手机或电脑时输入它就能解锁，最多 3 台设备。建议截图保存。</p>
-   <a class="go" href="/eat/">开始看全部餐厅</a><button class="lo" id="lo">在这台设备上退出 Pro</button></div>`;
+   <a class="go" href="/eat/">开始探索</a><button class="lo" id="lo">在这台设备上退出 Pro</button></div>`;
   $('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{$('#cp').textContent='已复制'})};
   $('#lo').onclick=()=>{EatPro.logout();location.replace('/eat/pro/')};
 }
+/* the Pro roadmap: what is live now, and where we are heading together */
+const ROAD=[
+ ['live','解锁全部收录','餐厅、酒馆、咖啡店持续增加，目标 1000+。地图、随便、划掉都用全部的店'],
+ ['live','饭搭子在全部店里帮你挑','知道哪家现在还开着，问得越具体越准'],
+ ['dev','饭搭子记住你的口味','忌口、预算、常去的区，越用越懂你'],
+ ['dev','我的清单','想吃、吃过、收藏，手机电脑同步'],
+ ['plan','新店雷达','你关注的区开了值得去的新店，第一时间告诉你'],
+ ['plan','饭局投票','把几家店发给朋友，大家一起投票决定去哪'],
+ ['plan','老杨的私藏','隐藏菜单、必点、几点去不用排队'],
+ ['plan','季节限定','生蚝季、圣诞、春节，应季去哪吃'],
+];
+const TAG={live:'已上线',dev:'开发中',plan:'计划中'};
 function sell(m){
-  const total=m.total||'全部',free=m.free||100;
-  $('#app').innerHTML=`<section class="hero"><span class="tag">PRO</span><h1>解锁全部 <em>${total}</em> 家</h1><p>老杨在悉尼吃过、写过点评的每一家店。</p>
-    <div class="cmp"><div><b>${free}</b><span>免费版：最新的 ${free} 家</span></div><div class="p"><b>${total}</b><span>Pro：全部店，以后新加的也有</span></div></div></section>
-   <ul class="ft">
-    <li><i>1</i><div><b>地图、全部、随便、划掉都用全部的店</b><small>五星老店、各区宝藏小馆都在里面</small></div></li>
-    <li><i>2</i><div><b>饭搭子在全部店里帮你挑</b><small>问得越具体越准，不再只从最新 100 家里选</small></div></li>
-    <li><i>3</i><div><b>一次付费，长期有效</b><small>一个解锁码最多 3 台设备</small></div></li>
-   </ul>
-   ${PAY_URL?`<a class="buy" href="${PAY_URL}">A$1.99 解锁 <small>Apple Pay、信用卡</small></a><div class="note">通过 Stripe 安全付款</div>`:`<div class="buy" style="opacity:.5">付款即将开通</div>`}
+  $('#app').innerHTML=`<section class="hero"><span class="tag">PRO</span><h1>解锁 <em>1000+</em> 餐厅、酒馆、咖啡店</h1><p>悉尼吃喝 Pro 不只是更多的店。我们想把它做成悉尼最懂吃的地方，每个新功能都和 Pro 会员一起长出来。</p>
+    <div class="cats"><span>餐厅</span><span>酒馆</span><span>咖啡店</span><span>甜品</span><span>宵夜</span></div></section>
+   <h2 class="rh">Pro 会一直长大</h2>
+   <ul class="ft">${ROAD.map(([k,t,d])=>`<li class="${k}"><em>${TAG[k]}</em><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
+   ${PAY_URL?`<a class="buy" href="${PAY_URL}">升级 Pro · A$1.99 <small>Apple Pay、信用卡</small></a><div class="note">一次付费 · 一个解锁码最多 3 台设备 · 通过 Stripe 安全付款</div>`:`<div class="buy" style="opacity:.5">付款即将开通</div>`}
    <div class="code"><h3>已经有解锁码？</h3><p>付款后拿到的码，形如 EAT-XXXX-XXXX</p>
     <form class="row" id="uf"><input id="cv" placeholder="EAT-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="ub">解锁</button></form><div class="msg" id="um"></div></div>`;
   $('#uf').onsubmit=async e=>{e.preventDefault();const b=$('#ub'),m=$('#um');b.disabled=true;m.className='msg';m.textContent='正在下载全部餐厅…';
