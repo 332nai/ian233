@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>专业版 · 悉尼吃喝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="/eat/pro.js"></script>
+<style>
+:root{--ink:#141414;--sub:#7a7772;--red:#d6342a;--gold:#e0a63a;--line:#ebe6de;--zh:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ef;color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100dvh}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{max-width:620px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.bk{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 4px 14px -8px rgba(0,0,0,.3)}
+.logo{font:900 18px var(--zh)}.logo i{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:8px}
+main{max-width:620px;margin:0 auto;padding:4px 18px 48px}
+.top{text-align:center;padding:18px 0 6px}
+.tag{display:inline-block;font:800 11px/1 var(--sans);letter-spacing:.14em;padding:6px 9px;border-radius:8px;background:linear-gradient(135deg,#f6d27a,#e0a63a);color:#3a2a06}
+.top h1{margin:14px 0 6px;font:900 30px/1.3 var(--zh)}
+.top p{margin:0;color:var(--sub)}
+.plans{display:grid;gap:12px;margin-top:22px}
+@media(min-width:600px){.plans{grid-template-columns:1fr 1.15fr}}
+.plan{background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 30px -22px rgba(60,40,20,.45)}
+.plan.p{background:#141414;color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 50px -28px rgba(0,0,0,.7)}
+.plan.p:before{content:'';position:absolute;right:-80px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(224,166,58,.45),transparent 70%)}
+.plan h2{margin:0;font:900 20px var(--zh);position:relative}
+.price{margin:6px 0 14px;position:relative}.price b{font:900 30px var(--zh)}.price span{color:var(--sub);font-size:14px;margin-left:4px}
+.plan.p .price b{color:#f6d27a}.plan.p .price span{color:rgba(255,255,255,.6)}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;position:relative}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.plan li:before{content:'✓';flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#f1ede6;color:#5f5a52;margin-top:1px}
+.plan.p li:before{background:rgba(246,210,122,.18);color:#f6d27a}
+.plan li small{display:block;color:var(--sub);font-size:12.5px}.plan.p li small{color:rgba(255,255,255,.55)}
+.acct{margin-top:18px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 30px -22px rgba(60,40,20,.45)}
+.acct h3{margin:0 0 2px;font:900 18px var(--zh)}.acct .s{margin:0;color:var(--sub);font-size:13.5px}
+.tabs{display:flex;gap:6px;margin:14px 0 4px;background:#f3efe8;border-radius:12px;padding:4px}
+.tabs button{flex:1;height:36px;border-radius:9px;font-size:14px;color:var(--sub)}.tabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 2px 8px -4px rgba(0,0,0,.2)}
+label{display:block;font-size:12.5px;color:var(--sub);margin:12px 0 4px}
+input{width:100%;border:0;background:#f3efe8;border-radius:12px;padding:12px 14px;font:16px var(--sans);outline:none}
+input:focus{box-shadow:0 0 0 3px rgba(214,52,42,.18)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:16px;border-radius:16px;background:var(--ink);color:#fff;font:600 16px var(--sans)}
+.btn.red{background:var(--red);box-shadow:0 16px 30px -16px rgba(214,52,42,.8)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.lnk{display:block;margin:12px auto 0;font-size:13px;color:var(--sub);text-decoration:underline}
+.msg{margin-top:10px;font-size:13px;min-height:1.2em}.msg.err{color:var(--red)}.msg.ok{color:#1f7a4d}
+.me{display:flex;align-items:center;gap:12px}.me .av{width:44px;height:44px;border-radius:14px;background:#141414;color:#f6d27a;display:grid;place-items:center;font:900 18px var(--zh);flex:none}
+.me b{display:block;font-weight:600;word-break:break-all}.me span{font-size:13px;color:var(--sub)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fdf1dc;color:#a56a0c;margin-top:4px}
+.note{text-align:center;color:var(--sub);font-size:12.5px;margin-top:10px}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid #eadfcc;border-top-color:var(--gold);animation:sp 1s linear infinite;margin:14px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header><a class="bk" href="/eat/" aria-label="返回首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></a><a class="logo" href="/eat/"><i></i>悉尼吃喝</a></header>
+<main>
+ <section class="top"><span class="tag">PRO</span><h1>悉尼吃喝专业版</h1><p>解锁悉尼 1000+ 家店的全部内容</p></section>
+ <section class="plans">
+  <div class="plan"><h2>基础版</h2><div class="price"><b>免费</b></div><ul>
+   <li><div>500+ 家店收录</div></li>
+   <li><div>地图、筛选和随便来一家</div></li>
+   <li><div>划掉，一路排除到只剩一家</div></li>
+   <li><div>饭局投票，和朋友一起决定去哪</div></li>
+  </ul></div>
+  <div class="plan p"><h2>专业版</h2><div class="price"><b>A$0.99</b><span>/ 月</span></div><ul>
+   <li><div>悉尼 1000+ 家餐厅、酒馆、咖啡店的全部内容</div></li>
+   <li><div>AI 饭搭子<small>按天气、时间和位置，从全部店里帮你挑</small></div></li>
+   <li><div>口味档案<small>记住你的口味和忌口，新店老店都按你的喜好推荐</small></div></li>
+   <li><div>我的清单<small>想吃、吃过、收藏，手机电脑同步</small></div></li>
+   <li><div>新店雷达<small>你关注的区有值得去的新店，第一时间提醒</small></div></li>
+   <li><div>季节限定<small>生蚝季、圣诞、春节，应季去哪吃</small></div></li>
+  </ul></div>
+ </section>
+ <section class="acct" id="acct"><div class="spin"></div></section>
+ <div class="note">按月续费，随时取消 · 通过 Stripe 安全付款</div>
+</main>
+<script>
+/* Stripe Payment Link for the A$0.99 monthly plan. Its "after payment" redirect must be
+   https://ian233.com/eat/pro/?session_id={CHECKOUT_SESSION_ID} */
+const PAY_URL='';
+const SB_URL='https://hmipkgllqnyvabcntipb.supabase.co',SB_KEY='sb_publishable_9tEEaEglzcirAP7ZRu3DCQ_Weczqod8';
+const FN=SB_URL+'/functions/v1/pro';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const A=$('#acct');let sb=null,session=null,mode='login';
+const ERR={'Invalid login credentials':'邮箱或密码不对。','Email not confirmed':'邮箱还没验证，点验证邮件里的链接后再登录。','User already registered':'这个邮箱已经注册过，直接登录就行。'};
+const say=(t,ok)=>{const m=$('#msg');if(m){m.className='msg '+(ok?'ok':'err');m.textContent=t}};
+function loadSB(){return new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+const call=(op,extra)=>fetch(FN,{method:'POST',headers:{'content-type':'application/json',apikey:SB_KEY,authorization:'Bearer '+SB_KEY,'x-user-token':session.access_token},body:JSON.stringify(Object.assign({op},extra||{}))}).then(r=>r.json()).catch(()=>({error:'net'}));
+const day=t=>{const d=new Date(t);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`};
+
+function auth(){
+  A.innerHTML=`<h3>${mode==='login'?'登录':'注册账号'}</h3><p class="s">${mode==='login'?'登录后订阅专业版，口味档案和清单都存在你的账号里。':'用邮箱注册，手机和电脑登录同一个账号。'}</p>
+   <div class="tabs"><button data-m="login" class="${mode==='login'?'on':''}">登录</button><button data-m="signup" class="${mode==='signup'?'on':''}">注册</button></div>
+   <form id="af"><label>邮箱</label><input type="email" id="em" autocomplete="email" required>
+   <label>密码</label><input type="password" id="pw" minlength="6" autocomplete="${mode==='login'?'current-password':'new-password'}" required>
+   <button class="btn" id="ab">${mode==='login'?'登录':'注册'}</button><div class="msg" id="msg"></div></form>
+   ${mode==='login'?'<button class="lnk" id="fg">忘记密码</button>':''}`;
+  A.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;auth()});
+  $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;$('#ab').disabled=true;say('');
+    if(mode==='login'){const {error}=await sb.auth.signInWithPassword({email:em,password:pw});$('#ab').disabled=false;if(error)say(ERR[error.message]||error.message)}
+    else{const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:'https://ian233.com/eat/pro/'}});$('#ab').disabled=false;
+      if(error)return say(ERR[error.message]||error.message);
+      if(!data.session)say(`验证邮件已发到 ${em}，点邮件里的链接后回到这里登录。`,true)}};
+  const fg=$('#fg');if(fg)fg.onclick=async()=>{const em=$('#em').value.trim();if(!em)return say('先填上邮箱，再点忘记密码。');
+    const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:'https://ian233.com/eat/pro/'});say(error?error.message:`重设密码的邮件已发到 ${em}。`,!error)};
+}
+function newPassword(){
+  A.innerHTML=`<h3>设置新密码</h3><form id="nf"><label>新密码</label><input type="password" id="np" minlength="6" autocomplete="new-password" required><button class="btn">保存</button><div class="msg" id="msg"></div></form>`;
+  $('#nf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('#np').value});if(error)return say(error.message);say('密码已更新。',true);setTimeout(show,900)};
+}
+async function show(){
+  if(!session){EatPro.clear();return auth()}
+  const u=session.user;
+  A.innerHTML='<div class="spin"></div>';
+  const st=await call('status');
+  if(!st.error)EatPro.save(st);
+  const head=`<div class="me"><div class="av">${esc((u.email||'?')[0].toUpperCase())}</div><div><b>${esc(u.email)}</b>${st.pro?`<span class="badge">PRO 专业版</span>`:'<span>基础版</span>'}</div></div>`;
+  if(st.pro){
+    A.innerHTML=`${head}<p class="s" style="margin-top:14px">${st.status==='active'?'下次续费':'有效期至'}：${day(st.until)}</p>
+     <a class="btn" href="/eat/">开始使用</a><button class="btn ghost" id="pt">管理订阅</button><div class="msg" id="msg"></div><button class="lnk" id="lo">退出登录</button>`;
+    $('#pt').onclick=async()=>{$('#pt').disabled=true;const r=await call('portal');if(r.url)location.href=r.url;else{$('#pt').disabled=false;say('暂时打不开订阅管理，稍后再试。')}};
+  }else{
+    const url=PAY_URL?`${PAY_URL}?client_reference_id=${encodeURIComponent(u.id)}&prefilled_email=${encodeURIComponent(u.email||'')}`:'';
+    A.innerHTML=`${head}${url?`<a class="btn red" href="${url}">订阅专业版 · A$0.99/月</a>`:'<div class="btn red" style="opacity:.5">订阅即将开通</div>'}<div class="msg" id="msg"></div><button class="lnk" id="lo">退出登录</button>`;
+  }
+  $('#lo').onclick=async()=>{await sb.auth.signOut();EatPro.clear()};
+}
+async function claim(sid){
+  A.innerHTML='<h3>正在确认订阅</h3><div class="spin"></div><p class="s" style="text-align:center">几秒钟就好，不要关闭页面。</p>';
+  let r=null;for(let k=0;k<4;k++){r=await call('claim',{session_id:sid});if(r.pro||r.error!=='unpaid')break;await new Promise(z=>setTimeout(z,2500))}
+  history.replaceState(null,'','/eat/pro/');
+  if(r&&r.pro){EatPro.save(r);return show()}
+  await show();say(r&&r.error==='other_user'?'这笔订阅属于另一个账号，请用付款时的账号登录。':'还没确认到这笔订阅。如果已经扣款，稍后刷新本页。');
+}
+(async function(){
+  try{await loadSB()}catch(e){A.innerHTML='<p class="s">连不上服务器，检查一下网络再刷新。</p>';return}
+  sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'eat-user',persistSession:true,detectSessionInUrl:true}});
+  const sid=new URLSearchParams(location.search).get('session_id');
+  let started=false;
+  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==='PASSWORD_RECOVERY')return newPassword();if(started&&(ev==='SIGNED_IN'||ev==='SIGNED_OUT'))show()});
+  const {data}=await sb.auth.getSession();session=data.session;started=true;
+  if(sid&&session)return claim(sid);
+  show();
+})();
+</script>
+</body>
+</html>

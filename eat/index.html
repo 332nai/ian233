@@ -169,12 +169,13 @@ header{border-bottom:1px solid var(--line)}
 .tv-mix{display:grid;grid-template-columns:repeat(4,44px);gap:4px}.tv-mix i{height:22px;display:block}
 .tv-cut{display:flex;gap:8px}.tv-cut i{position:relative;width:62px;height:80px;background:#fff;box-shadow:0 10px 20px -12px rgba(0,0,0,.35)}.tv-cut i::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:#f7e6a3}.tv-cut i.x{opacity:.55;filter:grayscale(1)}.tv-cut i.x::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:4px;background:var(--ink);transform:rotate(-30deg)}
 </style>
+<script src="/eat/pro.js"></script>
 </head>
 <body>
 <header><div class="hd">
  <button class="mb" id="mb" aria-label="菜单"><i></i><i></i></button><a class="logo" href="#"><i></i>悉尼<b>吃喝</b></a>
 </div></header>
-<div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>吃喝</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a class="on" data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="map" href="/eat/app/#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="/eat/app/#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="spin" href="/eat/app/#spin" data-zh="转一转|" data-en="Spin|"><b>转一转</b></a><a data-v="brawl" href="/eat/app/#brawl" data-zh="大乱斗|" data-en="Brawl|"><b>大乱斗</b></a><a class="g2" data-v="cut" data-x="1" href="/eat/cut/" data-zh="划掉|" data-en="Strike out|"><b>划掉</b></a></nav><div class="dr-f"><span></span><span>ian233.com</span></div></aside></div>
+<div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>吃喝</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a class="on" data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="pro" data-x="1" href="/eat/pro/" data-zh="专业版|" data-en="Pro|"><b>专业版</b></a><a data-v="map" href="/eat/app/#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="/eat/app/#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="spin" href="/eat/app/#spin" data-zh="转一转|" data-en="Spin|"><b>转一转</b></a><a data-v="brawl" href="/eat/app/#brawl" data-zh="大乱斗|" data-en="Brawl|"><b>大乱斗</b></a><a class="g2" data-v="cut" data-x="1" href="/eat/cut/" data-zh="划掉|" data-en="Strike out|"><b>划掉</b></a></nav><div class="dr-f"><span></span><span>ian233.com</span></div></aside></div>
 
 <main class="wrap">
  <section class="hero rv">
@@ -190,6 +191,7 @@ header{border-bottom:1px solid var(--line)}
   <a class="fd-top" href="/eat/ai/"><div class="fd-av">吃</div><div class="fd-t"><b>饭搭子 <span class="fd-tag">AI</span></b><span id="fdnow">按天气、时间和老杨的点评帮你挑</span></div><span class="fd-go">聊聊 →</span></a>
   <div class="fd-s" id="fds"></div>
  </section>
+ <div id="protz"></div>
  <section class="nw rv"><div class="nw-h"><h2>最近吃过</h2><a href="/eat/app/#list">全部 →</a></div><div class="nw-s" id="nws"></div></section>
 
  <section class="quote rv" id="quote"></section>
@@ -572,7 +574,7 @@ t.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)openSh
 .fd-s a:after{content:'↗';color:rgba(255,255,255,.45)}
 .fd-s a:active{background:rgba(255,255,255,.16)}
 @keyframes sgin2{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.nw{margin-top:46px}
+.nw{margin-top:30px}#protz .pro-t{margin:22px 0 0}
 .nw-h{display:flex;justify-content:space-between;align-items:baseline}
 .nw-h h2{margin:0;font:900 22px var(--zh)}.nw-h a{font-size:13px;color:var(--sub)}
 .nw-s{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px -20px 0;padding:4px 20px 18px;scroll-padding:0 20px}
@@ -594,6 +596,7 @@ t.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)openSh
 <script>
 /* homepage: 饭搭子 entry with rotating questions, and the newest places */
 (function(){
+try{$('#protz').innerHTML=EatPro.teaser()}catch(e){}
 const fds=$('#fds'),draw=()=>{fds.innerHTML=FD.list().slice(0,3).map((q,k)=>`<a href="/eat/ai/?q=${encodeURIComponent(q)}" style="animation-delay:${k*50}ms">${esc(q)}</a>`).join('')};
 draw();FD.onWeather(()=>{$('#fdnow').textContent=FD.now;draw()});
 const nw=D.filter(x=>x.dt&&x.r!=='X').sort((a,b)=>b.dt<a.dt?-1:1).slice(0,10);
