@@ -16,7 +16,6 @@ const DAY_CAP = Number(Deno.env.get("DAY_CAP") ?? 400);
 const IP_CAP = Number(Deno.env.get("IP_CAP") ?? 40);
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "https://hmipkgllqnyvabcntipb.supabase.co";
 const SB_SVC = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-const SB_SVC_ = SB_SVC;
 const PLACE_FN = Deno.env.get("PLACE_FN") ?? `${SB_URL}/functions/v1/place`;
 const SB_KEY = "sb_publishable_9tEEaEglzcirAP7ZRu3DCQ_Weczqod8"; // public key, only used for the ai_gate RPC
 const ORIGINS = ["https://ian233.com", "https://www.ian233.com", "http://localhost:8765"];
@@ -28,31 +27,15 @@ let DATA: R[] = [];
 let BY_ID = new Map<number, R>();
 let loadedAt = 0;
 
-export // the full list comes from the "pro" function (private repo); the public data.json (free tier) is the fallback
-const PRO_FN = Deno.env.get("PRO_FN") ?? `${SB_URL}/functions/v1/pro`;
-async function data(): Promise<R[]> {
+export async function data(): Promise<R[]> {
   if (!DATA.length || Date.now() - loadedAt > 3600_000) {
-    let rows: R[] | null = null;
-    if (SB_SVC_) try {
-      const r = await fetch(PRO_FN, { method: "POST", headers: { authorization: "Bearer " + SB_SVC_, "content-type": "application/json" }, body: JSON.stringify({ op: "full" }) });
-      if (r.ok) rows = (await r.json()).rows;
-    } catch { /* fall back to the public list */ }
-    if (!rows) { const r = await fetch(DATA_URL, { headers: { "cache-control": "no-cache" } }); if (!r.ok) throw new Error("data " + r.status); rows = await r.json(); }
-    DATA = rows!;
+    const r = await fetch(DATA_URL, { headers: { "cache-control": "no-cache" } });
+    if (!r.ok) throw new Error("data " + r.status);
+    DATA = await r.json();
     BY_ID = new Map(DATA.map((d) => [d.id, d]));
-    FREE = [...DATA].sort((a, b) => ((b.dt ?? "") + String(b.id).padStart(6, "0")).localeCompare((a.dt ?? "") + String(a.id).padStart(6, "0"))).slice(0, 100);
     loadedAt = Date.now();
   }
   return DATA;
-}
-let FREE: R[] = [];
-// Pro or not: a valid unlock code sees every place, everyone else the free 100
-async function isPro(code?: string) {
-  if (!code) return false;
-  try {
-    const r = await fetch(PRO_FN, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "is", code }), signal: AbortSignal.timeout(3000) });
-    return r.ok && (await r.json()).pro === true;
-  } catch { return false; }
 }
 
 // map coordinates on the site's sketch map back to lat/lon
@@ -89,11 +72,13 @@ const stars = (r: string) => (r === "X" ? "不推荐" : r + "星");
 const short = (s = "", n: number) => (s.length > n ? s.slice(0, n) + "…" : s);
 
 // the catalogue never changes between questions, so it stays in the prompt cache
-const CATS = new Map<string, string>();
+let CAT = "", CAT_AT = 0;
 function catalogue(rows: R[]) {
-  const key = loadedAt + ":" + rows.length;
-  if (!CATS.has(key)) { CATS.clear(); CATS.set(key, rows.map((d) => `${d.id}|${d.n}|${d.rg ?? ""}|${d.a}|${d.t}|${stars(d.r)}|$${d.p ?? "?"}${d.pe ? "估" : ""}|${short(d.d, 28)}`).join("\n")); }
-  return CATS.get(key)!;
+  if (CAT_AT !== loadedAt) {
+    CAT = rows.map((d) => `${d.id}|${d.n}|${d.rg ?? ""}|${d.a}|${d.t}|${stars(d.r)}|$${d.p ?? "?"}${d.pe ? "估" : ""}|${short(d.d, 28)}`).join("\n");
+    CAT_AT = loadedAt;
+  }
+  return CAT;
 }
 // with a location, list the 40 nearest places in the question instead of changing the cached catalogue
 function nearest(rows: R[], here: { lat: number; lon: number }) {
@@ -288,7 +273,7 @@ export async function handle(req: Request): Promise<Response> {
   if (req.method !== "POST") return out({ error: "method" }, 405);
   if (origin && !ORIGINS.includes(origin)) return out({ error: "origin" }, 403);
   if (!API_KEY) return out({ error: "no_key" }, 503);
-  let body: { q?: string; turns?: Turn[]; lat?: number; lon?: number; code?: string };
+  let body: { q?: string; turns?: Turn[]; lat?: number; lon?: number };
   try { body = await req.json(); } catch { return out({ error: "bad_json" }, 400); }
   const q = String(body.q ?? "").trim().slice(0, 300);
   if (!q) return out({ error: "empty" }, 400);
@@ -298,9 +283,7 @@ export async function handle(req: Request): Promise<Response> {
   if (g === "day") return out({ error: "limit_day" }, 429);
   const t0 = Date.now();
   try {
-    const all = await data();
-    const pro = await isPro(body.code);
-    const rows = pro ? all : FREE;
+    const rows = await data();
     await loadReal();
     const here = typeof body.lat === "number" && typeof body.lon === "number" ? { lat: body.lat, lon: body.lon } : undefined;
     const turns = Array.isArray(body.turns) ? body.turns : [];
@@ -325,8 +308,7 @@ export async function handle(req: Request): Promise<Response> {
     const p1 = await claudeJSON(MODEL_PICK, sys1, [...history(turns), { role: "user", content: q1 }], 800);
     // if the reply was not JSON, take any known ids that appear in it
     const raw1: number[] = p1.ids ?? (String(p1._raw ?? "").match(/\d+/g) ?? []);
-    const allowed = new Set(rows.map((d) => d.id));
-    let ids: number[] = [...new Set(raw1.map(Number))].filter((i: number) => allowed.has(i)).slice(0, 8);
+    let ids: number[] = [...new Set(raw1.map(Number))].filter((i: number) => BY_ID.has(i)).slice(0, 8);
     // place, region and cuisine are hard limits: drop anything outside, top up from the pool
     if (c?.pool.length) {
       const ok = new Set(c.pool.map((d) => d.id));
