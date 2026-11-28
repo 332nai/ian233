@@ -30,7 +30,7 @@ window.EatPro={
   logout(){LS.del('eat-pro')},
   meta(){if(!this._m)this._m=fetch('/eat/meta.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({total:0,free:0}));return this._m},
   /* the "还有 N 家在 Pro 里" card; empty for Pro devices */
-  teaser(){return full?'':`<a class="pro-t" href="/eat/pro/"><span class="pro-k">PRO</span><span class="pro-x"><b>升级 Pro，解锁 <i>1000+</i> 餐厅、酒馆、咖啡店</b><small>还有更多新功能在路上 · A$1.99</small></span><span class="pro-g">升级 →</span></a>`},
+  teaser(){return full?'':`<a class="pro-t" href="/eat/pro/"><span class="pro-k">PRO</span><span class="pro-x"><b>还有 <i data-pro-more>400 多</i> 家在 Pro 里</b><small>最新 100 家免费看 · A$1.99 解锁全部</small></span><span class="pro-g">解锁 →</span></a>`},
 };
 /* styles for the teaser card, and fill in the real count once meta.json arrives */
 const css=document.createElement('style');css.textContent=`
@@ -40,6 +40,7 @@ const css=document.createElement('style');css.textContent=`
 .pro-t small{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
 .pro-t .pro-g{flex:none;font-size:13px;color:#f6d27a;font-weight:600}
 `;document.head.appendChild(css);
+addEventListener('DOMContentLoaded',()=>{if(full)return;window.EatPro.meta().then(m=>{if(!m.total)return;const n=m.total-m.free;const set=()=>document.querySelectorAll('[data-pro-more]').forEach(e=>{if(e.textContent!=String(n))e.textContent=n});set();new MutationObserver(set).observe(document.body,{childList:true,subtree:true})})});
 /* keep the local copy fresh: at most every 6 hours, in the background */
 if(full&&Date.now()-(st.at||0)>6*3600e3)addEventListener('load',()=>setTimeout(()=>{
   call({op:'data',code:st.code,v:st.v}).then(j=>{
