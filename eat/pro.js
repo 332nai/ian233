@@ -15,6 +15,6 @@ return {
   save(v){try{localStorage.setItem('eat-pro',JSON.stringify({pro:!!v.pro,until:v.until||null,at:Date.now()}))}catch(e){}},
   clear(){try{localStorage.removeItem('eat-pro')}catch(e){}},
   /* upgrade card; empty on a subscribed device */
-  teaser(){return isPro?'':`<a class="pro-t" href="/eat/pro/"><span class="pro-k">INSIDER</span><span class="pro-x"><b>升级内行 Insider</b><small><i>1000+</i> 家店 · AI 饭搭子 · 活动日历</small></span><span class="pro-g">升级 →</span></a>`},
+  teaser(){return isPro?'':`<a class="pro-t" href="/eat/pro/"><span class="pro-k">INSIDER</span><span class="pro-x"><b>升级内行 Insider</b><small><i>1000+</i> 家店 · AI 饭搭子</small></span><span class="pro-g">升级 →</span></a>`},
 };
 })();
