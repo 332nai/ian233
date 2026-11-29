@@ -170,7 +170,7 @@ const $=s=>document.querySelector(s);
 const PAL=[['#fbd9c9','#8a3a1c'],['#d8e8f6','#1d4a73'],['#e5defa','#43308a'],['#f7e6a3','#6a5410'],['#d6eedc','#1f5b33'],['#f8d5de','#86213e'],['#e9e4dc','#3d362c']];
 const GRP=[[/日|寿司|拉面|Omakase|居酒屋|烧鸟/i,1],[/韩/,2],[/火锅|烤|炸串|川|湘|重庆|冒菜|自贡|贵州|麻辣/,0],[/咖啡|Cafe|Brunch|烘焙|可颂|蛋糕|甜|冰淇淋|糖水/i,3],[/越南|泰|马来|印尼|菲律宾|云南/,4],[/意|法|希腊|西餐|Pizza|牛排|澳|墨西哥|土耳其|波斯|汉堡/i,5]];
 const pal=t=>{for(const [re,i] of GRP)if(re.test(t))return PAL[i];return PAL[6]};
-const stars=r=>'★'.repeat(+r)+'<span style="opacity:.25">'+'★'.repeat(5-r)+'</span>';
+const stars=r=>(r===''||r==null||isNaN(+r))?'':'★'.repeat(+r)+'<span style="opacity:.25">'+'★'.repeat(5-r)+'</span>';
 const dish=x=>(x.d||x.t||'').split(/[、，,]/)[0].replace(/[（(].*$/,'').slice(0,12);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ===== ask: keyword parser ===== */

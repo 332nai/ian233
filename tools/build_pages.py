@@ -117,7 +117,7 @@ def page(d, near):
 <main id="pg" data-id="{d['id']}">
  <div class="cov" style="background:{bg};color:{fg}"><span>{e(d['t'])}</span><b>{e(dish(d))}</b></div>
  <h1>{e(d['n'])}</h1>{('<div class="en">' + e(d['ne']) + '</div>') if d.get('ne') and d['ne'] != d['n'] else ''}
- <div class="rate r{e(d['r'])}">{stars(d['r'])}</div>
+ {('<div class="rate r' + e(d['r']) + '">' + stars(d['r']) + '</div>') if d.get('r') else '<div class="rate rN" style="display:none"></div>'}
  <div class="m">{e(d['t'])} {e(d['a'])}{price}</div>
  <div class="body">{e(d.get('i'))}</div>
  {('<div class="must">推荐：' + e(d['d']) + '</div>') if d.get('d') else ''}

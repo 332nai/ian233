@@ -79,7 +79,7 @@ function todayQ(q: string) {
 }
 function lateNow() { const h = Number(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hour: "numeric", hourCycle: "h23" }).format(new Date())); return h >= 20 || h < 6; }
 
-const stars = (r: string) => (r === "X" ? "不推荐" : r + "星");
+const stars = (r: string) => (r === "X" ? "不推荐" : r ? r + "星" : "专题收录，未评分");
 const short = (s = "", n: number) => (s.length > n ? s.slice(0, n) + "…" : s);
 
 // the catalogue never changes between questions, so it stays in the prompt cache
