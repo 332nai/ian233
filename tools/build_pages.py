@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One static page per place: eat/s/<id>/index.html, plus eat/sitemap.xml.
+"""One static page per place: eat/s/<id>/index.html, a page per topic: eat/t/<slug>/, plus eat/sitemap.xml.
 
 Static so that a shared link shows the name and review in WeChat / Xiaohongshu
 previews and search engines can index every place. Photos, Google opening hours
@@ -147,6 +147,145 @@ pg.querySelector('.shr').onclick=async()=>{{const u=location.href.split('#')[0];
 """
 
 
+KIND = {'吃': ('#fbd9c9', '#8a3a1c'), '喝': ('#f7e6a3', '#6a5410'), '玩': ('#d8e8f6', '#1d4a73'), '街区': ('#d6eedc', '#1f5b33')}
+KIND_ORDER = ['吃', '喝', '玩', '街区']
+FEATURED = ['nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
+
+TCSS = CSS + """
+.th{border-radius:22px;padding:22px 20px 20px}.th .k{font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.th h1{margin:10px 0 6px}.th p{margin:0;opacity:.8;font-size:14.5px}
+.intro{font:400 16.5px/1.95 var(--zh);margin:20px 0 6px}
+.tp{font:400 16px/1.9 var(--zh);margin:10px 0}
+h2.sec{font:900 19px var(--zh);margin:28px 0 4px}
+.it{padding:14px 0;border-bottom:1px solid var(--line)}
+.it b{display:block;font:700 17px/1.4 var(--zh)}.it b a{text-decoration:underline;text-decoration-color:#d6342a;text-underline-offset:4px}
+.it .tg{display:inline-block;margin-top:4px;font-size:12.5px;color:#a3301f;background:#fdeee9;border-radius:999px;padding:1px 9px}
+.it p{margin:6px 0 0;font:400 15.5px/1.85 var(--zh)}
+.it .sb{margin-top:4px;font-size:13px;color:var(--sub)}
+.tl a.tc{display:block;padding:14px 16px;border-radius:16px;margin-top:10px;box-shadow:0 8px 22px -18px rgba(60,40,20,.5)}
+.tl a.tc b{display:block;font:700 17px/1.4 var(--zh)}.tl a.tc span{font-size:13px;opacity:.75}
+.tl h2{font:900 20px var(--zh);margin:26px 0 2px}
+"""
+
+
+def head(title, desc, url):
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="悉尼小报">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>{TCSS}</style>
+<script src="/eat/stats.js" defer></script>
+</head>
+<body>
+<header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/t/">全部专题 →</a></div></header>
+"""
+
+
+def topic_page(t, names, others):
+    bg, fg = KIND[t['kind']]
+    url = '%s/eat/t/%s/' % (SITE, t['slug'])
+
+    def nm(n):
+        if not n:
+            return ''
+        left, _, tag = n.partition('｜')
+        key = re.sub(r'\s+', '', left).lower()
+        hit = names.get(key)
+        txt = e(left)
+        if hit:
+            txt = '<a href="/eat/s/%d/">%s</a>' % (hit, txt)
+        return '<b>%s</b>%s' % (txt, ('<span class="tg">%s</span>' % e(tag)) if tag else '')
+
+    body = []
+    for blk in t['body']:
+        if 'p' in blk:
+            body.append('<p class="tp">%s</p>' % e(blk['p']))
+            continue
+        if blk.get('h'):
+            body.append('<h2 class="sec">%s</h2>' % e(blk['h']))
+        for it in blk.get('items', []):
+            sub = it.get('sub') or ''
+            if sub and not it.get('name', '').count('｜'):
+                tagline = '<span class="tg">%s</span>' % e(sub)
+            else:
+                tagline = ''
+            body.append('<div class="it">%s%s%s%s%s</div>' % (
+                nm(it.get('name')), tagline, ('<p>%s</p>' % e(it['text'])) if it.get('text') else '',
+                ('<div class="sb">%s</div>' % e(sub)) if sub and not tagline else '',
+                ('<div class="sb">%s</div>' % e(it['price'])) if it.get('price') else ''))
+    more = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (o['slug'], KIND[o['kind']][0], KIND[o['kind']][1], e(o['title']), e(o['sub'])) for o in others)
+    return head(t['title'] + ' · 悉尼小报', t['sub'] + '。' + t['intro'][:80], url) + f"""<main>
+ <div class="th" style="background:{bg};color:{fg}"><span class="k">{e(t['kind'])}</span><h1>{e(t['title'])}</h1><p>{e(t['sub'])}</p></div>
+ {('<p class="intro">' + e(t['intro']) + '</p>') if t['intro'] else ''}
+ {''.join(body)}
+ <section class="tl"><h2>更多专题</h2>{more}</section>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问饭搭子</a></div>
+ <footer>悉尼小报 · ian233.com</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def topics_index(T):
+    sec = []
+    for k in KIND_ORDER:
+        ts = [t for t in T if t['kind'] == k]
+        if not ts:
+            continue
+        sec.append('<h2>%s</h2>' % e({'吃': '吃', '喝': '喝', '玩': '玩', '街区': '街区指南'}[k]) + ''.join(
+            '<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (t['slug'], KIND[k][0], KIND[k][1], e(t['title']), e(t['sub'])) for t in ts))
+    return head('专题 · 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/') + f"""<main>
+ <h1>专题</h1>
+ <section class="tl">{''.join(sec)}</section>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问饭搭子</a></div>
+ <footer>悉尼小报 · ian233.com</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def build_topics(repo, D):
+    src = os.path.join(repo, 'tools/topics.json')
+    if not os.path.exists(src):
+        return []
+    T = json.load(open(src, encoding='utf8'))
+    names = {}
+    for d in D:
+        for n in (d['n'], d.get('ne') or ''):
+            k = re.sub(r'\s+', '', re.split(r'[（(]', n)[0]).lower()
+            if len(k) >= 3:
+                names.setdefault(k, d['id'])
+    root = os.path.join(repo, 'eat/t')
+    os.makedirs(root, exist_ok=True)
+    keep = set()
+    for i, t in enumerate(T):
+        others = [o for o in T if o['slug'] != t['slug'] and (o['kind'] == t['kind'] or o['slug'] in FEATURED[:3])][:4]
+        p = os.path.join(root, t['slug'])
+        os.makedirs(p, exist_ok=True)
+        open(os.path.join(p, 'index.html'), 'w', encoding='utf8').write(topic_page(t, names, others))
+        keep.add(t['slug'])
+    open(os.path.join(root, 'index.html'), 'w', encoding='utf8').write(topics_index(T))
+    for x in os.listdir(root):
+        if os.path.isdir(os.path.join(root, x)) and x not in keep:
+            shutil.rmtree(os.path.join(root, x))
+    order = [s for s in FEATURED if any(t['slug'] == s for t in T)] + [t['slug'] for t in T if t['slug'] not in FEATURED]
+    by = {t['slug']: t for t in T}
+    idx = [{'slug': s, 'kind': by[s]['kind'], 'title': by[s]['title'], 'sub': by[s]['sub']} for s in order]
+    open(os.path.join(repo, 'eat/topics.json'), 'w', encoding='utf8').write(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
+    print('eat/t/<slug>/              %4d topic pages' % len(T))
+    return [t['slug'] for t in T]
+
+
 def build(repo):
     D = json.load(open(os.path.join(repo, 'eat/data.json'), encoding='utf8'))
     root = os.path.join(repo, 'eat/s')
@@ -167,7 +306,8 @@ def build(repo):
     gone = [x for x in os.listdir(root) if x not in keep]
     for x in gone:  # places taken off the site
         shutil.rmtree(os.path.join(root, x))
-    urls = ['%s/eat/' % SITE, '%s/eat/app/' % SITE, '%s/eat/ai/' % SITE] + ['%s/eat/s/%d/' % (SITE, d['id']) for d in D]
+    slugs = build_topics(repo, D)
+    urls = ['%s/eat/' % SITE, '%s/eat/app/' % SITE, '%s/eat/ai/' % SITE, '%s/eat/t/' % SITE] + ['%s/eat/t/%s/' % (SITE, x) for x in slugs] + ['%s/eat/s/%d/' % (SITE, d['id']) for d in D]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n'
     open(os.path.join(repo, 'eat/sitemap.xml'), 'w', encoding='utf8').write(sm)
     print('eat/s/<id>/              %4d pages, %d removed, sitemap written' % (len(keep), len(gone)))

@@ -177,7 +177,7 @@ header{border-bottom:1px solid var(--line)}
 <header><div class="hd">
  <button class="mb" id="mb" aria-label="菜单"><i></i><i></i></button><a class="logo" href="#"><i></i>悉尼<b>小报</b></a>
 </div></header>
-<div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a class="on" data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="map" href="/eat/app/#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="/eat/app/#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="spin" href="/eat/app/#spin" data-zh="帮我选|" data-en="Pick for me|"><b>帮我选</b></a><a class="dr-pro" data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a></nav><div class="dr-f"><span></span><span>ian233.com</span></div></aside></div>
+<div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a class="on" data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="map" href="/eat/app/#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="/eat/app/#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="topics" data-x="1" href="/eat/t/" data-zh="专题|" data-en="Topics|"><b>专题</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="spin" href="/eat/app/#spin" data-zh="帮我选|" data-en="Pick for me|"><b>帮我选</b></a><a class="dr-pro" data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a></nav><div class="dr-f"><span></span><span>ian233.com</span></div></aside></div>
 
 <main class="wrap">
  <section class="hero rv">
@@ -194,6 +194,7 @@ header{border-bottom:1px solid var(--line)}
   <a class="fd-top" href="/eat/ai/"><div class="fd-av">吃</div><div class="fd-t"><b>饭搭子 <span class="fd-tag">AI</span></b><span id="fdnow">按天气、时间和老杨的点评帮你挑</span></div><span class="fd-go">聊聊 →</span></a>
   <div class="fd-s" id="fds"></div>
  </section>
+ <section class="tp-h rv"><div class="nw-h"><h2>专题</h2><a href="/eat/t/">全部 →</a></div><div class="tps" id="tps"></div></section>
  <section class="nw rv"><div class="nw-h"><h2>最近吃过</h2><a href="/eat/app/#list">全部 →</a></div><div class="nw-s" id="nws"></div></section>
 
  <section class="quote rv" id="quote"></section>
@@ -640,6 +641,19 @@ $('#go4').innerHTML=G.map(([t,k,cs,bg,fg])=>`<a href="/eat/app/?c=${cs.join(',')
 })();
 /* 最近吃过: use the first photo when the place has one */
 try{EatPhotos.load().then(M=>{document.querySelectorAll('#nws .nw-c').forEach(c=>{const x=D.find(d=>d.n===c.dataset.n);const a=x&&M[x.id];if(!a||!a.length)return;const im=c.querySelector('.im');const ph=document.createElement('div');ph.className='ph';ph.style.backgroundImage=`url(https://hmipkgllqnyvabcntipb.supabase.co/storage/v1/object/public/photos/${a[0].thumb||a[0].path})`;im.replaceWith(ph)})})}catch(e){}
+</script>
+<style>
+.tp-h{margin-top:34px}
+.tps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px -20px 0;padding:4px 20px 16px;scroll-padding:0 20px}
+.tps::-webkit-scrollbar{display:none}
+.tps a{flex:none;width:210px;min-height:150px;scroll-snap-align:start;border-radius:20px!important;padding:16px;display:flex;flex-direction:column;text-decoration:none!important;box-shadow:0 10px 24px -18px rgba(60,40,20,.5)}
+.tps a i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.8}
+.tps a b{margin-top:auto;font:900 18px/1.35 var(--zh)}.tps a span{font-size:12.5px;opacity:.75;margin-top:4px}
+</style>
+<script>
+/* 专题: the newest and most seasonal first */
+(function(){const K={'吃':['#fbd9c9','#8a3a1c'],'喝':['#f7e6a3','#6a5410'],'玩':['#d8e8f6','#1d4a73'],'街区':['#d6eedc','#1f5b33']};
+fetch('/eat/topics.json').then(r=>r.json()).then(T=>{$('#tps').innerHTML=T.slice(0,8).map(t=>{const [bg,fg]=K[t.kind]||K['吃'];return `<a href="/eat/t/${t.slug}/" style="background:${bg};color:${fg}"><i>${esc(t.kind)}</i><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></a>`}).join('')}).catch(()=>{$('.tp-h').style.display='none'})})();
 </script>
 </body>
 </html>

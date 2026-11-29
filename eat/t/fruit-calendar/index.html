@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>悉尼水果日历 · 悉尼小报</title>
+<meta name="description" content="24 种水果几月最当季。南半球季节是反的。国内六七月吃荔枝，悉尼要等到12月到2月。按Sydney Markets每月的应季清单，把24种常见水果排成一张日历，从11月排起，存下来买水">
+<link rel="canonical" href="https://ian233.com/eat/t/fruit-calendar/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="悉尼小报">
+<meta property="og:title" content="悉尼水果日历 · 悉尼小报"><meta property="og:description" content="24 种水果几月最当季。南半球季节是反的。国内六七月吃荔枝，悉尼要等到12月到2月。按Sydney Markets每月的应季清单，把24种常见水果排成一张日历，从11月排起，存下来买水"><meta property="og:url" content="https://ian233.com/eat/t/fruit-calendar/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--sub:#7a7772;--line:#e7e1d8;--red:#d6342a;--zh:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:#f7f4ef;color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hd{max-width:680px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{font:900 18px var(--zh)}.logo i{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:8px}.logo b{color:var(--red)}
+.hd .mp{margin-left:auto;font-size:13px;color:var(--sub)}
+main{max-width:680px;margin:0 auto;padding:6px 18px 0}
+.cov{border-radius:22px;padding:18px;height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.cov span{font-size:12.5px;opacity:.85}.cov b{font:900 26px/1.2 var(--zh)}
+.xph{margin:0 -18px 6px;padding:0 18px}
+h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
+.en{margin:-2px 0 8px;color:var(--sub);font-size:14px}
+.rate{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#fff3ef;color:var(--red);font:400 18px/1.2 var(--zh);letter-spacing:2px}
+.rate .o{opacity:.25}.r4{color:#e0703a}.r3{color:#141414}.r2{color:#4f7fb0}.rX{color:#a8a8a8;font-size:14px;letter-spacing:0}
+.m{margin-top:12px;color:var(--sub);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.body{font:400 16.5px/1.95 var(--zh);margin-top:16px}
+.must{font:400 16px/1.9 var(--zh);margin-top:14px}
+.by{margin-top:14px;font-size:13px;color:var(--sub)}
+.near{margin-top:34px}
+.near h2{font:900 19px var(--zh);margin:0 0 10px}
+.near a{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.near a i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:900 13px var(--zh);font-style:normal}
+.near a b{display:block;font:700 15px/1.35 var(--zh)}.near a span{font-size:12.5px;color:var(--sub)}
+.near a em{margin-left:auto;font-style:normal;color:var(--red);font-size:12px;letter-spacing:1px;white-space:nowrap}
+.more{display:flex;gap:10px;margin:22px 0 10px}
+.more a{flex:1;text-align:center;padding:11px 0;border-radius:14px;background:#fff;font-size:14px;box-shadow:0 6px 18px -14px rgba(60,40,20,.5)}
+footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
+.acts{max-width:680px;margin:20px -18px 0!important;padding-left:18px!important;padding-right:18px!important}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#141414;color:#fff;padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}.toast.on{opacity:1}
+
+.th{border-radius:22px;padding:22px 20px 20px}.th .k{font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.th h1{margin:10px 0 6px}.th p{margin:0;opacity:.8;font-size:14.5px}
+.intro{font:400 16.5px/1.95 var(--zh);margin:20px 0 6px}
+.tp{font:400 16px/1.9 var(--zh);margin:10px 0}
+h2.sec{font:900 19px var(--zh);margin:28px 0 4px}
+.it{padding:14px 0;border-bottom:1px solid var(--line)}
+.it b{display:block;font:700 17px/1.4 var(--zh)}.it b a{text-decoration:underline;text-decoration-color:#d6342a;text-underline-offset:4px}
+.it .tg{display:inline-block;margin-top:4px;font-size:12.5px;color:#a3301f;background:#fdeee9;border-radius:999px;padding:1px 9px}
+.it p{margin:6px 0 0;font:400 15.5px/1.85 var(--zh)}
+.it .sb{margin-top:4px;font-size:13px;color:var(--sub)}
+.tl a.tc{display:block;padding:14px 16px;border-radius:16px;margin-top:10px;box-shadow:0 8px 22px -18px rgba(60,40,20,.5)}
+.tl a.tc b{display:block;font:700 17px/1.4 var(--zh)}.tl a.tc span{font-size:13px;opacity:.75}
+.tl h2{font:900 20px var(--zh);margin:26px 0 2px}
+</style>
+<script src="/eat/stats.js" defer></script>
+</head>
+<body>
+<header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/t/">全部专题 →</a></div></header>
+<main>
+ <div class="th" style="background:#d8e8f6;color:#1d4a73"><span class="k">玩</span><h1>悉尼水果日历</h1><p>24 种水果几月最当季</p></div>
+ <p class="intro">南半球季节是反的。国内六七月吃荔枝，悉尼要等到12月到2月。按Sydney Markets每月的应季清单，把24种常见水果排成一张日历，从11月排起，存下来买水果时翻一翻。</p>
+ <h2 class="sec">现在11月</h2><p class="tp">芒果、菠萝、西瓜蜜瓜、蓝莓、樱桃都上市了。</p><p class="tp">芒果主要来自北领地的Darwin、Katherine和昆士兰北部，全国一季大约820万箱，Darwin一地就占230万箱。今年北部雨多，芒果上市是2008年以来最晚的一年，前期量少、价格高，往后会慢慢多起来。</p><p class="tp">蓝莓很多来自新州北边的Coffs Harbour，全澳一半以上的莓果都种在那一带。</p><p class="tp">枇杷在清单里只有11月，看到就买。</p><h2 class="sec">夏天12到2月</h2><p class="tp">荔枝几乎全部来自昆士兰，约99%，剩下的来自新州北部。10月就有零星上市，12到2月量最大，也最便宜。</p><p class="tp">樱桃从11月吃到1月，新州、维州、塔州是三大产区。新州的Young被叫作樱桃之都，12月4到6日有樱桃节，离悉尼大约4小时车程，可以进果园自己摘。</p><p class="tp">桃子、葡萄12月上市。红毛丹1到2月，山竹和无花果2到3月。红毛丹和山竹产自昆士兰北部Cairns到Townsville之间，那一带还种榴莲、菠萝蜜、火龙果。</p><h2 class="sec">秋天3到5月</h2><p class="tp">苹果、猕猴桃、亚洲梨、石榴3月开始，葡萄一直吃到5月。</p><p class="tp">柿子最短，清单里只有4到5月。昆士兰最先收，接着是南边几个州，最后是西澳。</p><p class="tp">释迦从4月吃到7月。</p><h2 class="sec">冬天6到8月</h2><p class="tp">柑橘、脐橙、柚子最多。最早上市的柑橘来自昆士兰的Gayndah和Mundubbera，4月就到店里，6月以后换成南澳Riverland、维州和新州交界的Sunraysia、新州Riverina的货，一直到9月。血橙只有8到9月。</p><p class="tp">草莓7月开始，7到10月主要是昆士兰草莓。11月是换季，塔州的草莓要到11月下旬才开始摘，所以清单里11月没有草莓。</p><div class="it"><b>春天9到10月</b><p>芒果、菠萝9月回来，蓝莓、西瓜蜜瓜10月开始，接上下一个夏天。应季的时候上市量大，挑的余地多，价格也好。</p></div>
+ <section class="tl"><h2>更多专题</h2><a class="tc" href="/eat/t/nye-fireworks/" style="background:#d8e8f6;color:#1d4a73"><b>跨年烟花免费看点</b><span>几点开门、几点满、能装多少人</span></a><a class="tc" href="/eat/t/view-restaurants/" style="background:#fbd9c9;color:#8a3a1c"><b>海景餐厅人均从 $68 到 $240</b><span>同一片海，价格差一倍</span></a><a class="tc" href="/eat/t/mango-desserts/" style="background:#fbd9c9;color:#8a3a1c"><b>芒果季吃什么</b><span>班戟、糯米饭、杨枝甘露</span></a><a class="tc" href="/eat/t/jacaranda/" style="background:#d8e8f6;color:#1d4a73"><b>蓝花楹打卡地图</b><span>10 月底到 11 月，紫色的悉尼</span></a></section>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问饭搭子</a></div>
+ <footer>悉尼小报 · ian233.com</footer>
+</main>
+</body>
+</html>
