@@ -113,6 +113,7 @@ def main():
             subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_og.py'), repo], check=False, timeout=900)
         except Exception as ex:
             print('share images skipped:', ex)
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bust.py'), repo], check=False)
     if check and bad:
         sys.exit(1)
 

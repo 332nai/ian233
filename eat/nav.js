@@ -23,11 +23,11 @@
     '#xdr .h .xlogo{display:flex;align-items:center;gap:9px;font:900 19px "Noto Serif SC",serif;color:#141414;text-decoration:none}#xdr .h .xlogo i{width:18px;height:18px;background:#d6342a;display:block}#xdr .h .xlogo b{color:#d6342a;margin-left:-9px}',
     '#xdr .x{border:0;background:none;font:500 14px "Noto Sans SC",system-ui,sans-serif;color:#8a857d;cursor:pointer;padding:8px 0}',
     '#xdr nav{flex:1;padding:14px 24px 24px;display:flex;flex-direction:column}',
-    '#xdr nav a{display:block;padding:14px 0 12px;border-bottom:1px solid #ebe6de;color:#141414;text-decoration:none;border-radius:12px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.85,.15,1)}',
+    '#xdr nav a{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:14px 0 12px;border-bottom:1px solid #ebe6de;color:#141414;text-decoration:none;border-radius:12px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.85,.15,1)}',
     '#xdr.on nav a{opacity:1;transform:none}',
-    '#xdr nav b{font:900 clamp(26px,7vw,34px)/1.05 "Noto Serif SC",serif;letter-spacing:-.01em}',
+    '#xdr nav b{font:900 clamp(26px,7vw,34px)/1.05 "Newsreader","Noto Serif SC","Songti SC",serif;letter-spacing:-.01em}',
     '#xdr nav a.on b{color:#d6342a}#xdr nav a.pro{margin-top:14px}#xdr nav a.pro b{color:#a56a0c}',
-    '.mine{display:flex;align-items:center;gap:12px;margin:6px 24px 22px;padding:14px 16px;border-radius:18px;background:#f4efe6;color:#141414;text-decoration:none}.mine i{flex:none;width:40px;height:40px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font:900 16px "Noto Serif SC",serif;font-style:normal}.mine span{flex:1;display:flex;flex-direction:column}.mine b{font:900 19px "Noto Serif SC",serif}.mine small{font:400 12.5px "Noto Sans SC",system-ui,sans-serif;color:#8a857d;margin-top:2px}.mine em{font-style:normal;color:#d6342a;font-size:18px}.mine.on{box-shadow:inset 0 0 0 2px #d6342a}',
+    '.mine{display:flex;align-items:center;gap:12px;margin:6px 24px 22px;padding:16px 18px;border-radius:18px!important;background:#f4efe6;color:#141414;text-decoration:none}.mine i{flex:none;width:40px;height:40px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font:900 16px "Noto Serif SC",serif;font-style:normal}.mine span{flex:1;display:flex;flex-direction:column}.mine b{font:900 19px "Noto Serif SC",serif}.mine small{font:400 12.5px "Noto Sans SC",system-ui,sans-serif;color:#8a857d;margin-top:2px}.mine em{font-style:normal;color:#d6342a;font-size:18px}.mine.on{box-shadow:inset 0 0 0 2px #d6342a}',
     '#xdr .f{padding:18px 24px 26px;font:400 13px "Noto Sans SC",system-ui,sans-serif;color:#8a857d;border-top:1px solid #ebe6de;text-align:right}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -51,7 +51,7 @@
   d.innerHTML = '<div class="bg"></div><aside class="p" aria-label="menu"><div class="h">' + logo + '<button class="x">关闭</button></div><nav>' +
     M.map(function (m, i) {
       return '<a href="' + m[1] + '" class="' + (m[0] === pg ? 'on ' : '') + (m[0] === 'pro' ? 'pro' : '') + '" style="transition-delay:' + (0.08 + i * 0.04).toFixed(2) + 's"><b>' + m[2] + '</b></a>';
-    }).join('') + '</nav>' + '<a class="mine' + (pg === 'me' ? ' on' : '') + '" href="/eat/me/"><i>我</i><span><b>我的清单</b><small>收藏　评分　评论</small></span><em>→</em></a>' + '</aside>';
+    }).join('') + '</nav>' + '<a class="mine' + (pg === 'me' ? ' on' : '') + '" href="/eat/me/"><span><b>我的清单</b><small>收藏　评分　评论</small></span><em>→</em></a>' + '</aside>';
   document.body.appendChild(d);
   function set(o) { d.classList.toggle('on', o); document.documentElement.style.overflow = o ? 'hidden' : ''; }
   h.querySelector('.mb').onclick = function () { set(true); };
