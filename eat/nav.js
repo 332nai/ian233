@@ -31,7 +31,7 @@
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var M = [['home', '/eat/', '首页'], ['map', '/eat/app/#map', '地图'], ['list', '/eat/app/#list', '全部'], ['topics', '/eat/t/', '专题'],
+  var M = [['home', '/eat/', '首页'], ['map', '/eat/app/#map', '地图'], ['list', '/eat/app/#list', '逛店'], ['topics', '/eat/t/', '专题'],
            ['ai', '/eat/ai/', 'AI 搭子'], ['spin', '/eat/app/#spin', '帮我选'], ['me', '/eat/me/', '我的清单'], ['pro', '/eat/pro/', '内行 Insider']];
   var logo = '<a class="xlogo" href="/eat/"><i></i>悉尼<b>小报</b></a>';
 
@@ -50,7 +50,7 @@
   d.innerHTML = '<div class="bg"></div><aside class="p" aria-label="menu"><div class="h">' + logo + '<button class="x">关闭</button></div><nav>' +
     M.map(function (m, i) {
       return '<a href="' + m[1] + '" class="' + (m[0] === pg ? 'on ' : '') + (m[0] === 'pro' ? 'pro' : '') + '" style="transition-delay:' + (0.08 + i * 0.04).toFixed(2) + 's"><b>' + m[2] + '</b></a>';
-    }).join('') + '</nav><div class="f">ian233.com</div></aside>';
+    }).join('') + '</nav></aside>';
   document.body.appendChild(d);
   function set(o) { d.classList.toggle('on', o); document.documentElement.style.overflow = o ? 'hidden' : ''; }
   h.querySelector('.mb').onclick = function () { set(true); };

@@ -122,7 +122,7 @@ def page(d, near):
  <div class="body">{e(d.get('i'))}</div>
  {('<div class="must">推荐：' + e(d['d']) + '</div>') if d.get('d') else ''}
  {('<section class="near"><h2>附近还有</h2>' + nb + '</section>') if nb else ''}
- <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">全部店</a><a href="/eat/ai/">问 AI 搭子</a></div>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">逛店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
  <div class="acts"><a class="gmap" href="{gq}" target="_blank" rel="noopener">{PIN}Google 地图</a><button class="again shr" type="button">{SHARE}分享</button><a class="grev" href="{gq}">{CHAT}评论</a></div>
 </main>

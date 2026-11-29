@@ -35,7 +35,8 @@
     if (!injected) { var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); injected = true; }
     A.classList.add('arc');
     var pos = 0, timer, drag = null, moved = false, vx = 0, lx = 0, lt = 0;
-    A.innerHTML = list.map(function (x, i) { return '<div class="cd" data-k="' + i + '" style="opacity:0">' + card(x) + '</div>'; }).join('');
+    function build(l) { list = l; pos = 0; A.innerHTML = l.map(function (x, i) { return '<div class="cd" data-k="' + i + '" style="opacity:0">' + card(x) + '</div>'; }).join(''); A.style.display = l.length ? '' : 'none'; requestAnimationFrame(function () { requestAnimationFrame(lay); }); }
+    build(list);
     function geo() { var w = innerWidth; return { step: w < 600 ? 7.5 : 6.2, vis: w < 600 ? 3.4 : 5.4 }; }
     function lay() {
       var els = A.querySelectorAll('.cd'), n = els.length, g = geo();
@@ -57,8 +58,9 @@
     });
     function end() { if (!drag) return; A.classList.remove('drag'); if (moved) { pos = Math.round(pos - vx * 260 / ppc()); lay(); } drag = null; play(); }
     A.addEventListener('pointerup', end); A.addEventListener('pointercancel', end);
-    A.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; return; } var c = e.target.closest('.cd'); if (c && onOpen) onOpen(+c.dataset.k); });
+    A.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; return; } var c = e.target.closest('.cd'); if (c && onOpen) onOpen(+c.dataset.k, list[+c.dataset.k]); });
     A.addEventListener('mouseenter', function () { clearInterval(timer); }); A.addEventListener('mouseleave', play);
+    return { set: build };
   }
   window.EatArc = { mount: mount };
 })();
