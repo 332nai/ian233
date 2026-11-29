@@ -1,5 +1,5 @@
-/* 网友评论: approved reviews under the review text, and a form behind the sheet's 评论 button.
-   Anyone can write with a nickname; nothing shows until the site owner approves it. */
+/* 网友评分和评论: shown under the review text; the sheet's 评论 button opens the form.
+   Stars are enough; nickname and text are optional. Signed in, the rating belongs to the account (one per place, editable). */
 window.EatReviews=(function(){
 const U='https://hmipkgllqnyvabcntipb.supabase.co',K='sb_publishable_9tEEaEglzcirAP7ZRu3DCQ_Weczqod8';
 const H={'content-type':'application/json',apikey:K,authorization:'Bearer '+K};
@@ -8,6 +8,7 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 let dev=ls.get('eat-dev');if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());ls.set('eat-dev',dev)}
 const rpc=(f,b)=>fetch(`${U}/rest/v1/rpc/${f}`,{method:'POST',headers:H,body:JSON.stringify(b)});
 const C={};
+const acct=()=>window.EatFav&&EatFav.client?EatFav.client().catch(()=>null):Promise.resolve(null);
 function list(rid){if(!C[rid])C[rid]=rpc('reviews_for',{p_rid:rid}).then(r=>r.ok?r.json():[]).catch(()=>[]);return C[rid]}
 const css=document.createElement('style');css.textContent=`
 .urv{margin-top:22px}
@@ -42,28 +43,36 @@ const S5=n=>'★'.repeat(n)+'<span style="opacity:.25">'+'★'.repeat(5-n)+'</sp
 function day(t){const d=new Date(t);return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`}
 /* approved reviews, put before the action bar; ok() says the same shop is still open */
 function into(rid,ok,put){list(rid).then(a=>{if(!ok()||!a.length)return;
-  const el=document.createElement('div');el.className='urv';const avg=a.reduce((s,x)=>s+x.stars,0)/a.length;
-  const item=x=>`<div class="urv-i"><div class="urv-m"><b>${E(x.name)}</b><i>${S5(x.stars)}</i><span>${day(x.created_at)}</span></div><p>${E(x.body)}</p></div>`;
-  el.innerHTML=`<h6>网友评论 <b>${avg.toFixed(1)}</b> ${a.length} 条</h6>${a.slice(0,3).map(item).join('')}${a.length>3?`<button type="button" class="urv-more">再看 ${a.length-3} 条</button>`:''}`;
-  const m=el.querySelector('.urv-more');if(m)m.onclick=()=>{m.insertAdjacentHTML('beforebegin',a.slice(3).map(item).join(''));m.remove()};
+  const el=document.createElement('div');el.className='urv';const avg=a.reduce((s,x)=>s+x.stars,0)/a.length;const t=a.filter(x=>x.body);
+  const item=x=>`<div class="urv-i"><div class="urv-m"><b>${E(x.name||'网友')}</b><i>${S5(x.stars)}</i><span>${day(x.created_at)}</span></div><p>${E(x.body)}</p></div>`;
+  el.innerHTML=`<h6>网友评分 <b>${avg.toFixed(1)}</b> ${a.length} 人打分</h6>${t.slice(0,3).map(item).join('')}${t.length>3?`<button type="button" class="urv-more">再看 ${t.length-3} 条</button>`:''}`;
+  const m=el.querySelector('.urv-more');if(m)m.onclick=()=>{m.insertAdjacentHTML('beforebegin',t.slice(3).map(item).join(''));m.remove()};
   put(el)})}
 let F=null,cur=null;
 function form(rid,name){cur=rid;
   if(!F){F=document.createElement('div');F.id='rvf';document.body.appendChild(F);F.addEventListener('click',e=>{if(e.target===F)close()})}
   let stars=0;
-  F.innerHTML=`<form><div class="rvh"><b>写评论</b><button type="button" class="x">取消</button></div><div class="sn">${E(name)}</div>
+  F.innerHTML=`<form><div class="rvh"><b>打分</b><button type="button" class="x">取消</button></div><div class="sn">${E(name)}</div>
    <div class="st">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-label="${i} 星">★</button>`).join('')}</div>
-   <input name="n" maxlength="20" placeholder="昵称" value="${E(ls.get('eat-nick')||'')}" autocomplete="nickname">
-   <textarea name="b" maxlength="500" placeholder="好吃吗？推荐点什么？要注意什么？"></textarea>
-   <div class="rvb"><span>审核通过后显示</span><button type="submit" disabled>提交</button></div></form>`;
+   <input name="n" maxlength="20" placeholder="昵称（可不填）" value="${E(ls.get('eat-nick')||'')}" autocomplete="nickname">
+   <textarea name="b" maxlength="500" placeholder="说两句（可不填）：好吃吗？推荐点什么？"></textarea>
+   <div class="rvb"><span></span><button type="submit" disabled>提交</button></div></form>`;
   const f=F.querySelector('form'),btn=f.querySelector('[type=submit]'),msg=f.querySelector('.rvb span');
-  const check=()=>{btn.disabled=!(stars&&f.n.value.trim()&&f.b.value.trim().length>=2)};
-  f.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{stars=+b.dataset.s;f.querySelectorAll('.st button').forEach(x=>x.classList.toggle('on',+x.dataset.s<=stars));check()});
+  const paint=()=>f.querySelectorAll('.st button').forEach(x=>x.classList.toggle('on',+x.dataset.s<=stars));
+  const check=()=>{btn.disabled=!stars};
+  f.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{stars=+b.dataset.s;paint();check()});
   f.oninput=check;f.querySelector('.x').onclick=close;
+  let sb=null;
+  acct().then(c=>{sb=c;if(cur!==rid||!f.isConnected)return;
+    if(!c){msg.innerHTML='<a href="/eat/pro/" style="color:inherit">登录</a>后，评分会存进你的账号';return}
+    msg.textContent='会存进你的账号，之后可以改';
+    c.rpc('my_reviews').then(r=>{const m=(r.data||[]).find(x=>x.rid===rid);if(!m||cur!==rid||!f.isConnected)return;
+      stars=m.stars;paint();check();if(m.name)f.n.value=m.name;if(m.body)f.b.value=m.body;f.querySelector('.rvh b').textContent='改一下评分'})});
   f.onsubmit=async e=>{e.preventDefault();btn.disabled=true;msg.textContent='提交中…';
-    let r='net';try{const res=await rpc('review_submit',{p_rid:rid,p_name:f.n.value,p_stars:stars,p_body:f.b.value,p_dev:dev});r=res.ok?await res.json():'net'}catch(x){}
-    if(r==='ok'){ls.set('eat-nick',f.n.value.trim());f.innerHTML=`<div class="ok"><b>谢谢！</b><p>审核通过后就会显示在这家店下面。</p></div>`;setTimeout(close,1800);return}
-    msg.textContent={limit:'今天写得有点多了，明天再来吧。',busy:'评论太多还没审完，晚点再试。',name:'昵称 1 到 20 个字。',body:'评论至少 2 个字，最多 500 字。'}[r]||'没提交成功，检查一下网络再试。';check()};
+    const arg={p_rid:rid,p_name:f.n.value,p_stars:stars,p_body:f.b.value,p_dev:dev};let r='net';
+    try{if(sb){const x=await sb.rpc('review_submit',arg);r=x.error?'net':x.data}else{const res=await rpc('review_submit',arg);r=res.ok?await res.json():'net'}}catch(x){}
+    if(r==='ok'){ls.set('eat-nick',f.n.value.trim());delete C[rid];f.innerHTML=`<div class="ok"><b>谢谢！</b><p>${sb?'可以在「我的清单」里看到你的评分。':'评分已记下。'}</p></div>`;setTimeout(close,1600);return}
+    msg.textContent={limit:'今天打分有点多了，明天再来吧。',busy:'现在提交的人太多，晚点再试。',bad:'先点星星打个分。'}[r]||'没提交成功，检查一下网络再试。';check()};
   F.classList.add('on');document.documentElement.style.overflow='hidden'}
 function close(){if(F){F.classList.remove('on');F.innerHTML=''}document.documentElement.style.overflow=''}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&F&&F.classList.contains('on'))close()});

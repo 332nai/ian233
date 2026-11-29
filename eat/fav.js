@@ -2,7 +2,7 @@
    so the list follows the account to another phone. EatFav.has(id) / toggle(id) / list() / btn(id, cls) / on(fn) */
 (function () {
   var SB_URL = 'https://hmipkgllqnyvabcntipb.supabase.co', SB_KEY = 'sb_publishable_9tEEaEglzcirAP7ZRu3DCQ_Weczqod8', LK = 'eat-fav';
-  var set = new Set(), subs = [], sb = null, uid = null;
+  var set = new Set(), subs = [], sb = null, uid = null, email = null;
   try { (JSON.parse(localStorage.getItem(LK) || '[]') || []).forEach(function (i) { set.add(+i); }); } catch (e) {}
   function save() { try { localStorage.setItem(LK, JSON.stringify(Array.from(set))); } catch (e) {} }
   function emit() { subs.forEach(function (f) { try { f(); } catch (e) {} }); document.querySelectorAll('[data-fav]').forEach(paint); }
@@ -56,7 +56,7 @@
       return sb.auth.getSession();
     }).then(function (r) {
       var s = r && r.data && r.data.session; if (!s) return;
-      uid = s.user.id;
+      uid = s.user.id; email = s.user.email || null;
       return sb.from('favs').select('place_id').then(function (q) {
         if (q.error) return;
         var remote = new Set((q.data || []).map(function (x) { return +x.place_id; }));
@@ -71,6 +71,7 @@
   window.EatFav = {
     has: function (id) { return set.has(+id); }, toggle: toggle, btn: btn,
     list: function () { return Array.from(set); }, on: function (f) { subs.push(f); },
-    ready: function () { return ready; }, signedIn: function () { return !!uid; }
+    ready: function () { return ready; }, signedIn: function () { return !!uid; },
+    client: function () { return ready.then(function () { return uid ? sb : null; }); }, email: function () { return email; }
   };
 })();

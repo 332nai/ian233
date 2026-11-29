@@ -17,7 +17,7 @@ h1{font:900 34px/1.1 var(--zh);margin:14px 0 4px}
 .sub{color:var(--sub);font-size:14px;margin:0 0 16px}
 .acct{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:13px 16px;box-shadow:0 8px 22px -18px rgba(60,40,20,.5);margin-bottom:14px;font-size:14px}
 .acct b{font-weight:700}.acct span{flex:1;color:var(--sub)}.acct a{color:var(--red);font-weight:500;white-space:nowrap}
-.tabs{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.tabs[hidden],.acct[hidden]{display:none!important}.tabs{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
 .tabs button{border:0;background:#fff;border-radius:999px;padding:7px 14px;font:500 13px var(--sans);color:var(--ink);cursor:pointer;box-shadow:0 6px 16px -12px rgba(60,40,20,.5)}
 .tabs button.on{background:var(--ink);color:#fff}
 .card{position:relative;display:block;background:#fff;border-radius:18px;padding:14px 96px 14px 16px;margin-bottom:10px;min-height:96px;box-shadow:0 8px 22px -18px rgba(60,40,20,.5)}
@@ -28,6 +28,10 @@ h1{font:900 34px/1.1 var(--zh);margin:14px 0 4px}
 .card .th em{position:relative;font:700 10.5px/1.2 var(--zh);font-style:normal;background:rgba(255,255,255,.88);border-radius:6px;padding:2px 5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .favb{position:absolute;right:22px;bottom:10px;font-size:12px}
 .card .favb span{display:none}
+.seg{display:flex;background:#ebe5db;border-radius:14px;padding:4px;margin:0 0 14px}
+.seg button{flex:1;border:0;background:none;border-radius:11px;padding:9px 0;font:600 14px var(--sans);color:var(--sub);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 4px 12px -8px rgba(60,40,20,.5)}.seg span{font-weight:400;font-size:12px;color:var(--sub)}
+.rv .st{color:var(--red);letter-spacing:1px;font-size:13px;margin-top:4px}.rv .st span{opacity:.25}.rv .bd{font:400 14.5px/1.7 var(--zh);margin-top:6px}.rv .dt{font-size:12px;color:var(--sub);margin-top:4px}
 .empty{text-align:center;padding:60px 10px;color:var(--sub)}
 .empty b{display:block;font:900 22px var(--zh);color:var(--ink);margin-bottom:8px}
 .empty a{display:inline-block;margin-top:18px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px}
@@ -39,6 +43,7 @@ h1{font:900 34px/1.1 var(--zh);margin:14px 0 4px}
 <main>
  <h1>我的清单</h1>
  <p class="sub" id="cnt">想去的、去过还想再去的，都收在这里</p>
+ <div class="seg" id="seg"><button data-m="fav" class="on">收藏 <span id="nf"></span></button><button data-m="rev">我的评分 <span id="nr"></span></button></div>
  <div class="acct" id="acct" hidden></div>
  <div class="tabs" id="tabs" hidden></div>
  <div id="list"></div>
@@ -53,10 +58,20 @@ const dish=x=>(x.d||x.t||'').split(/[、，,]/)[0].replace(/[（(].*$/,'').slice
 const area=a=>String(a||'').replace(/[（(].*$/,'').trim();
 const GRP=[['全部',null],['吃',['zh','jp','kr','asia','west']],['咖啡甜品',['cafe','bake']],['喝一杯',['bar']]];
 let D=[],tab='全部';
+let mode='fav',MY=null;
 function draw(){
-  const ids=EatFav.list().slice().reverse(),by=new Map(D.map(d=>[d.id,d]));
-  let xs=ids.map(i=>by.get(i)).filter(Boolean);
-  const n=xs.length;
+  const by=new Map(D.map(d=>[d.id,d]));
+  const ids=EatFav.list().slice().reverse();
+  let xs=ids.map(i=>by.get(i)).filter(Boolean);const n=xs.length;
+  $('#nf').textContent=n||'';$('#nr').textContent=MY&&MY.length?MY.length:'';
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  if(mode==='rev'){$('#tabs').hidden=true;$('#acct').hidden=true;$('#cnt').textContent='你打过的分和写过的评论';
+    if(!EatFav.signedIn()){$('#list').innerHTML='<div class="empty"><b>登录后可以看到</b>打分时登录账号，评分和评论就会存在这里，换手机也在。<br><a href="/eat/pro/">登录</a></div>';return}
+    if(!MY){$('#list').innerHTML='<div class="empty">加载中…</div>';return}
+    if(!MY.length){$('#list').innerHTML='<div class="empty"><b>还没有打过分</b>打开一家店，点「评论」给它打几颗星。<br><a href="/eat/app/#list">去逛逛</a></div>';return}
+    $('#list').innerHTML=MY.map(r=>{const d=by.get(r.rid);if(!d)return '';const p=EatPat.pal(d.t);return `<a class="card rv" href="/eat/s/${d.id}/"><b>${esc(d.n)}</b><div class="st">${'★'.repeat(r.stars)}<span>${'★'.repeat(5-r.stars)}</span></div>${r.body?`<div class="bd">${esc(r.body)}</div>`:''}<div class="dt">${esc(area(d.a))}　${new Date(r.created_at).toLocaleDateString('zh-CN')}</div><i class="th" data-id="${d.id}" style="background:${p[0]};color:${p[1]}"><em>${esc(dish(d))}</em></i></a>`}).join('');
+    document.querySelectorAll('#list .th').forEach(el=>{const d=by.get(+el.dataset.id);EatPat.paint(el,d.n,d.t+' '+(d.d||''))});return}
+  $('#acct').hidden=false;
   $('#cnt').textContent=n?`收藏了 ${n} 家`:'想去的、去过还想再去的，都收在这里';
   const g=GRP.find(x=>x[0]===tab);if(g&&g[1])xs=xs.filter(d=>g[1].includes(d.c));
   $('#tabs').hidden=n<4;
@@ -66,12 +81,14 @@ function draw(){
   document.querySelectorAll('#list .th').forEach(el=>{const d=by.get(+el.dataset.id);EatPat.paint(el,d.n,d.t+' '+(d.d||''))});
   document.querySelectorAll('#list .fs').forEach(el=>{const b=EatFav.btn(+el.dataset.id);b.addEventListener('click',e=>e.preventDefault());el.replaceWith(b)});
 }
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;draw()}};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.textContent;draw()}};
 function acct(){const a=$('#acct');a.hidden=false;
   a.innerHTML=EatFav.signedIn()?'<b>已登录</b><span>清单会跟着账号，换手机也能看到</span><a href="/eat/pro/">账号</a>':'<b>换手机也想看到？</b><span>登录以后清单会存进账号</span><a href="/eat/pro/">登录</a>'}
 fetch('/eat/data.json').then(r=>r.json()).then(a=>{D=a;draw()});
 EatFav.on(()=>{if(D.length)draw()});
-EatFav.ready().then(acct);
+EatFav.ready().then(()=>{acct();EatFav.client().then(c=>{if(!c){MY=[];if(D.length)draw();return}c.rpc('my_reviews').then(r=>{MY=r.error?[]:(r.data||[]);if(D.length)draw()})})});
+if(location.hash==='#rev')mode='rev';
 })();
 </script>
 </body>
