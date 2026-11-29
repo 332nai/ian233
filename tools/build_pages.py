@@ -92,7 +92,7 @@ def page(d, near):
     ld = {'@context': 'https://schema.org', '@type': 'Restaurant', 'name': d['n'], 'address': {'@type': 'PostalAddress', 'addressLocality': area, 'addressRegion': 'NSW', 'addressCountry': 'AU'},
           'servesCuisine': d['t'], 'url': url}
     if d.get('r') in ('2', '3', '4', '5'):
-        ld['review'] = {'@type': 'Review', 'author': {'@type': 'Person', 'name': '老杨'}, 'reviewRating': {'@type': 'Rating', 'ratingValue': d['r'], 'bestRating': '5'}, 'reviewBody': d.get('i') or ''}
+        ld['review'] = {'@type': 'Review', 'author': {'@type': 'Organization', 'name': '悉尼小报'}, 'reviewRating': {'@type': 'Rating', 'ratingValue': d['r'], 'bestRating': '5'}, 'reviewBody': d.get('i') or ''}
     nb = ''.join('<a href="/eat/s/%d/"><i style="background:%s;color:%s">%s</i><div><b>%s</b><span>%s %s</span></div><em>%s</em></a>' % (
         x['id'], pal(x['t'])[0], pal(x['t'])[1], e(dish(x)[:2]), e(x['n']), e(x['t']), e(plain(x['a'])), '★' * int(x['r']) if x['r'] in '2345' else '') for x in near)
     price = (' 人均约 $%s' % d['p']) if d.get('p') else ''
@@ -120,7 +120,6 @@ def page(d, near):
  <div class="m">{e(d['t'])} {e(d['a'])}{price}</div>
  <div class="body">{e(d.get('i'))}</div>
  {('<div class="must">推荐：' + e(d['d']) + '</div>') if d.get('d') else ''}
- <div class="by">老杨 {e((d.get('dt') or '').replace('-', '.'))} 吃过</div>
  {('<section class="near"><h2>附近还有</h2>' + nb + '</section>') if nb else ''}
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">全部店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
