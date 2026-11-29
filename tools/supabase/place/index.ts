@@ -66,11 +66,13 @@ function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
 }
 // how alike two names are: shared characters for Chinese, shared words for English
 function alike(a: string, b: string) {
-  const norm = (s: string) => s.toLowerCase().replace(/[（(].*?[）)]/g, "").replace(/[^a-z0-9一-鿿 ]/g, " ");
+  const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[（(].*?[）)]/g, "").replace(/['’`]/g, "").replace(/[^a-z0-9一-鿿 ]/g, " ");
   const A = norm(a), B = norm(b);
   const zh = (s: string) => new Set([...s.replace(/[^一-鿿]/g, "")]);
-  const en = (s: string) => new Set(s.split(/\s+/).filter((w) => w.length > 1 && !["the", "and", "restaurant", "cafe", "sydney", "bar"].includes(w)));
-  const j = (x: Set<string>, y: Set<string>) => { if (!x.size || !y.size) return 0; let n = 0; x.forEach((c) => y.has(c) && n++); return n / Math.min(x.size, y.size); };
+  const STOP = ["the", "and", "restaurant", "cafe", "sydney", "bar", "by", "omakase", "dining", "kitchen", "chef", "co", "eatery"];
+  const en = (s: string) => { const all = s.split(/\s+/).filter((w) => w.length > 1); const k = all.filter((w) => !STOP.includes(w)); return new Set(k.length ? k : all); };
+  const same = (a: string, b: string) => a === b || (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a)));
+  const j = (x: Set<string>, y: Set<string>) => { if (!x.size || !y.size) return 0; let n = 0; x.forEach((c) => { for (const d of y) if (same(c, d)) { n++; break; } }); return n / Math.min(x.size, y.size); };
   return Math.max(j(zh(A), zh(B)), j(en(A), en(B)));
 }
 const plain = (s: string) => s.replace(/（.*?）|\(.*?\)/g, "").trim();
@@ -178,7 +180,7 @@ export async function handle(req: Request): Promise<Response> {
   if (req.method !== "POST") return out({ error: "method" }, 405);
   if (origin && !ORIGINS.includes(origin)) return out({ error: "origin" }, 403);
   if (!GKEY) return out({ error: "no_key" }, 503);
-  let body: { op?: string; ids?: number[]; full?: boolean; limit?: number };
+  let body: { op?: string; ids?: number[]; full?: boolean; limit?: number; rematch?: number[] };
   try { body = await req.json(); } catch { return out({ error: "bad_json" }, 400); }
   try {
     const table = await rows();
@@ -209,7 +211,10 @@ export async function handle(req: Request): Promise<Response> {
       const all = await data();
       const limit = Math.min(Number(body.limit ?? 40), 80);
       const stale = (r?: Row) => !r || !r.fetched_at || Date.now() - Date.parse(r.fetched_at) > 28 * 86400_000;
-      const todo = all.filter((d) => stale(byRid.get(d.id))).slice(0, limit);
+      // rematch: ids whose Google match was wrong or missing; they are matched again from scratch
+      const re = new Set<number>((Array.isArray(body.rematch) ? body.rematch : []).map(Number).slice(0, 30));
+      for (const id of re) { const r = byRid.get(id); if (r) { r.place_id = null; r.fetched_at = null as unknown as string; } }
+      const todo = all.filter((d) => re.has(d.id) || stale(byRid.get(d.id))).slice(0, limit);
       const report: unknown[] = [], put: Partial<Row>[] = [];
       for (const d of todo) {
         const r = byRid.get(d.id);
