@@ -44,7 +44,7 @@ function day(t){const d=new Date(t);return `${d.getFullYear()}.${d.getMonth()+1}
 function into(rid,ok,put){list(rid).then(a=>{if(!ok()||!a.length)return;
   const el=document.createElement('div');el.className='urv';const avg=a.reduce((s,x)=>s+x.stars,0)/a.length;
   const item=x=>`<div class="urv-i"><div class="urv-m"><b>${E(x.name)}</b><i>${S5(x.stars)}</i><span>${day(x.created_at)}</span></div><p>${E(x.body)}</p></div>`;
-  el.innerHTML=`<h6>网友评论 <b>${avg.toFixed(1)}</b> · ${a.length} 条</h6>${a.slice(0,3).map(item).join('')}${a.length>3?`<button type="button" class="urv-more">再看 ${a.length-3} 条</button>`:''}`;
+  el.innerHTML=`<h6>网友评论 <b>${avg.toFixed(1)}</b> ${a.length} 条</h6>${a.slice(0,3).map(item).join('')}${a.length>3?`<button type="button" class="urv-more">再看 ${a.length-3} 条</button>`:''}`;
   const m=el.querySelector('.urv-more');if(m)m.onclick=()=>{m.insertAdjacentHTML('beforebegin',a.slice(3).map(item).join(''));m.remove()};
   put(el)})}
 let F=null,cur=null;

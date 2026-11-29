@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>访问统计 · 悉尼小报</title>
+<title>访问统计 悉尼小报</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#141414;--red:#d6342a;--line:#e7e1d8;--sub:#77736c;--zh:'Noto Serif SC',serif;--sans:'Noto Sans SC',system-ui,sans-serif}
@@ -59,7 +59,7 @@ async function load(){
    <div class="card"><h2>从哪来（按人数）</h2><table>${d.refs.map(x=>`<tr><td>${esc(x.ref)}</td><td>${x.n}</td></tr>`).join('')||'<tr><td>还没有数据</td><td></td></tr>'}</table></div>
    <div class="card"><h2>最常打开的页面</h2><table>${d.pages.map(x=>`<tr><td><a href="${esc(x.path)}" target="_blank">${esc(label(x.path))}</a></td><td>${x.n}</td></tr>`).join('')||'<tr><td>还没有数据</td><td></td></tr>'}</table></div>
    <div class="card"><h2>被看得最多的店</h2><table>${d.shops.map(x=>`<tr><td><a href="/eat/s/${esc(x.x)}/" target="_blank">${esc(names.get(+x.x)||x.x)}</a></td><td>${x.n}</td></tr>`).join('')||'<tr><td>还没有数据</td><td></td></tr>'}</table></div>
-   <div class="card"><h2>动作</h2><table>${d.events.map(x=>`<tr><td>${esc(EV[x.ev]||x.ev)}</td><td>${x.n} 次 · ${x.people} 人</td></tr>`).join('')}</table></div>`;
+   <div class="card"><h2>动作</h2><table>${d.events.map(x=>`<tr><td>${esc(EV[x.ev]||x.ev)}</td><td>${x.n} 次 ${x.people} 人</td></tr>`).join('')}</table></div>`;
   $('#app').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{days=+b.dataset.d;load()});
 }
 (async function(){

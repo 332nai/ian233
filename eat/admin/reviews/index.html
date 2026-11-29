@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>评论审核 · 悉尼小报</title>
+<title>评论审核 悉尼小报</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#141414;--red:#d6342a;--g1:#f4f3f1;--line:#e3e1dc;--sub:#77736c;--zh:'Noto Serif SC',serif;--sans:'Noto Sans SC',system-ui,sans-serif}
@@ -75,7 +75,7 @@ function draw(){
   const rows=S.rows.filter(r=>r.status===S.tab);
   $('#app').innerHTML=`<h1>评论审核</h1><div class="tabs">${[['pending','待审核'],['ok','已通过'],['hidden','已隐藏']].map(([k,t])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${t} ${n(k)}</button>`).join('')}</div>
   ${rows.length?rows.map(r=>`<div class="it" data-id="${r.id}"><div class="sh">${esc(S.names.get(r.rid)||('店 #'+r.rid))}</div>
-   <div class="t">${esc(r.name)} · <s>${'★'.repeat(r.stars)}</s> · ${new Date(r.created_at).toLocaleString('zh-CN',{timeZone:'Australia/Sydney'})}</div><p>${esc(r.body)}</p>
+   <div class="t">${esc(r.name)} <s>${'★'.repeat(r.stars)}</s> ${new Date(r.created_at).toLocaleString('zh-CN',{timeZone:'Australia/Sydney'})}</div><p>${esc(r.body)}</p>
    <div class="bt">${r.status!=='ok'?'<button class="ok" data-a="ok">通过</button>':''}${r.status!=='hidden'?'<button data-a="hidden">隐藏</button>':''}<button class="del" data-a="del">删除</button></div></div>`).join(''):'<div class="empty">没有</div>'}`;
   $('#app').onclick=async e=>{
     const t=e.target.closest('[data-t]');if(t){S.tab=t.dataset.t;return draw()}

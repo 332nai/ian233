@@ -27,7 +27,7 @@
   function card(x) {
     var c = pal(x.t);
     return '<div class="top" style="background:' + c[0] + ';color:' + c[1] + '">' + (window.EatPat ? EatPat.svg(x.n, x.t + ' ' + (x.d || ''), c[1]) : '') + '<span class="ty">' + esc(x.t) + '</span><span class="dish">' + esc(dish(x)) + '</span></div>' +
-      '<div class="bt"><div class="nm">' + esc(x.n) + '</div><div class="mt"><span class="ad">' + esc(String(x.a || '').replace(/[（(,].*$/, '').trim()) + (x.p ? ' · $' + x.p : '') + '</span><span class="st">' + stars(x.r) + '</span></div></div>';
+      '<div class="bt"><div class="nm">' + esc(x.n) + '</div><div class="mt"><span class="ad">' + esc(String(x.a || '').replace(/[（(,].*$/, '').trim()) + (x.p ? ' $' + x.p : '') + '</span><span class="st">' + stars(x.r) + '</span></div></div>';
   }
   var injected = false;
 

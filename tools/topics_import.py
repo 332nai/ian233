@@ -123,7 +123,7 @@ def from_json(path):
         if lay in ('spot', 'spot_clean', 'spot_rich'):
             sub = [x for x in (p.get('award'), p.get('where'), p.get('tag'), p.get('award2')) if x]
             text = p.get('text') or ''.join(p.get('lines') or [])
-            items.append({'name': p.get('name', ''), 'sub': ' · '.join(sub).replace('｜', ' · '), 'text': text, 'price': p.get('price') or ''})
+            items.append({'name': p.get('name', ''), 'sub': ' '.join(sub).replace('｜', ' '), 'text': text, 'price': p.get('price') or ''})
         elif lay in ('list_clean', 'spot_list'):
             more += [{'name': e.get('name', ''), 'text': e.get('text', ''), 'sub': e.get('addr', '')} for e in p.get('entries', [])]
     out = [{'h': '', 'items': items}]

@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.9);backdrop
 .hd .mp{margin-left:auto;font-size:13px;color:var(--sub)}
 main{max-width:680px;margin:0 auto;padding:6px 18px 0}
 .cov{border-radius:22px;padding:16px 18px;height:150px;display:flex;flex-direction:column;justify-content:space-between}
-.cov span{font-size:12.5px;opacity:.85}.cov b{font:700 16px/1.3 var(--zh);align-self:flex-start;background:rgba(255,255,255,.88);padding:3px 10px;border-radius:9px}.cov b:before{content:'招牌 · ';font-weight:400;opacity:.7}
+.cov span{font-size:12.5px;opacity:.85}.cov b{font:700 16px/1.3 var(--zh);align-self:flex-start;background:rgba(255,255,255,.88);padding:3px 10px;border-radius:9px}.cov b:before{content:'招牌 ';font-weight:400;opacity:.7}
 .xph{margin:0 -18px 6px;padding:0 18px}
 h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .en{margin:-2px 0 8px;color:var(--sub);font-size:14px}
@@ -87,15 +87,15 @@ def page(d, near):
     url = '%s/eat/s/%d/' % (SITE, d['id'])
     area = plain(d['a'])
     desc = re.sub(r'\s+', ' ', d.get('i') or '')[:110]
-    title = '%s · %s · 悉尼小报' % (d['n'], area)
+    title = '%s %s 悉尼小报' % (d['n'], area)
     gq = 'https://www.google.com/maps/search/?api=1&query=' + quote(re.sub(r'（.*?）', '', d['n']) + ' ' + re.sub(r'（.*?）', '', d['a']) + ' Sydney')
     ld = {'@context': 'https://schema.org', '@type': 'Restaurant', 'name': d['n'], 'address': {'@type': 'PostalAddress', 'addressLocality': area, 'addressRegion': 'NSW', 'addressCountry': 'AU'},
           'servesCuisine': d['t'], 'url': url}
     if d.get('r') in ('2', '3', '4', '5'):
         ld['review'] = {'@type': 'Review', 'author': {'@type': 'Person', 'name': '老杨'}, 'reviewRating': {'@type': 'Rating', 'ratingValue': d['r'], 'bestRating': '5'}, 'reviewBody': d.get('i') or ''}
-    nb = ''.join('<a href="/eat/s/%d/"><i style="background:%s;color:%s">%s</i><div><b>%s</b><span>%s · %s</span></div><em>%s</em></a>' % (
+    nb = ''.join('<a href="/eat/s/%d/"><i style="background:%s;color:%s">%s</i><div><b>%s</b><span>%s %s</span></div><em>%s</em></a>' % (
         x['id'], pal(x['t'])[0], pal(x['t'])[1], e(dish(x)[:2]), e(x['n']), e(x['t']), e(plain(x['a'])), '★' * int(x['r']) if x['r'] in '2345' else '') for x in near)
-    price = (' · 人均约 $%s' % d['p']) if d.get('p') else ''
+    price = (' 人均约 $%s' % d['p']) if d.get('p') else ''
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -105,7 +105,7 @@ def page(d, near):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="悉尼小报">
-<meta property="og:title" content="{e(d['n'])} · {e(area)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(d['n'])} {e(area)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -117,13 +117,13 @@ def page(d, near):
  <div class="cov" style="background:{bg};color:{fg}"><span>{e(d['t'])}</span><b>{e(dish(d))}</b></div>
  <h1>{e(d['n'])}</h1>{('<div class="en">' + e(d['ne']) + '</div>') if d.get('ne') and d['ne'] != d['n'] else ''}
  <div class="rate r{e(d['r'])}">{stars(d['r'])}</div>
- <div class="m">{e(d['t'])} · {e(d['a'])}{price}</div>
+ <div class="m">{e(d['t'])} {e(d['a'])}{price}</div>
  <div class="body">{e(d.get('i'))}</div>
  {('<div class="must">推荐：' + e(d['d']) + '</div>') if d.get('d') else ''}
  <div class="by">老杨 {e((d.get('dt') or '').replace('-', '.'))} 吃过</div>
  {('<section class="near"><h2>附近还有</h2>' + nb + '</section>') if nb else ''}
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">全部店</a><a href="/eat/ai/">问 AI 搭子</a></div>
- <footer>悉尼小报 · ian233.com</footer>
+ <footer>悉尼小报 ian233.com</footer>
  <div class="acts"><a class="gmap" href="{gq}" target="_blank" rel="noopener">{PIN}Google 地图</a><button class="again shr" type="button">{SHARE}分享</button><a class="grev" href="{gq}">{CHAT}评论</a></div>
 </main>
 <div class="toast" id="toast">链接已复制</div>
@@ -227,13 +227,13 @@ def topic_page(t, names, others):
                 ('<div class="sb">%s</div>' % e(sub)) if sub and not tagline else '',
                 ('<div class="sb">%s</div>' % e(it['price'])) if it.get('price') else ''))
     more = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (o['slug'], KIND[o['kind']][0], KIND[o['kind']][1], e(o['title']), e(o['sub'])) for o in others)
-    return head(t['title'] + ' · 悉尼小报', t['sub'] + '。' + t['intro'][:80], url) + f"""<main>
+    return head(t['title'] + ' 悉尼小报', t['sub'] + '。' + t['intro'][:80], url) + f"""<main>
  <div class="th" style="background:{bg};color:{fg}"><span class="k">{e(t['kind'])}</span><h1>{e(t['title'])}</h1><p>{e(t['sub'])}</p></div>
  {('<p class="intro">' + e(t['intro']) + '</p>') if t['intro'] else ''}
  {''.join(body)}
  <section class="tl"><h2>更多专题</h2>{more}</section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
- <footer>悉尼小报 · ian233.com</footer>
+ <footer>悉尼小报 ian233.com</footer>
 </main>
 </body>
 </html>
@@ -248,11 +248,11 @@ def topics_index(T):
             continue
         sec.append('<h2>%s</h2>' % e({'吃': '吃', '喝': '喝', '玩': '玩', '街区': '街区指南'}[k]) + ''.join(
             '<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (t['slug'], KIND[k][0], KIND[k][1], e(t['title']), e(t['sub'])) for t in ts))
-    return head('专题 · 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '') + f"""<main>
+    return head('专题 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '') + f"""<main>
  <h1>专题</h1>
  <section class="tl">{''.join(sec)}</section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
- <footer>悉尼小报 · ian233.com</footer>
+ <footer>悉尼小报 ian233.com</footer>
 </main>
 </body>
 </html>
@@ -263,7 +263,7 @@ def build_topics(repo, D):
     src = os.path.join(repo, 'tools/topics.json')
     if not os.path.exists(src):
         return []
-    T = json.load(open(src, encoding='utf8'))
+    T = json.loads(re.sub(r'\s*[·・]\s*', '\u2003', open(src, encoding='utf8').read()))
     names = {}
     for d in D:
         for n in (d['n'], d.get('ne') or ''):
@@ -316,12 +316,12 @@ def channel_page(ch, D, T):
     kind = {'eat': '吃', 'drink': '喝', 'play': '玩', 'area': '街区'}[slug]
     chips = ''.join('<a href="/eat/app/?c=%s#list">%s<span>%d</span></a>' % (c, CNAME[c], sum(1 for d in D if d.get('c') == c)) for c in cats)
     picks = sorted([d for d in D if d.get('c') in cats and d.get('r') == '5'], key=lambda d: d.get('dt') or '', reverse=True)[:8]
-    pk = ''.join('<a href="/eat/s/%d/"><i style="background:%s;color:%s">%s</i><div><b>%s</b><span>%s · %s</span></div><em>★★★★★</em></a>' % (
+    pk = ''.join('<a href="/eat/s/%d/"><i style="background:%s;color:%s">%s</i><div><b>%s</b><span>%s %s</span></div><em>★★★★★</em></a>' % (
         d['id'], pal(d['t'])[0], pal(d['t'])[1], e(dish(d)[:2]), e(d['n']), e(d['t']), e(plain(d['a']))) for d in picks)
     ts = [t for t in T if t['kind'] == kind]
     tl = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (t['slug'], bg, fg, e(t['title']), e(t['sub'])) for t in ts)
     url = '%s/eat/c/%s/' % (SITE, slug)
-    h = head('%s · 悉尼小报' % name, '悉尼小报 · %s：%s' % (name, line), url, '')
+    h = head('%s 悉尼小报' % name, '悉尼小报 %s：%s' % (name, line), url, '')
     h = h.replace('<style>' + TCSS + '</style>', '<style>' + CCSS + '</style>').replace('data-label="专题"', 'data-label="%s"' % name)
     return h + f"""<main>
  <div class="chh" style="background:{bg};color:{fg}"><h1>{name}</h1><p>{e(line)}</p></div>
@@ -329,7 +329,7 @@ def channel_page(ch, D, T):
  {('<section class="tl"><h2>专题</h2>' + tl + '</section>') if tl else ''}
  {('<section class="pk"><h2>最近的五星</h2>' + pk + '</section>') if pk else ''}
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
- <footer>悉尼小报 · ian233.com</footer>
+ <footer>悉尼小报 ian233.com</footer>
 </main>
 </body>
 </html>
@@ -338,7 +338,7 @@ def channel_page(ch, D, T):
 
 def build_channels(repo, D):
     src = os.path.join(repo, 'tools/topics.json')
-    T = json.load(open(src, encoding='utf8')) if os.path.exists(src) else []
+    T = json.loads(re.sub(r'\s*[·・]\s*', '\u2003', open(src, encoding='utf8').read())) if os.path.exists(src) else []
     out = []
     for ch in CH:
         p = os.path.join(repo, 'eat/c', ch[0])
