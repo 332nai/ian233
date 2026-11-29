@@ -77,6 +77,18 @@ function todayQ(q: string) {
   if (/周末|weekend/i.test(q)) return d === 0 || d === 6;
   return TODAY.test(q);
 }
+// a meal named in the question ("今晚", "明天中午", "周五晚上" asked at noon) is about later when it is not the current part of the day
+const PARTS: [RegExp, number, number][] = [
+  [/早上|早餐|早饭|早茶|brunch|早午餐/i, 5, 11], [/中午|午饭|午餐|午市/, 10, 15], [/下午|下午茶/, 13, 17],
+  [/傍晚/, 16, 19], [/晚上|晚饭|晚餐|今晚|晚市|tonight/i, 16, 22], [/宵夜|夜宵|深夜/, 20, 28],
+];
+function sydHour() { return Number(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hour: "numeric", hourCycle: "h23" }).format(new Date())); }
+function partNow(q: string) {
+  const hit = PARTS.filter(([re]) => re.test(q));
+  if (!hit.length) return true;
+  const h = sydHour();
+  return hit.some(([, a, b]) => (h >= a && h < b) || (b > 24 && h < b - 24));
+}
 function lateNow() { const h = Number(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hour: "numeric", hourCycle: "h23" }).format(new Date())); return h >= 20 || h < 6; }
 
 const stars = (r: string) => (r === "X" ? "不推荐" : r ? r + "星" : "专题收录，未评分");
@@ -340,7 +352,7 @@ export async function handle(req: Request): Promise<Response> {
       if (NEAR.test(q) && !here && !c?.place) note = /[\u4e00-\u9fff]/.test(q) ? "没拿到你的位置，先按口碑推荐几家；点输入框左边的定位按钮，就能按距离推荐。" : "I could not get your location, so here are well rated picks. Tap the pin by the input box for nearby ones.";
     }
     // opening hours: when the question is about now (or it is late), drop places Google says are closed
-    const nowQ = (!LATER.test(q) || todayQ(q)) && (NOW.test(q) || todayQ(q) || lateNow());
+    const nowQ = (!LATER.test(q) || todayQ(q)) && partNow(q) && (NOW.test(q) || todayQ(q) || lateNow());
     let H = await hours(ids.slice(0, nowQ ? 20 : 8));
     if (nowQ) {
       const open = ids.filter((i) => H[i]?.open !== false);

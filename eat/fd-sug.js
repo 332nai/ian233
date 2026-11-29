@@ -30,7 +30,22 @@ let deck={},seen=new Set();
 function draw(kind,n){/* deals without repeats until a kind runs out, then reshuffles it */
   const all=Q.filter(([t,s,c])=>okC(c)&&(!/\{wx\}/.test(t)||WXT)&&(kind==='wx'?/\{wx\}/.test(t):kind==='slot'?s===slot&&!/\{wx\}/.test(t):s==='*'&&!/\{wx\}/.test(t))).map(x=>fill(x[0]));
   const out=[];for(let i=0;i<n&&all.length;i++){if(!deck[kind]||!deck[kind].length)deck[kind]=shuf(all.filter(x=>!out.includes(x)));const x=deck[kind].pop();if(x&&!out.includes(x))out.push(x)}return out}
-function sugList(){return [...new Set([...draw('wx',1),...draw('slot',WXT?2:3),...draw('any',1)])].slice(0,4)}
+/* looking ahead: the next meal people plan for (tonight at lunch, tomorrow at night, the weekend on Friday) */
+const ORD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ZH=['周日','周一','周二','周三','周四','周五','周六'];
+const TI=(ORD.indexOf(SYD.d)+1)%7,TMR=ZH[TI],TWE=TI===0||TI===6;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function ahead(){const o=[],today=DAYZH;
+  const lunchWd=['CBD 午饭吃什么','一个人吃午饭','午饭 20 刀以内','同事几个人吃午饭','午饭想吃碗面'],lunchWe=['带家人吃午饭','早茶点心最好的','午饭吃顿好的','逛街顺便吃午饭'];
+  const dinWd=['下班吃什么','一个人吃晚饭','晚饭人均 30 以内','下班约朋友吃饭','想吃火锅'],dinFri=['聚餐去哪','约会要有氛围','喝一杯再吃宵夜','几个人吃顿好的'],dinWe=['晚饭吃顿好的','带爸妈吃饭，要能订位','四个人聚餐人均 50','想吃日式烤肉'];
+  const brk=['值得排队的 Brunch','去哪喝早茶','来杯好咖啡配可颂'];
+  if(H>=5&&H<10)o.push(`${today}中午，${pick(WKEND?lunchWe:lunchWd)}`);
+  else if(H>=10&&H<17)o.push(`${today}晚上，${pick(FRI?dinFri:WKEND?dinWe:dinWd)}`);
+  else if(H>=17&&H<21)o.push(`明天${TMR}${TWE?'早上，'+pick(brk):'中午，'+pick(lunchWd)}`);
+  else{o.push(`明天${TMR}中午，${pick(TWE?lunchWe:lunchWd)}`);o.push(`明天${TMR}晚上，${pick(TI===5?dinFri:TWE?dinWe:dinWd)}`)}
+  if(FRI&&H>=11)o.push(`周六早上，${pick(brk)}`);
+  if(SYD.d==='Sat'&&H>=11)o.push(`明天周日，${pick(['去哪喝早茶','带家人吃午饭','值得排队的 Brunch'])}`);
+  return o}
+function sugList(){const a=ahead();const nA=Math.min(a.length,2);return [...new Set([...draw('wx',1),...shuf(a).slice(0,nA),...draw('slot',Math.max(1,(WXT?3:4)-nA-1)),...draw('any',1)])].slice(0,4)}
 
 const subs=[];
 fetch('https://api.open-meteo.com/v1/forecast?latitude=-33.87&longitude=151.21&current=temperature_2m,precipitation,weather_code&timezone=Australia%2FSydney').then(r=>r.json()).then(j=>{const c=j.current||{},t=Math.round(c.temperature_2m),w=c.weather_code||0,rain=(c.precipitation||0)>0||(w>=51&&w<=99);if(!isFinite(t))return;
