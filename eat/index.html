@@ -187,7 +187,6 @@ header{border-bottom:1px solid var(--line)}
  </section>
  <nav class="go4" id="go4"></nav>
 </main>
-<div class="arc" id="arc"></div>
 
 <main class="wrap">
  <section class="fd rv" id="fd">
@@ -196,13 +195,6 @@ header{border-bottom:1px solid var(--line)}
  </section>
  <section class="tp-h rv"><div class="nw-h"><h2>专题</h2><a href="/eat/t/">全部 →</a></div><div class="tps" id="tps"></div></section>
 
- <section class="quote rv" id="quote"></section>
-
- <section class="pk rv"><div class="nw-h"><h2>帮我选</h2></div>
-  <a href="/eat/app/#spin"><b>转一转</b><span>区域、菜系、星级随机组合，拉一下就有答案</span><i>→</i></a>
-  <a href="/eat/app/#brawl"><b>大乱斗</b><span>两家对决，一轮一轮选到只剩一家</span><i>→</i></a>
-  <a href="/eat/cut/"><b>划掉</b><span>和朋友轮流划掉不想去的，剩下的就去</span><i>→</i></a>
- </section>
  <div id="protz"></div>
 </main>
 
@@ -229,8 +221,8 @@ function layArc(){const els=[...document.querySelectorAll('.cd')],n=els.length,{
  els.forEach((el,i)=>{let k=((i-pos)%n+n)%n;if(k>n/2)k-=n;const out=Math.abs(k)>vis;el.style.transform=`rotate(${k*step}deg)`;el.style.opacity=out?0:1;el.style.zIndex=100-Math.round(Math.abs(k)*4);el.style.pointerEvents=out?'none':''})}
 function buildArc(){pool=pick(24);$('#arc').innerHTML=pool.map(x=>`<div class="cd" data-i="${D.indexOf(x)}" style="opacity:0">${cardHTML(x)}</div>`).join('');requestAnimationFrame(()=>requestAnimationFrame(layArc))}
 function arcPlay(){clearInterval(arcT);arcT=setInterval(()=>{if(!drag&&!document.hidden){pos+=1;layArc()}},4200)}
-buildArc();arcPlay();addEventListener('resize',layArc);
-{const A=$('#arc');let vx=0,lx=0,lt=0;const ppc=()=>1500*arcGeo().step*Math.PI/180;
+if($('#arc')){buildArc();arcPlay();addEventListener('resize',layArc);}
+if($('#arc')){const A=$('#arc');let vx=0,lx=0,lt=0;const ppc=()=>1500*arcGeo().step*Math.PI/180;
  A.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,p:pos,id:e.pointerId};moved=false;vx=0;lx=e.clientX;lt=performance.now()});
  A.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-drag.y)){moved=true;A.classList.add('drag');try{A.setPointerCapture(drag.id)}catch(_){}}
   if(!moved)return;const t=performance.now();vx=(e.clientX-lx)/Math.max(1,t-lt);lx=e.clientX;lt=t;pos=drag.p-dx/ppc();layArc()});
@@ -289,7 +281,7 @@ async function run(q,typed){q=(q||'').trim();if(!q||busy)return;busy=true;const 
 /* ===== quote of the day ===== */
 (function(){const five=D.filter(x=>+x.r===5&&x.i);const day=Math.floor(Date.now()/864e5);const x=five[day%five.length];
  let sent=(x.i.split(/[。！]/).find(s=>s.length>=14&&s.length<=58)||x.i.slice(0,56))+'。';
- $('#quote').innerHTML=`<q>${esc(sent)}</q><div class="by"><div><b>${esc(x.n)}</b><span>${esc(x.a)}</span></div></div>`;
+ if(!$('#quote'))return;$('#quote').innerHTML=`<q>${esc(sent)}</q><div class="by"><div><b>${esc(x.n)}</b><span>${esc(x.a)}</span></div></div>`;
  $('#quote').style.cursor='pointer';$('#quote').onclick=()=>openSheet(x)})();
 /* ===== tiles visuals: the tiles were replaced by the 帮我选 list (2026-11-29) ===== */
 if(0){$('#tmap').innerHTML=`<svg viewBox="0 0 240 150" width="100%" style="max-width:300px"><path d="M10 95 C60 80 100 100 150 70 S230 60 240 40" fill="none" stroke="#dcd8d1" stroke-width="16" stroke-linecap="round"/>${D.slice(0,60).map((x,i)=>{const X=(x.xy?x.xy[0]:i*13)%220+10,Y=(x.xy?x.xy[1]:i*7)%130+10;return ''}).join('')}${Array.from({length:26},(_,i)=>`<circle cx="${20+((i*53)%200)}" cy="${18+((i*37)%115)}" r="${i%5?4:6}" fill="${['#d6342a','#ef7b3a','#141414'][i%3]}"/>`).join('')}</svg>`;}

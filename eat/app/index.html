@@ -951,7 +951,7 @@ html body .ctrl{top:118px;right:14px;border:0;box-shadow:0 10px 30px -14px rgba(
   <div id="mqw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mq" placeholder="搜索店名、区域或菜" autocomplete="off"><button id="mqx" aria-label="clear">×</button></div><div id="mlg"></div><div class="ctrl"><button id="zme" aria-label="locate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><rect x="7" y="7" width="10" height="10"/></svg></button><button id="zin">+</button><button id="zout">−</button><button id="zreset" style="font-size:14px">⟲</button></div>
   <div class="jump" id="jump"></div><div id="peek"></div><div id="toast" style="display:none"></div><div class="note" id="note">示意地图：位置按区域近似标注。双指缩放，点圆点看介绍。</div>
 </div>
-<div id="side"><input id="search2" class="search2"><div id="list"></div></div>
+<div id="side"><input id="search2" class="search2"><div id="arcw"></div><div id="list"></div></div>
 </div>
 <div id="spin"><div class="rays"></div><div class="floor"></div><div class="sp-in">
  <div class="stage">
@@ -2055,5 +2055,9 @@ body[data-v=list] header{position:sticky!important;top:0;z-index:40;background:r
 body[data-v=list] #fbar{padding:6px 16px 2px!important;width:auto!important;right:auto!important}body[data-v=list] #fbar .fb{width:auto!important;height:34px!important;padding:0 14px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--sans)!important;font-size:13px!important;overflow:visible!important}
 </style>
 <script>addEventListener('load',()=>{if(/^#list/.test(location.hash))setTimeout(()=>scrollTo(0,0),0)})</script>
+<script src="/eat/arc.js"></script>
+<style>#sc h2,#sc h3,#sc h1{padding-right:84px}#arcw{display:none;margin:-10px -16px 0}#arcw .arc{height:310px}body[data-v=list] #arcw{display:block}</style>
+<script>addEventListener('load',()=>{try{const P=D.map((d,i)=>[d,i]).filter(([d])=>+d.r>=4).sort(()=>Math.random()-.5).slice(0,24);
+EatArc.mount(document.getElementById('arcw'),P.map(([d])=>({n:d.n,a:d.a,t:d.t,r:d.r,p:d.p,d:d.d})),k=>open(P[k][1]))}catch(e){console.warn(e)}})</script>
 </body>
 </html>
