@@ -130,6 +130,7 @@ def page(d, near):
 <script src="/eat/pat.js"></script>
 <script>try{{EatPat.paint(document.querySelector('#pg .cov'),{json.dumps(d['n'], ensure_ascii=False)},{json.dumps(d['t'] + ' ' + (d.get('d') or ''), ensure_ascii=False)})}}catch(e){{}}</script>
 <script src="/eat/photos.js"></script>
+<script src="/eat/fav.js"></script>
 <script src="/eat/place.js"></script>
 <script src="/eat/reviews.js"></script>
 <script>
@@ -137,6 +138,7 @@ def page(d, near):
 try{{EatPhotos.into(id,()=>!pg.querySelector('.xph'),s=>pg.querySelector('.cov').replaceWith(s))}}catch(e){{}}
 try{{EatPlace.into(id,()=>!pg.querySelector('.gp'),b=>pg.querySelector('.m').after(b));EatPlace.links(id,pg,{json.dumps(re.sub(r'（.*?）', '', d['n']) + ' ' + re.sub(r'（.*?）', '', d['a']), ensure_ascii=False)})}}catch(e){{}}
 try{{EatReviews.attach(id,pg,name)}}catch(e){{}}
+try{{const r=pg.querySelector('.rate');const w=document.createElement('div');w.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap';r.before(w);w.append(r,EatFav.btn(id,'pill'))}}catch(e){{}}
 const t=document.getElementById('toast');
 pg.querySelector('.shr').onclick=async()=>{{const u=location.href.split('#')[0];try{{EatStats.ev('share',id)}}catch(e){{}}
   if(navigator.share){{try{{await navigator.share({{title:document.title,url:u}});return}}catch(e){{if(e&&e.name==='AbortError')return}}}}

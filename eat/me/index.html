@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的清单　悉尼小报</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--sub:#8a857d;--line:#e6e0d6;--red:#d6342a;--zh:"Newsreader","Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ef;color:var(--ink);font:15px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+main{max-width:680px;margin:0 auto;padding:18px 18px 60px}
+h1{font:900 34px/1.1 var(--zh);margin:14px 0 4px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 16px}
+.acct{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:13px 16px;box-shadow:0 8px 22px -18px rgba(60,40,20,.5);margin-bottom:14px;font-size:14px}
+.acct b{font-weight:700}.acct span{flex:1;color:var(--sub)}.acct a{color:var(--red);font-weight:500;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.tabs button{border:0;background:#fff;border-radius:999px;padding:7px 14px;font:500 13px var(--sans);color:var(--ink);cursor:pointer;box-shadow:0 6px 16px -12px rgba(60,40,20,.5)}
+.tabs button.on{background:var(--ink);color:#fff}
+.card{position:relative;display:block;background:#fff;border-radius:18px;padding:14px 96px 14px 16px;margin-bottom:10px;min-height:96px;box-shadow:0 8px 22px -18px rgba(60,40,20,.5)}
+.card b{display:block;font:700 17px/1.35 var(--zh)}
+.card .m{font-size:12.5px;color:var(--sub);margin-top:4px}
+.card .d{font-size:13.5px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card .th{position:absolute;right:14px;top:14px;width:68px;height:68px;border-radius:14px;overflow:hidden;display:flex;align-items:flex-end;padding:5px}
+.card .th em{position:relative;font:700 10.5px/1.2 var(--zh);font-style:normal;background:rgba(255,255,255,.88);border-radius:6px;padding:2px 5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .favb{position:absolute;right:22px;bottom:10px;font-size:12px}
+.card .favb span{display:none}
+.empty{text-align:center;padding:60px 10px;color:var(--sub)}
+.empty b{display:block;font:900 22px var(--zh);color:var(--ink);margin-bottom:8px}
+.empty a{display:inline-block;margin-top:18px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px}
+</style>
+<script src="/eat/stats.js" defer></script>
+</head>
+<body>
+<header></header><script src="/eat/nav.js" data-page="me" data-label="我的清单"></script>
+<main>
+ <h1>我的清单</h1>
+ <p class="sub" id="cnt">想去的、去过还想再去的，都收在这里</p>
+ <div class="acct" id="acct" hidden></div>
+ <div class="tabs" id="tabs" hidden></div>
+ <div id="list"></div>
+</main>
+<script src="/eat/pat.js"></script>
+<script src="/eat/fav.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dish=x=>(x.d||x.t||'').split(/[、，,]/)[0].replace(/[（(].*$/,'').slice(0,8);
+const area=a=>String(a||'').replace(/[（(].*$/,'').trim();
+const GRP=[['全部',null],['吃',['zh','jp','kr','asia','west']],['咖啡甜品',['cafe','bake']],['喝一杯',['bar']]];
+let D=[],tab='全部';
+function draw(){
+  const ids=EatFav.list().slice().reverse(),by=new Map(D.map(d=>[d.id,d]));
+  let xs=ids.map(i=>by.get(i)).filter(Boolean);
+  const n=xs.length;
+  $('#cnt').textContent=n?`收藏了 ${n} 家`:'想去的、去过还想再去的，都收在这里';
+  const g=GRP.find(x=>x[0]===tab);if(g&&g[1])xs=xs.filter(d=>g[1].includes(d.c));
+  $('#tabs').hidden=n<4;
+  $('#tabs').innerHTML=GRP.map(([t])=>`<button class="${t===tab?'on':''}">${t}</button>`).join('');
+  if(!n){$('#list').innerHTML='<div class="empty"><b>还没有收藏</b>打开任何一家店，点右上角的 ♡ 收藏，就会出现在这里。<br><a href="/eat/app/#list">去逛逛</a></div>';return}
+  $('#list').innerHTML=xs.map(d=>{const p=EatPat.pal(d.t);return `<a class="card" href="/eat/s/${d.id}/"><b>${esc(d.n)}</b><div class="m">${esc(d.t)}　${esc(area(d.a))}${d.p?'　人均 $'+d.p:''}</div><div class="d">${esc(d.i||'')}</div><i class="th" data-id="${d.id}" style="background:${p[0]};color:${p[1]}"><em>${esc(dish(d))}</em></i><span class="fs" data-id="${d.id}"></span></a>`}).join('')||'<div class="empty">这一类还没有收藏</div>';
+  document.querySelectorAll('#list .th').forEach(el=>{const d=by.get(+el.dataset.id);EatPat.paint(el,d.n,d.t+' '+(d.d||''))});
+  document.querySelectorAll('#list .fs').forEach(el=>{const b=EatFav.btn(+el.dataset.id);b.addEventListener('click',e=>e.preventDefault());el.replaceWith(b)});
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.textContent;draw()}};
+function acct(){const a=$('#acct');a.hidden=false;
+  a.innerHTML=EatFav.signedIn()?'<b>已登录</b><span>清单会跟着账号，换手机也能看到</span><a href="/eat/pro/">账号</a>':'<b>换手机也想看到？</b><span>登录以后清单会存进账号</span><a href="/eat/pro/">登录</a>'}
+fetch('/eat/data.json').then(r=>r.json()).then(a=>{D=a;draw()});
+EatFav.on(()=>{if(D.length)draw()});
+EatFav.ready().then(acct);
+})();
+</script>
+</body>
+</html>
