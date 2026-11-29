@@ -924,6 +924,7 @@ html body .ctrl{top:118px;right:14px;border:0;box-shadow:0 10px 30px -14px rgba(
 </style>
 <script src="/eat/pro.js"></script>
 <style>#dr .dr-n a.dr-pro b{color:#a56a0c!important}#dr .dr-n a.dr-pro{margin-top:14px}</style>
+<script src="/eat/stats.js" defer></script>
 </head>
 <body>
 <header><div class="hd"><button class="mb" id="mb" aria-label="menu"><i></i><i></i></button><a class="logo" href="/eat/"><i></i><span id="h1"><span>悉尼<i>小报</i></span></span></a><nav class="nav dnav" id="dnav"></nav><div class="hr"><button class="bk" id="rand">随便</button></div></div><button id="menu" hidden></button></header><div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="map" href="#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="spin" href="#spin" data-zh="帮我选|" data-en="Pick for me|"><b>帮我选</b></a><a class="dr-pro" data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a></nav><div class="dr-f"><span></span><button id="lang" class="lk">EN</button></div></aside></div>
@@ -1990,7 +1991,7 @@ const r=document.getElementById('rand');if(r&&!r.querySelector('svg'))r.insertAd
 <script src="/eat/reviews.js"></script>
 <script>
 /* Google opening hours and review summary under the meta line of the detail sheet */
-{const o=open;open=function(i){const r=o.apply(this,arguments);const d=D[i];try{if(d&&d.id!=null)EatPlace.into(d.id,()=>window._openI===i&&$('#sheet').classList.contains('on')&&!$('#sc .gp'),b=>{const m=$('#sc .m');if(m)m.after(b)});if(d&&d.id!=null){EatPlace.links(d.id,$('#sc'),d.n.replace(/（.*?）/g,'')+' '+d.a.replace(/（.*?）/g,''));EatReviews.attach(d.id,$('#sc'),d.n,()=>window._openI===i&&$('#sheet').classList.contains('on'))}}catch(e){}return r}}
+{const o=open;open=function(i){const r=o.apply(this,arguments);const d=D[i];try{if(d&&d.id!=null)EatPlace.into(d.id,()=>window._openI===i&&$('#sheet').classList.contains('on')&&!$('#sc .gp'),b=>{const m=$('#sc .m');if(m)m.after(b)});if(d&&d.id!=null){EatPlace.links(d.id,$('#sc'),d.n.replace(/（.*?）/g,'')+' '+d.a.replace(/（.*?）/g,''));EatPlace.shareBtn($('#sheet'),d.id,d.n);try{EatStats.ev('shop',d.id)}catch(e){}EatReviews.attach(d.id,$('#sc'),d.n,()=>window._openI===i&&$('#sheet').classList.contains('on'))}}catch(e){}return r}}
 /* real positions: move a pin to Google's coordinates when they are within about 3 km of the sketch position */
 try{EatPlace.coords().then(a=>{if(!Array.isArray(a)||!a.length)return;const by=new Map(D.map(d=>[d.id,d]));let n=0;
  for(const [id,lat,lon] of a){const d=by.get(id);if(!d||!d.xy)continue;const x=(lon-150.93)*1000/.38,y=(-33.69-lat)*1140.7/.36;if(Math.hypot(x-d.xy[0],y-d.xy[1])<85){d.xy=[+x.toFixed(1),+y.toFixed(1)];n++}}
@@ -1999,6 +2000,8 @@ try{EatPlace.coords().then(a=>{if(!Array.isArray(a)||!a.length)return;const by=n
 <style>#sheet{padding-bottom:0!important}</style>
 <script>
 /* /eat/app/?c=cafe,bake#list opens with those categories selected (used by the homepage) */
+/* /eat/app/?s=553 opens that place (used by the shop pages) */
+(function(){const id=+new URLSearchParams(location.search).get('s');if(!id)return;addEventListener('load',()=>setTimeout(()=>{const i=D.findIndex(d=>d.id===id);if(i>=0)try{open(i)}catch(e){}},300))})();
 (function(){const c=new URLSearchParams(location.search).get('c');if(!c)return;const go=()=>{try{cSet.clear();c.split(',').forEach(x=>{if(/^(zh|jp|kr|cafe|bake|asia|west|bar)$/.test(x))cSet.add(x)});render();if(typeof renderF==='function')renderF()}catch(e){console.error(e)}};go();addEventListener('load',()=>setTimeout(go,50))})();
 /* the floating 地图 button must not cover the last card */
 </script>

@@ -171,6 +171,7 @@ header{border-bottom:1px solid var(--line)}
 </style>
 <script src="/eat/pro.js"></script>
 <style>#dr .dr-n a.dr-pro b{color:#a56a0c!important}#dr .dr-n a.dr-pro{margin-top:14px}</style>
+<script src="/eat/stats.js" defer></script>
 </head>
 <body>
 <header><div class="hd">
@@ -607,7 +608,7 @@ $('#nws').onclick=e=>{const c=e.target.closest('.nw-c');if(c)openSheet(D.find(x=
 <script src="/eat/place.js"></script>
 <script src="/eat/reviews.js"></script>
 <script>
-{const o=openSheet;openSheet=function(x){const r=o.apply(this,arguments);try{const pn=$('#sh .pn');if(x&&x.id!=null&&!pn.classList.contains('rolling'))EatPlace.into(x.id,()=>$('#sh').classList.contains('on')&&!pn.classList.contains('rolling')&&$('#sh h3')&&$('#sh h3').textContent===x.n&&!pn.querySelector('.gp'),b=>{const m=pn.querySelector('.m');if(m)m.after(b)});if(x&&x.id!=null&&!pn.classList.contains('rolling')){EatPlace.links(x.id,pn,x.n.replace(/（.*?）/g,'')+' '+x.a.replace(/（.*?）/g,''));EatReviews.attach(x.id,pn.querySelector('.bd'),x.n,()=>$('#sh').classList.contains('on')&&$('#sh h3')&&$('#sh h3').textContent===x.n)}}catch(e){}return r}}
+{const o=openSheet;openSheet=function(x){const r=o.apply(this,arguments);try{const pn=$('#sh .pn');if(x&&x.id!=null&&!pn.classList.contains('rolling'))EatPlace.into(x.id,()=>$('#sh').classList.contains('on')&&!pn.classList.contains('rolling')&&$('#sh h3')&&$('#sh h3').textContent===x.n&&!pn.querySelector('.gp'),b=>{const m=pn.querySelector('.m');if(m)m.after(b)});if(x&&x.id!=null&&!pn.classList.contains('rolling')){EatPlace.links(x.id,pn,x.n.replace(/（.*?）/g,'')+' '+x.a.replace(/（.*?）/g,''));EatPlace.shareBtn(pn,x.id,x.n);try{EatStats.ev('shop',x.id)}catch(e){}EatReviews.attach(x.id,pn.querySelector('.bd'),x.n,()=>$('#sh').classList.contains('on')&&$('#sh h3')&&$('#sh h3').textContent===x.n)}}catch(e){}return r}}
 </script>
 <style>
 /* ===== 2026-11-29 home tidy: categories under the title, one dark card, compact pickers ===== */
@@ -634,6 +635,7 @@ footer{margin-top:40px}
 (function(){
 const G=[['吃饭','饭',['zh','jp','kr','asia','west'],'#fbd9c9','#8a3a1c'],['咖啡','啡',['cafe'],'#f7e6a3','#6a5410'],['甜品','甜',['bake'],'#f8d5de','#86213e'],['喝一杯','酒',['bar'],'#e5defa','#43308a']];
 const n=cs=>D.filter(d=>cs.includes(d.c)).length;
+$('#go4').onclick=e=>{const a=e.target.closest('a');if(a)try{EatStats.ev('cat',a.querySelector('b').textContent)}catch(x){}};
 $('#go4').innerHTML=G.map(([t,k,cs,bg,fg])=>`<a href="/eat/app/?c=${cs.join(',')}#list"><i style="background:${bg};color:${fg}">${k}</i><b>${t}</b><span>${n(cs)} 家</span></a>`).join('');
 })();
 /* 最近吃过: use the first photo when the place has one */

@@ -77,6 +77,7 @@ main{max-width:720px;margin:0 auto;padding:8px 18px 150px}
 #sh .xph{margin:0 -24px 18px;padding:0 24px}#sh .xph-s{padding:0 24px;margin:0 -24px;scroll-padding:0 24px}#sh .xph-n{right:32px}
 </style>
 <script src="/eat/pro.js"></script>
+<script src="/eat/stats.js" defer></script>
 </head>
 <body>
 <header><div class="hd"><a class="bk" href="/eat/" aria-label="返回首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></a>
@@ -199,7 +200,7 @@ function openSheet(x){if(!x)return;const g='https://www.google.com/maps/search/?
  <div class="bd"><h3>${esc(x.n)}</h3><div class="rate r${x.r}">${x.r==='X'?'不推荐':stars(+x.r)}</div><div class="m">${esc(x.t)} · ${esc(x.a)}${x.p?' · 人均约 $'+x.p:''}</div>
  <div class="body">${esc(x.i)}</div>${x.d?`<div class="must">推荐：${esc(x.d)}</div>`:''}<div class="acts"><a class="gmap" target="_blank" rel="noopener" href="${g}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google 地图</a><a class="grev" target="_blank" rel="noopener" href="${g}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>评论</a></div></div>`;$('#sh').classList.add('on');
  try{EatPlace.into(x.id,()=>$('#sh').classList.contains('on')&&$('#sh h3').textContent===x.n&&!pn.querySelector('.gp'),b=>{const m=pn.querySelector('.m');if(m)m.after(b)})}catch(e){}
- try{EatPlace.links(x.id,pn,x.n.replace(/（.*?）/g,'')+' '+x.a.replace(/（.*?）/g,''));EatReviews.attach(x.id,pn.querySelector('.bd'),x.n,()=>$('#sh').classList.contains('on')&&$('#sh h3').textContent===x.n)}catch(e){}
+ try{EatPlace.links(x.id,pn,x.n.replace(/（.*?）/g,'')+' '+x.a.replace(/（.*?）/g,''));EatPlace.shareBtn(pn,x.id,x.n);try{EatStats.ev('shop',x.id)}catch(e){}EatReviews.attach(x.id,pn.querySelector('.bd'),x.n,()=>$('#sh').classList.contains('on')&&$('#sh h3').textContent===x.n)}catch(e){}
  try{EatPhotos.into(x.id,()=>$('#sh').classList.contains('on')&&$('#sh h3').textContent===x.n&&!pn.querySelector('.xph'),s=>pn.querySelector('.bd').prepend(s))}catch(e){}}
 function closeSheet(){$('#sh').classList.remove('on');try{EatPhotos.close()}catch(e){}}
 $('#sh .bg').onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
@@ -220,7 +221,7 @@ $('#go').onclick=()=>ask(inp.value);inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isC
 chat.addEventListener('click',e=>{const c=e.target.closest('.aic');if(c){openSheet(byId.get(+c.dataset.id));return}const f=e.target.closest('.ai-fu button');if(f)ask(f.textContent)});
 const card=(x,p)=>{const [bg,fg]=pal(x.t);return `<div class="aic" data-id="${x.id}"><div class="im" style="background:${bg};color:${fg}"><span class="st">${stars(+x.r)}</span><span class="dish">${esc(dish(x))}</span></div><div class="tx"><b>${esc(x.n)}</b><span class="m">${esc(x.a.replace(/[（(].*$/,''))}${x.p?' · $'+x.p:''}${p.km!=null?' · '+p.km+' km':''}</span>${p.hours?`<span class="hr ${/营业中/.test(p.hours)?'on':'off'}">${esc(p.hours)}</span>`:''}${p.why?`<p>${esc(p.why)}</p>`:''}</div></div>`};
 const down=el=>el.scrollIntoView({block:'end',behavior:'smooth'});
-async function ask(q){q=(q||'').trim();if(!q||busy)return;busy=true;inp.value='';inp.blur();document.body.classList.add('chatting');
+async function ask(q){q=(q||'').trim();if(!q||busy)return;try{EatStats.ev('ask')}catch(e){}busy=true;inp.value='';inp.blur();document.body.classList.add('chatting');
   const b=document.createElement('div');b.className='bub';b.textContent=q;chat.appendChild(b);
   const a=document.createElement('div');a.className='ans';a.innerHTML=`<span class="ai-st"><span class="dots"><i></i><i></i><i></i></span><span class="tx">在翻点评</span></span>`;chat.appendChild(a);down(a);
   const steps=[[2200,'在比较几家候选'],[5500,'在挑最合适的'],[9000,'快好了']].map(([ms,t])=>setTimeout(()=>{const s=a.querySelector('.ai-st .tx');if(s)s.textContent=t},ms));

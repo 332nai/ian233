@@ -26,6 +26,8 @@ const css=document.createElement('style');css.textContent=`
 .acts .grev{background:#141414;color:#fff}
 .acts .again{background:#fff!important;color:#141414!important;border:1px solid #141414!important}
 .acts svg{flex:none}
+.shr2{position:absolute;top:16px;right:66px;z-index:5;background:none;border:0;font:500 14px var(--sans,system-ui,sans-serif);color:var(--sub,#7a7772);cursor:pointer}
+#sheet .shr2{top:12px;right:62px}
 `;document.head.appendChild(css);
 function block(v){
   if(!v||(!v.line&&!v.summary))return null;
@@ -43,5 +45,12 @@ function links(id,root,name){get(id).then(v=>{if(!v||!root||!root.isConnected)re
   const m=root.querySelector('.gmap,.go');if(m&&v.pid&&name)m.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name)+'&query_place_id='+encodeURIComponent(v.pid)})}
 /* real coordinates for places that have them: [[id, lat, lon], ...] */
 let cp=null;function coords(){if(!cp)cp=fetch(FN,{method:'POST',headers:H,body:JSON.stringify({op:'coords'})}).then(r=>r.ok?r.json():[]).catch(()=>[]);return cp}
-return {get,into,links,coords};
+/* 分享: the place's own page, through the phone's share sheet or the clipboard */
+function share(id,title){const u=location.origin+'/eat/s/'+id+'/';try{EatStats.ev('share',id)}catch(e){}
+  if(navigator.share)return navigator.share({title:title+' · 悉尼小报',url:u}).catch(()=>{});
+  const done=()=>{let t=document.getElementById('shtoast');if(!t){t=document.createElement('div');t.id='shtoast';t.textContent='链接已复制';t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#141414;color:#fff;padding:9px 16px;border-radius:999px;font:13.5px system-ui;z-index:9999;transition:opacity .2s';document.body.appendChild(t)}t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1600)};
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(done,()=>{prompt('复制链接',u)})}
+function shareBtn(root,id,title){if(!root||root.querySelector('.shr2'))return;const x=root.querySelector('.x');if(!x)return;
+  const b=document.createElement('button');b.type='button';b.className='shr2';b.textContent='分享';b.onclick=()=>share(id,title);x.before(b)}
+return {get,into,links,coords,share,shareBtn};
 })();

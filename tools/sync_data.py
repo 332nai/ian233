@@ -103,6 +103,9 @@ def main():
         bad += 1
         if not check:
             open(dp, 'w', encoding='utf8').write(dj)
+    if not check:
+        import build_pages  # one static page per place, and the sitemap
+        build_pages.build(repo)
     if check and bad:
         sys.exit(1)
 

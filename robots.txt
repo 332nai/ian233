@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ian233.com/eat/sitemap.xml
