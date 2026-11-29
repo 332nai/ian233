@@ -1,6 +1,6 @@
 /* 悉尼小报 shared header and drawer.
    Usage, right after the page's own <header>:
-   <script src="/eat/nav.js" data-page="ai" data-label="饭搭子"></script>
+   <script src="/eat/nav.js" data-page="ai" data-label="AI 搭子"></script>
    Right side actions kept from the old header: .mp, .new, [data-keep] */
 (function () {
   var S = document.currentScript, pg = S.dataset.page || '', lab = S.dataset.label || '';
@@ -32,7 +32,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var M = [['home', '/eat/', '首页'], ['map', '/eat/app/#map', '地图'], ['list', '/eat/app/#list', '全部'], ['topics', '/eat/t/', '专题'],
-           ['ai', '/eat/ai/', '饭搭子'], ['spin', '/eat/app/#spin', '帮我选'], ['pro', '/eat/pro/', '内行 Insider']];
+           ['ai', '/eat/ai/', 'AI 搭子'], ['spin', '/eat/app/#spin', '帮我选'], ['pro', '/eat/pro/', '内行 Insider']];
   var logo = '<a class="xlogo" href="/eat/"><i></i>悉尼<b>小报</b></a>';
 
   var h = document.createElement('header'); h.className = 'xh';

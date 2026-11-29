@@ -1,4 +1,4 @@
-/* 饭搭子 suggestions shared by the homepage and /eat/ai/: they rotate with Sydney time, weekday and weather */
+/* AI 搭子 suggestions shared by the homepage and /eat/ai/: they rotate with Sydney time, weekday and weather */
 (function(){
 const SYD=(()=>{const p=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',hour:'numeric',hourCycle:'h23',weekday:'short'}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value;return {h:+g('hour'),d:g('weekday')}})();
 const WKEND=SYD.d==='Sat'||SYD.d==='Sun',FRI=SYD.d==='Fri',H=SYD.h;

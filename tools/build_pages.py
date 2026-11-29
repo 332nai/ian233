@@ -122,7 +122,7 @@ def page(d, near):
  {('<div class="must">推荐：' + e(d['d']) + '</div>') if d.get('d') else ''}
  <div class="by">老杨 {e((d.get('dt') or '').replace('-', '.'))} 吃过</div>
  {('<section class="near"><h2>附近还有</h2>' + nb + '</section>') if nb else ''}
- <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">全部店</a><a href="/eat/ai/">问饭搭子</a></div>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">全部店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 · ian233.com</footer>
  <div class="acts"><a class="gmap" href="{gq}" target="_blank" rel="noopener">{PIN}Google 地图</a><button class="again shr" type="button">{SHARE}分享</button><a class="grev" href="{gq}">{CHAT}评论</a></div>
 </main>
@@ -232,7 +232,7 @@ def topic_page(t, names, others):
  {('<p class="intro">' + e(t['intro']) + '</p>') if t['intro'] else ''}
  {''.join(body)}
  <section class="tl"><h2>更多专题</h2>{more}</section>
- <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问饭搭子</a></div>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 · ian233.com</footer>
 </main>
 </body>
@@ -251,7 +251,7 @@ def topics_index(T):
     return head('专题 · 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '') + f"""<main>
  <h1>专题</h1>
  <section class="tl">{''.join(sec)}</section>
- <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问饭搭子</a></div>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 · ian233.com</footer>
 </main>
 </body>
@@ -328,7 +328,7 @@ def channel_page(ch, D, T):
  {('<div class="chips">' + chips + '</div>') if chips else ''}
  {('<section class="tl"><h2>专题</h2>' + tl + '</section>') if tl else ''}
  {('<section class="pk"><h2>最近的五星</h2>' + pk + '</section>') if pk else ''}
- <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问饭搭子</a></div>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 · ian233.com</footer>
 </main>
 </body>

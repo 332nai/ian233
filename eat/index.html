@@ -177,22 +177,18 @@ header{border-bottom:1px solid var(--line)}
 <header><div class="hd">
  <button class="mb" id="mb" aria-label="菜单"><i></i><i></i></button><a class="logo" href="#"><i></i>悉尼<b>小报</b></a>
 </div></header>
-<div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a class="on" data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="map" href="/eat/app/#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="/eat/app/#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="topics" data-x="1" href="/eat/t/" data-zh="专题|" data-en="Topics|"><b>专题</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="spin" href="/eat/app/#spin" data-zh="帮我选|" data-en="Pick for me|"><b>帮我选</b></a><a class="dr-pro" data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a></nav><div class="dr-f"><span></span><span>ian233.com</span></div></aside></div>
+<div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a class="on" data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="map" href="/eat/app/#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="/eat/app/#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="topics" data-x="1" href="/eat/t/" data-zh="专题|" data-en="Topics|"><b>专题</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="AI 搭子|" data-en="Food buddy|"><b>AI 搭子</b></a><a data-v="spin" href="/eat/app/#spin" data-zh="帮我选|" data-en="Pick for me|"><b>帮我选</b></a><a class="dr-pro" data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a></nav><div class="dr-f"><span></span><span>ian233.com</span></div></aside></div>
 
 <main class="wrap">
  <section class="hero rv">
-  <h1>今天<br><em>去哪</em></h1>
+  <h1>今天<br><em>去哪儿</em></h1>
   
-  <div class="cta"><button class="btn k" data-rand>随便来一家</button><a class="btn g" href="/eat/ai/">问饭搭子</a><a class="btn g" href="/eat/app/#map">地图</a></div>
+  <div class="cta"><button class="btn k" data-rand>随便</button><a class="btn g" href="/eat/ai/">问 AI 搭子</a><a class="btn g" href="/eat/app/#map">看地图</a></div>
  </section>
  <nav class="go4" id="go4"></nav>
 </main>
 
 <main class="wrap">
- <section class="fd rv" id="fd">
-  <a class="fd-top" href="/eat/ai/"><div class="fd-av">吃</div><div class="fd-t"><b>饭搭子 <span class="fd-tag">AI</span></b><span id="fdnow">按天气、时间和老杨的点评帮你挑</span></div><span class="fd-go">聊聊 →</span></a>
-  <div class="fd-s" id="fds"></div>
- </section>
  <section class="tp-h rv"><div class="nw-h"><h2>专题</h2><a href="/eat/t/">全部 →</a></div><div class="tps" id="tps"></div></section>
 
  <div id="protz"></div>
@@ -277,7 +273,7 @@ async function run(q,typed){q=(q||'').trim();if(!q||busy)return;busy=true;const 
   rail.onclick=e=>{const r=e.target.closest('.rc');if(r)openSheet(D[+r.dataset.i])};c.appendChild(rail);rail.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'})}
  busy=false}
 
-/* the old keyword panel is gone: 饭搭子 lives on /eat/ai/ */
+/* the old keyword panel is gone: AI 搭子 lives on /eat/ai/ */
 /* ===== quote of the day ===== */
 (function(){const five=D.filter(x=>+x.r===5&&x.i);const day=Math.floor(Date.now()/864e5);const x=five[day%five.length];
  let sent=(x.i.split(/[。！]/).find(s=>s.length>=14&&s.length<=58)||x.i.slice(0,56))+'。';
@@ -495,7 +491,7 @@ const r=document.querySelector('.btn.k[data-rand]');if(r)r.insertAdjacentHTML('a
 const five=D.filter(x=>x.r==='5').sort(()=>Math.random()-.5).slice(0,24);
 const one=five.map(x=>`<a data-k="${D.indexOf(x)}"><b>★5</b>${esc(x.n.replace(/[（(].*$/,''))}</a>`).join('');
 const t=document.createElement('div');t.className='xtick';t.innerHTML=`<div class="tr">${one}${one}</div>`;
-const arc=document.getElementById('arc');(arc||h).insertAdjacentElement('afterend',t);
+(document.getElementById('go4')||h).insertAdjacentElement('afterend',t);
 t.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)openSheet(D[+a.dataset.k])});
 })();
 </script>
@@ -552,7 +548,7 @@ t.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)openSh
 
 <script src="/eat/fd-sug.js"></script>
 <style>
-/* ===== 2026-11-28 home layout: 饭搭子 entry, newest strip, compact tiles ===== */
+/* ===== 2026-11-28 home layout: AI 搭子 entry, newest strip, compact tiles ===== */
 .hero .cta{flex-wrap:wrap;justify-content:center}
 .fd{margin-top:46px;background:#141414;color:#fff;border-radius:26px!important;padding:18px 16px 16px;box-shadow:0 24px 50px -28px rgba(20,20,20,.7);position:relative;overflow:hidden}
 .fd:before{content:'';position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%!important;background:radial-gradient(circle,rgba(214,52,42,.55),transparent 70%)}
@@ -587,11 +583,11 @@ t.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)openSh
  .tile:before{font-size:24px!important;right:14px!important;top:10px!important}}
 </style>
 <script>
-/* homepage: 饭搭子 entry with rotating questions, and the newest places */
+/* homepage: AI 搭子 entry with rotating questions, and the newest places */
 (function(){
-try{$('#protz').innerHTML=EatPro.teaser()}catch(e){}
-const fds=$('#fds'),draw=()=>{fds.innerHTML=FD.list().slice(0,3).map((q,k)=>`<a href="/eat/ai/?q=${encodeURIComponent(q)}" style="animation-delay:${k*50}ms">${esc(q)}</a>`).join('')};
-draw();FD.onWeather(()=>{$('#fdnow').textContent=FD.now;draw()});
+try{if(EatPro.teaser())$('#protz').innerHTML='<a class="ins" href="/eat/pro/"><i>INSIDER</i><b>升级内行 Insider</b><span>1000+ 家店 · AI 搭子 · 活动日历</span><em>→</em></a>'}catch(e){}
+const fds=$('#fds');if(fds){const draw=()=>{fds.innerHTML=FD.list().slice(0,3).map((q,k)=>`<a href="/eat/ai/?q=${encodeURIComponent(q)}" style="animation-delay:${k*50}ms">${esc(q)}</a>`).join('')};
+draw();FD.onWeather(()=>{$('#fdnow').textContent=FD.now;draw()})}
 const nw=D.filter(x=>x.dt&&x.r!=='X').sort((a,b)=>b.dt<a.dt?-1:1).slice(0,10);
 if($('#nws'))$('#nws').innerHTML=nw.map(x=>{const [bg,fg]=pal(x.t);return `<button class="nw-c" data-n="${esc(x.n)}"><div class="im" style="background:${bg};color:${fg}"><span class="st">${stars(+x.r)}</span><span class="ds">${esc(dish(x))}</span></div><b>${esc(x.n)}</b><span>${esc(x.a.replace(/[（(].*$/,''))} · $${x.p}</span></button>`}).join('');
 if($('#nws'))$('#nws').onclick=e=>{const c=e.target.closest('.nw-c');if(c)openSheet(D.find(x=>x.n===c.dataset.n))};
@@ -649,6 +645,18 @@ fetch('/eat/topics.json').then(r=>r.json()).then(T=>{$('#tps').innerHTML=T.slice
 </script>
 <script src="/eat/pat.js"></script>
 <style>#tps a,#go4 a{position:relative;overflow:hidden}#tps a>*,#go4 a>*{position:relative}#tps .epat{-webkit-mask-image:linear-gradient(180deg,#000 20%,transparent 65%);mask-image:linear-gradient(180deg,#000 20%,transparent 65%)}#go4 .epat{-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}</style>
+<style>
+#protz{margin:30px 0 10px}
+#protz .ins{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px;padding:16px 18px;border-radius:20px!important;background:#f3e7c4;color:#6a4a0c;text-decoration:none!important;box-shadow:0 10px 24px -18px rgba(60,40,20,.5)}
+#protz .ins>*{position:relative}
+#protz .ins i{grid-column:1;font-style:normal;font:700 11.5px var(--sans);letter-spacing:.12em;opacity:.8}
+#protz .ins b{grid-column:1;font:900 20px/1.3 var(--zh);margin-top:16px}
+#protz .ins span{grid-column:1;font-size:12.5px;opacity:.78}
+#protz .ins em{grid-column:2;grid-row:1/4;font-style:normal;font-size:22px;align-self:center}
+#protz .ins .epat{-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 85%);mask-image:linear-gradient(90deg,transparent 35%,#000 85%)}
+</style>
+<style>#go4+.xtick{margin-top:30px!important;margin-bottom:6px!important}</style>
+<script>EatPat.auto('#protz .ins',el=>['insider','酒吧',.35])</script>
 <script>EatPat.auto('#tps a,#go4 a',el=>{const h=el.getAttribute('href');const m={'/eat/c/eat/':'面 饭','/eat/c/drink/':'咖啡','/eat/c/play/':'星','/eat/c/area/':'韩'};return [h,m[h]||el.textContent,.3]})</script>
 </body>
 </html>
