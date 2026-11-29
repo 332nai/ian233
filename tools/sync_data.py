@@ -9,7 +9,7 @@ Also makes sure every row in the master has a unique numeric `id`
 """
 import json, sys, os, re
 
-HOME_FIELDS = ['id', 'n', 'a', 't', 'r', 'p', 'd', 'i', 'dt', 'ne', 'xy']
+HOME_FIELDS = ['id', 'n', 'a', 't', 'r', 'p', 'd', 'i', 'dt', 'ne', 'xy', 'c']
 GAME_FIELDS = ['n', 't', 'a', 'p', 'r', 'd']
 ADMIN_FIELDS = ['id', 'n', 'ne', 'a', 't', 'r', 'dt']
 GAME_RATINGS = {'5', '4', '3'}
