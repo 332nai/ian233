@@ -561,7 +561,7 @@ body[data-v=home] #main{display:none!important}
   #sheet{border-radius:24px 0 0 24px;border-left:1px solid var(--ink)}
 }
 /* ===== unified with /eat/ homepage: no rounded shapes, no italics ===== */
-:root{--ink:#141414;--sub:#7a7772;--g1:#f4f3f1;--g2:#eceae6;--line:#e4e2de;--hair:#e4e2de;--red:#d6342a;--coral:#ef5b3f;--serif:"Noto Serif SC","Songti SC",serif;--zh:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+:root{--ink:#141414;--sub:#7a7772;--g1:#f4f3f1;--g2:#eceae6;--line:#e4e2de;--hair:#e4e2de;--red:#d6342a;--coral:#ef5b3f;--serif:"Newsreader","Noto Serif SC","Songti SC",serif;--zh:"Newsreader","Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
 *,*::before,*::after{border-radius:0!important;font-style:normal!important}
 html body{font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 button{font-family:var(--sans)}
@@ -2046,5 +2046,14 @@ body[data-v="spin"] .pick-tabs,body[data-v="brawl"] .pick-tabs{display:flex}
  const mark=()=>n.querySelectorAll('[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===document.body.dataset.v));mark();
  new MutationObserver(mark).observe(document.body,{attributes:true,attributeFilter:['data-v']})})();
 </script>
+<style>
+/* 全部: header stays, no arrows, small round map button */
+body[data-v=list] header{position:sticky!important;top:0;z-index:40;background:rgba(247,244,239,.88)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#list .card .arr{display:none}#list .card{padding-right:0}
+#toMap{left:auto!important;right:18px!important;transform:none!important;width:52px;height:52px!important;padding:0!important;border-radius:50%!important;justify-content:center}
+#toMap span{display:none}
+body[data-v=list] #fbar{padding:6px 16px 2px!important;width:auto!important;right:auto!important}body[data-v=list] #fbar .fb{width:auto!important;height:34px!important;padding:0 14px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--sans)!important;font-size:13px!important;overflow:visible!important}
+</style>
+<script>addEventListener('load',()=>{if(/^#list/.test(location.hash))setTimeout(()=>scrollTo(0,0),0)})</script>
 </body>
 </html>

@@ -44,7 +44,7 @@ def stars(r):
 
 
 CSS = """
-:root{--ink:#141414;--sub:#7a7772;--line:#e7e1d8;--red:#d6342a;--zh:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,sans-serif}
+:root{--ink:#141414;--sub:#7a7772;--line:#e7e1d8;--red:#d6342a;--zh:"Newsreader","Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}html,body{overflow-x:clip}
 body{margin:0;background:#f7f4ef;color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -53,8 +53,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.9);backdrop
 .logo{font:900 18px var(--zh)}.logo i{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:8px}.logo b{color:var(--red)}
 .hd .mp{margin-left:auto;font-size:13px;color:var(--sub)}
 main{max-width:680px;margin:0 auto;padding:6px 18px 0}
-.cov{border-radius:22px;padding:18px;height:150px;display:flex;flex-direction:column;justify-content:space-between}
-.cov span{font-size:12.5px;opacity:.85}.cov b{font:900 26px/1.2 var(--zh)}
+.cov{border-radius:22px;padding:16px 18px;height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.cov span{font-size:12.5px;opacity:.85}.cov b{font:700 16px/1.3 var(--zh);opacity:.9}.cov b:before{content:'招牌 · ';font-weight:400;opacity:.7}
 .xph{margin:0 -18px 6px;padding:0 18px}
 h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .en{margin:-2px 0 8px;color:var(--sub);font-size:14px}
@@ -108,11 +108,11 @@ def page(d, near):
 <meta property="og:title" content="{e(d['n'])} · {e(area)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
-<header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s={d['id']}#map">在地图上看 →</a></div></header>
+<header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s={d['id']}#map">在地图上看 →</a></div></header><script src="/eat/nav.js"></script>
 <main id="pg" data-id="{d['id']}">
  <div class="cov" style="background:{bg};color:{fg}"><span>{e(d['t'])}</span><b>{e(dish(d))}</b></div>
  <h1>{e(d['n'])}</h1>{('<div class="en">' + e(d['ne']) + '</div>') if d.get('ne') and d['ne'] != d['n'] else ''}
@@ -168,7 +168,7 @@ h2.sec{font:900 19px var(--zh);margin:28px 0 4px}
 """
 
 
-def head(title, desc, url):
+def head(title, desc, url, right='<a class="mp" href="/eat/t/">全部专题 →</a>'):
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -180,12 +180,12 @@ def head(title, desc, url):
 <meta property="og:type" content="article"><meta property="og:site_name" content="悉尼小报">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{TCSS}</style>
 <script src="/eat/stats.js" defer></script>
 </head>
 <body>
-<header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/t/">全部专题 →</a></div></header>
+<header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a>{right}</div></header><script src="/eat/nav.js" data-page="topics" data-label="专题"></script>
 """
 
 
@@ -243,7 +243,7 @@ def topics_index(T):
             continue
         sec.append('<h2>%s</h2>' % e({'吃': '吃', '喝': '喝', '玩': '玩', '街区': '街区指南'}[k]) + ''.join(
             '<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (t['slug'], KIND[k][0], KIND[k][1], e(t['title']), e(t['sub'])) for t in ts))
-    return head('专题 · 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/') + f"""<main>
+    return head('专题 · 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '') + f"""<main>
  <h1>专题</h1>
  <section class="tl">{''.join(sec)}</section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问饭搭子</a></div>
@@ -286,6 +286,64 @@ def build_topics(repo, D):
     return [t['slug'] for t in T]
 
 
+CH = [
+    ('eat', '吃', '餐厅、小馆、甜品，按菜系找，或者看专题', ['zh', 'jp', 'kr', 'asia', 'west', 'bake'], '#fbd9c9', '#8a3a1c'),
+    ('drink', '喝', '咖啡、精酿、鸡尾酒', ['cafe', 'bar'], '#f7e6a3', '#6a5410'),
+    ('play', '玩', '烟花、花季、水果季、老街故事', [], '#d8e8f6', '#1d4a73'),
+    ('area', '街区', '一个区一个区地吃过去', [], '#d6eedc', '#1f5b33'),
+]
+CNAME = {'zh': '中餐', 'jp': '日料', 'kr': '韩餐', 'asia': '东南亚', 'west': '西餐', 'bake': '甜品烘焙', 'cafe': '咖啡', 'bar': '喝一杯'}
+
+CCSS = TCSS + """
+.chh{border-radius:22px;padding:24px 20px 22px}.chh h1{font:900 44px/1 var(--zh);margin:0 0 10px}.chh p{margin:0;opacity:.8;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a{background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;box-shadow:0 6px 16px -12px rgba(60,40,20,.5)}.chips a span{color:var(--sub);font-size:12px;margin-left:4px}
+.pk h2,.tl h2{font:900 20px var(--zh);margin:28px 0 4px}
+.pk a{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pk a i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:900 13px var(--zh);font-style:normal}
+.pk a b{display:block;font:700 15.5px/1.35 var(--zh)}.pk a span{font-size:12.5px;color:var(--sub)}
+.pk a em{margin-left:auto;font-style:normal;color:var(--red);font-size:12px;letter-spacing:1px;white-space:nowrap}
+"""
+
+
+def channel_page(ch, D, T):
+    slug, name, line, cats, bg, fg = ch
+    kind = {'eat': '吃', 'drink': '喝', 'play': '玩', 'area': '街区'}[slug]
+    chips = ''.join('<a href="/eat/app/?c=%s#list">%s<span>%d</span></a>' % (c, CNAME[c], sum(1 for d in D if d.get('c') == c)) for c in cats)
+    picks = sorted([d for d in D if d.get('c') in cats and d.get('r') == '5'], key=lambda d: d.get('dt') or '', reverse=True)[:8]
+    pk = ''.join('<a href="/eat/s/%d/"><i style="background:%s;color:%s">%s</i><div><b>%s</b><span>%s · %s</span></div><em>★★★★★</em></a>' % (
+        d['id'], pal(d['t'])[0], pal(d['t'])[1], e(dish(d)[:2]), e(d['n']), e(d['t']), e(plain(d['a']))) for d in picks)
+    ts = [t for t in T if t['kind'] == kind]
+    tl = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (t['slug'], bg, fg, e(t['title']), e(t['sub'])) for t in ts)
+    url = '%s/eat/c/%s/' % (SITE, slug)
+    h = head('%s · 悉尼小报' % name, '悉尼小报 · %s：%s' % (name, line), url, '')
+    h = h.replace('<style>' + TCSS + '</style>', '<style>' + CCSS + '</style>').replace('data-label="专题"', 'data-label="%s"' % name)
+    return h + f"""<main>
+ <div class="chh" style="background:{bg};color:{fg}"><h1>{name}</h1><p>{e(line)}</p></div>
+ {('<div class="chips">' + chips + '</div>') if chips else ''}
+ {('<section class="tl"><h2>专题</h2>' + tl + '</section>') if tl else ''}
+ {('<section class="pk"><h2>最近的五星</h2>' + pk + '</section>') if pk else ''}
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问饭搭子</a></div>
+ <footer>悉尼小报 · ian233.com</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def build_channels(repo, D):
+    src = os.path.join(repo, 'tools/topics.json')
+    T = json.load(open(src, encoding='utf8')) if os.path.exists(src) else []
+    out = []
+    for ch in CH:
+        p = os.path.join(repo, 'eat/c', ch[0])
+        os.makedirs(p, exist_ok=True)
+        open(os.path.join(p, 'index.html'), 'w', encoding='utf8').write(channel_page(ch, D, T))
+        out.append(ch[0])
+    print('eat/c/<channel>/           %4d channel pages' % len(out))
+    return out
+
+
 def build(repo):
     D = json.load(open(os.path.join(repo, 'eat/data.json'), encoding='utf8'))
     root = os.path.join(repo, 'eat/s')
@@ -307,7 +365,8 @@ def build(repo):
     for x in gone:  # places taken off the site
         shutil.rmtree(os.path.join(root, x))
     slugs = build_topics(repo, D)
-    urls = ['%s/eat/' % SITE, '%s/eat/app/' % SITE, '%s/eat/ai/' % SITE, '%s/eat/t/' % SITE] + ['%s/eat/t/%s/' % (SITE, x) for x in slugs] + ['%s/eat/s/%d/' % (SITE, d['id']) for d in D]
+    chans = build_channels(repo, D)
+    urls = ['%s/eat/' % SITE, '%s/eat/app/' % SITE, '%s/eat/ai/' % SITE, '%s/eat/t/' % SITE] + ['%s/eat/t/%s/' % (SITE, x) for x in slugs] + ['%s/eat/c/%s/' % (SITE, x) for x in chans] + ['%s/eat/s/%d/' % (SITE, d['id']) for d in D]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n'
     open(os.path.join(repo, 'eat/sitemap.xml'), 'w', encoding='utf8').write(sm)
     print('eat/s/<id>/              %4d pages, %d removed, sitemap written' % (len(keep), len(gone)))

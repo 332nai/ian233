@@ -6,9 +6,9 @@
 <title>悉尼小报</title>
 <script>(function(){const g=()=>{if(/^#(party|map|list|spin|swipe|brawl)/.test(location.hash))location.replace('/eat/app/'+location.hash)};g();addEventListener('hashchange',g)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#141414;--sub:#7a7772;--g1:#f4f3f1;--g2:#eceae6;--line:#e4e2de;--red:#d6342a;--coral:#ef5b3f;--serif:"Instrument Serif","Noto Serif SC",serif;--zh:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,sans-serif}
+:root{--ink:#141414;--sub:#7a7772;--g1:#f4f3f1;--g2:#eceae6;--line:#e4e2de;--red:#d6342a;--coral:#ef5b3f;--serif:"Newsreader","Noto Serif SC","Songti SC",serif;--zh:"Newsreader","Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -195,7 +195,6 @@ header{border-bottom:1px solid var(--line)}
   <div class="fd-s" id="fds"></div>
  </section>
  <section class="tp-h rv"><div class="nw-h"><h2>专题</h2><a href="/eat/t/">全部 →</a></div><div class="tps" id="tps"></div></section>
- <section class="nw rv"><div class="nw-h"><h2>最近吃过</h2><a href="/eat/app/#list">全部 →</a></div><div class="nw-s" id="nws"></div></section>
 
  <section class="quote rv" id="quote"></section>
 
@@ -207,7 +206,7 @@ header{border-bottom:1px solid var(--line)}
  <div id="protz"></div>
 </main>
 
-<footer><div class="wrap"><div class="ft"><div>ian233.com</div></div></div></footer>
+<footer><div class="wrap"><div class="ft"><div>ian233.com</div></div></div><div class="wm">悉尼小报</div></footer>
 <button class="top-btn" id="tb" aria-label="回到顶部">↑</button>
 <div id="sh"><div class="bg"></div><div class="pn"></div></div>
 
@@ -602,8 +601,8 @@ try{$('#protz').innerHTML=EatPro.teaser()}catch(e){}
 const fds=$('#fds'),draw=()=>{fds.innerHTML=FD.list().slice(0,3).map((q,k)=>`<a href="/eat/ai/?q=${encodeURIComponent(q)}" style="animation-delay:${k*50}ms">${esc(q)}</a>`).join('')};
 draw();FD.onWeather(()=>{$('#fdnow').textContent=FD.now;draw()});
 const nw=D.filter(x=>x.dt&&x.r!=='X').sort((a,b)=>b.dt<a.dt?-1:1).slice(0,10);
-$('#nws').innerHTML=nw.map(x=>{const [bg,fg]=pal(x.t);return `<button class="nw-c" data-n="${esc(x.n)}"><div class="im" style="background:${bg};color:${fg}"><span class="st">${stars(+x.r)}</span><span class="ds">${esc(dish(x))}</span></div><b>${esc(x.n)}</b><span>${esc(x.a.replace(/[（(].*$/,''))} · $${x.p}</span></button>`}).join('');
-$('#nws').onclick=e=>{const c=e.target.closest('.nw-c');if(c)openSheet(D.find(x=>x.n===c.dataset.n))};
+if($('#nws'))$('#nws').innerHTML=nw.map(x=>{const [bg,fg]=pal(x.t);return `<button class="nw-c" data-n="${esc(x.n)}"><div class="im" style="background:${bg};color:${fg}"><span class="st">${stars(+x.r)}</span><span class="ds">${esc(dish(x))}</span></div><b>${esc(x.n)}</b><span>${esc(x.a.replace(/[（(].*$/,''))} · $${x.p}</span></button>`}).join('');
+if($('#nws'))$('#nws').onclick=e=>{const c=e.target.closest('.nw-c');if(c)openSheet(D.find(x=>x.n===c.dataset.n))};
 })();
 </script>
 <script src="/eat/place.js"></script>
@@ -630,14 +629,15 @@ $('#nws').onclick=e=>{const c=e.target.closest('.nw-c');if(c)openSheet(D.find(x=
 .nw{margin-top:34px}
 #quote{margin-top:10px!important;padding:56px 0 10px!important}
 footer{margin-top:40px}
+#go4 a{padding:16px 4px 12px;gap:4px}#go4 a b{font:900 22px/1.1 var(--zh);color:inherit}#go4 a span{color:inherit;opacity:.7}
 </style>
 <script>
 /* categories under the title: each opens the list already filtered */
 (function(){
-const G=[['吃饭','饭',['zh','jp','kr','asia','west'],'#fbd9c9','#8a3a1c'],['咖啡','啡',['cafe'],'#f7e6a3','#6a5410'],['甜品','甜',['bake'],'#f8d5de','#86213e'],['喝一杯','酒',['bar'],'#e5defa','#43308a']];
+const G=[['吃','eat',['zh','jp','kr','asia','west','bake'],'#fbd9c9','#8a3a1c','餐厅甜品'],['喝','drink',['cafe','bar'],'#f7e6a3','#6a5410','咖啡酒馆'],['玩','play',null,'#d8e8f6','#1d4a73','活动季节'],['街区','area',null,'#d6eedc','#1f5b33','各区指南']];
 const n=cs=>D.filter(d=>cs.includes(d.c)).length;
 $('#go4').onclick=e=>{const a=e.target.closest('a');if(a)try{EatStats.ev('cat',a.querySelector('b').textContent)}catch(x){}};
-$('#go4').innerHTML=G.map(([t,k,cs,bg,fg])=>`<a href="/eat/app/?c=${cs.join(',')}#list"><i style="background:${bg};color:${fg}">${k}</i><b>${t}</b><span>${n(cs)} 家</span></a>`).join('');
+$('#go4').innerHTML=G.map(([t,k,cs,bg,fg,sub])=>`<a href="/eat/c/${k}/" style="background:${bg};color:${fg}"><b>${t}</b><span>${cs?n(cs)+' 家':sub}</span></a>`).join('');
 })();
 /* 最近吃过: use the first photo when the place has one */
 try{EatPhotos.load().then(M=>{document.querySelectorAll('#nws .nw-c').forEach(c=>{const x=D.find(d=>d.n===c.dataset.n);const a=x&&M[x.id];if(!a||!a.length)return;const im=c.querySelector('.im');const ph=document.createElement('div');ph.className='ph';ph.style.backgroundImage=`url(https://hmipkgllqnyvabcntipb.supabase.co/storage/v1/object/public/photos/${a[0].thumb||a[0].path})`;im.replaceWith(ph)})})}catch(e){}
