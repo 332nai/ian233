@@ -161,7 +161,7 @@ TCSS = CSS + """
 .tp{font:400 16px/1.9 var(--zh);margin:10px 0}
 h2.sec{font:900 19px var(--zh);margin:28px 0 4px}
 .it{padding:14px 0;border-bottom:1px solid var(--line)}
-.it b{display:block;font:700 17px/1.4 var(--zh)}.it b a{text-decoration:underline;text-decoration-color:#d6342a;text-underline-offset:4px}
+.it b{display:block;font:700 17px/1.4 var(--zh)}.it b a{text-decoration:underline;text-decoration-color:#d6342a;text-underline-offset:4px}.it b a.gl{text-decoration-color:#c9c2b6;text-decoration-style:dotted}
 .it .tg{display:inline-block;margin-top:4px;font-size:12.5px;color:#a3301f;background:#fdeee9;border-radius:999px;padding:1px 9px}
 .it p{margin:6px 0 0;font:400 15.5px/1.85 var(--zh)}
 .it .sb{margin-top:4px;font-size:13px;color:var(--sub)}
@@ -199,15 +199,31 @@ def topic_page(t, names, others):
     bg, fg = KIND[t['kind']]
     url = '%s/eat/t/%s/' % (SITE, t['slug'])
 
-    def nm(n):
+    AREA = {'area-concord': 'Concord', 'area-fivedock': 'Five Dock', 'area-ashfield': 'Ashfield', 'area-leichhardt': 'Leichhardt',
+            'area-marrickville': 'Marrickville', 'area-mosman': 'Mosman', 'area-lanecove': 'Lane Cove',
+            'marrickville-coffee': 'Marrickville', 'marrickville-beer': 'Marrickville'}
+
+    def shop(n):
+        n = n.split('：', 1)[-1] if '：' in n[:12] else n
+        n = re.split(r'[，,]|\s*\$|人均', n)[0]
+        return n.strip()
+
+    def nm(n, it=None):
         if not n:
             return ''
         left, _, tag = n.partition('｜')
-        key = re.sub(r'\s+', '', left).lower()
-        hit = names.get(key)
+        name = shop(left)
+        key = re.sub(r'\s+', '', re.split(r'[（(]', name)[0]).lower()
+        hit = names.get(key) or next((v for k, v in names.items() if min(len(k), len(key)) >= 6 and (k.startswith(key) or key.startswith(k))), None)
         txt = e(left)
         if hit:
             txt = '<a href="/eat/s/%d/">%s</a>' % (hit, txt)
+        elif t['kind'] != '玩' and re.search(r'[A-Za-z]', name) and len(name) <= 40:
+            sub = (it or {}).get('sub') or ''
+            m = re.search(r',\s*([A-Za-z][A-Za-z ]+)$', sub) or re.search(r'[\u2003\s]([A-Z][A-Za-z ]+)$', sub)
+            where = m.group(1) if m else AREA.get(t['slug'], '')
+            q = quote('%s %s Sydney' % (name, where))
+            txt = '<a class="gl" href="https://www.google.com/maps/search/?api=1&query=%s" target="_blank" rel="noopener">%s</a>' % (q, txt)
         return '<b>%s</b>%s' % (txt, ('<span class="tg">%s</span>' % e(tag)) if tag else '')
 
     body = []
@@ -224,7 +240,7 @@ def topic_page(t, names, others):
             else:
                 tagline = ''
             body.append('<div class="it">%s%s%s%s%s</div>' % (
-                nm(it.get('name')), tagline, ('<p>%s</p>' % e(it['text'])) if it.get('text') else '',
+                nm(it.get('name'), it), tagline, ('<p>%s</p>' % e(it['text'])) if it.get('text') else '',
                 ('<div class="sb">%s</div>' % e(sub)) if sub and not tagline else '',
                 ('<div class="sb">%s</div>' % e(it['price'])) if it.get('price') else ''))
     more = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (o['slug'], KIND[o['kind']][0], KIND[o['kind']][1], e(o['title']), e(o['sub'])) for o in others)
