@@ -121,9 +121,11 @@ body{background:var(--bg);color:#fff;background-image:linear-gradient(90deg,rgba
 </style>
 <script src="/eat/pro.js"></script>
 <style>#dr .dr-n a.dr-pro b{color:#a56a0c!important}#dr .dr-n a.dr-pro{margin-top:14px}</style>
+<style>.pick-tabs{display:flex;gap:6px;max-width:760px;margin:12px auto 0;padding:0 20px}.pick-tabs a{flex:1;text-align:center;padding:9px 0;border-radius:12px!important;background:#fff;color:#141414!important;text-decoration:none!important;font:600 14px var(--sans,system-ui);box-shadow:0 6px 18px -14px rgba(60,40,20,.5)}.pick-tabs a.on{background:#141414;color:#fff!important}</style>
+<script>addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header.site');if(!h)return;h.insertAdjacentHTML('afterend','<nav class="pick-tabs"><a href="/eat/app/#spin">转一转</a><a href="/eat/app/#brawl">大乱斗</a><a href="/eat/cut/" class="on">划掉</a></nav>')})</script>
 </head>
 <body>
-<header class="site"><div class="hd"><button class="mb" id="mb" aria-label="菜单"><i></i><i></i></button><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><span class="gm">划掉</span></div></header><div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="map" href="/eat/app/#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="/eat/app/#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="spin" href="/eat/app/#spin" data-zh="转一转|" data-en="Spin|"><b>转一转</b></a><a data-v="brawl" href="/eat/app/#brawl" data-zh="大乱斗|" data-en="Brawl|"><b>大乱斗</b></a><a class="g2 on" data-v="cut" data-x="1" href="/eat/cut/" data-zh="划掉|" data-en="Strike out|"><b>划掉</b></a><a class="dr-pro" data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a></nav><div class="dr-f"><span></span><span>ian233.com</span></div></aside></div>
+<header class="site"><div class="hd"><button class="mb" id="mb" aria-label="菜单"><i></i><i></i></button><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><span class="gm">划掉</span></div></header><div id="dr"><div class="dr-bg"></div><aside class="dr-p" aria-label="menu"><div class="dr-h"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><button class="dr-x">关闭</button></div><nav class="dr-n"><a data-v="home" data-x="1" href="/eat/" data-zh="首页|" data-en="Home|"><b>首页</b></a><a data-v="map" href="/eat/app/#map" data-zh="地图|" data-en="Map|"><b>地图</b></a><a data-v="list" href="/eat/app/#list" data-zh="全部|" data-en="All|"><b>全部</b></a><a data-v="ai" data-x="1" href="/eat/ai/" data-zh="饭搭子|" data-en="Food buddy|"><b>饭搭子</b></a><a data-v="spin" href="/eat/app/#spin" data-zh="帮我选|" data-en="Pick for me|"><b>帮我选</b></a><a class="dr-pro" data-v="pro" data-x="1" href="/eat/pro/" data-zh="内行 Insider|" data-en="Insider|"><b>内行 Insider</b></a></nav><div class="dr-f"><span></span><span>ian233.com</span></div></aside></div>
 <div class="app" id="app"></div>
 <script>
 {
@@ -199,19 +201,19 @@ function msgScreen(h,p){$('#app').innerHTML=`<div class="lb"><h1 class="lb-h">${
 function catChips(){return `<div class="lb-l">范围</div><div class="lb-ch" id="cat"><button data-g="" class="${G.cat==null?'on':''}">都行</button>${CATS.map(([g,l])=>`<button data-g="${g}" class="${G.cat===g?'on':''}">${l}</button>`).join('')}</div>`}
 function newScreen(){const A=$('#app');
  A.innerHTML=`<div class="lb"><h1 class="lb-h">${G.title}</h1><p class="lb-sub">${G.sub}</p>
- <label class="lb-l" for="nm">你的名字</label><input class="lb-in" id="nm" maxlength="12" placeholder="" value="${esc(getName())}">
+ <label class="lb-l" for="nm">你的名字（选填）</label><input class="lb-in" id="nm" maxlength="12" placeholder="不填就随机起一个" value="${esc(getName())}">
  ${G.deckN?catChips():''}
  <button class="lb-go" id="mk">开房间，发链接给朋友</button><button class="lb-alt" id="solo">先和电脑试玩一局</button><p class="lb-err" id="err"></p></div>`;
  const c=$('#cat');if(c)c.onclick=e=>{const b=e.target.closest('button');if(!b)return;G.cat=b.dataset.g===''?null:+b.dataset.g;c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
- const nm=()=>{const v=$('#nm').value.trim();if(!v){$('#err').textContent='先写个名字';$('#nm').focus();return null}setName(v);return v};
+ const nm=()=>{const v=$('#nm').value.trim()||('朋友'+(10+Math.floor(Math.random()*90)));setName(v);return v};
  $('#mk').onclick=async()=>{const n=nm();if(!n)return;const b=$('#mk');b.disabled=true;b.textContent='正在开房…';
   try{const id=await netCreate(G.mode,G.deckN?pickDeck(G.deckN,G.cat):[],n);location.hash=id}catch(e){console.error(e);b.disabled=false;b.textContent='开房间，发链接给朋友';$('#err').textContent='开房失败，稍后再试'}};
  $('#solo').onclick=()=>{const n=$('#nm').value.trim()||'你';netLocal(G.mode,G.deckN?pickDeck(G.deckN,G.cat):[],n);NET.on=G.render;emit()}}
 function joinScreen(){const A=$('#app'),h=NET.room.params&&NET.room.params.host;
  A.innerHTML=`<div class="lb"><h1 class="lb-h">${esc(h||'朋友')}叫你来${G.title}</h1><p class="lb-sub">${G.sub}</p>
- <label class="lb-l" for="nm">你的名字</label><input class="lb-in" id="nm" maxlength="12" value="${esc(getName())}">
+ <label class="lb-l" for="nm">你的名字（选填）</label><input class="lb-in" id="nm" maxlength="12" placeholder="不填就随机起一个" value="${esc(getName())}">
  <button class="lb-go" id="jn">加入</button><p class="lb-err" id="err"></p></div>`;
- $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n){$('#err').textContent='先写个名字';return}setName(n);$('#jn').disabled=true;
+ $('#jn').onclick=async()=>{const n=$('#nm').value.trim()||('朋友'+(10+Math.floor(Math.random()*90)));setName(n);$('#jn').disabled=true;
   try{await netJoin(NET.room.id,n);await netOpen(NET.room.id);NET.on=G.render;emit()}catch(e){console.error(e);$('#jn').disabled=false;$('#err').textContent='加入失败，再试一次'}}}
 function seatsHTML(cls){return NET.members.map((m,i)=>`<div class="${cls||'seat'}${m.uid===NET.uid?' me':''}"><i style="background:${SQC[i%SQC.length]}">${esc(initial(m.name))}</i><span>${esc(m.name)}${m.uid===NET.uid?'（你）':''}</span></div>`).join('')}
 function lobbyHTML(){const host=isHost(),n=NET.members.length;
