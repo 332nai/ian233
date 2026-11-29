@@ -341,7 +341,7 @@ export async function handle(req: Request): Promise<Response> {
     }
     // opening hours: when the question is about now (or it is late), drop places Google says are closed
     const nowQ = (!LATER.test(q) || todayQ(q)) && (NOW.test(q) || todayQ(q) || lateNow());
-    let H = await hours(ids.slice(0, 8));
+    let H = await hours(ids.slice(0, nowQ ? 20 : 8));
     if (nowQ) {
       const open = ids.filter((i) => H[i]?.open !== false);
       if (open.length) ids = open;
@@ -360,13 +360,26 @@ export async function handle(req: Request): Promise<Response> {
     let p2 = await claudeJSON(MODEL_ANSWER, ANSWER_SYS, [...history(turns), { role: "user", content: msg }], 2000);
     // last resort: show the top candidates with the opening of each review
     if (p2._raw !== undefined) p2 = { say: "按你的条件，这几家最接近：", picks: ids.slice(0, 3).map((i) => ({ id: i, why: short(BY_ID.get(i)?.i, 60), quote: "", tip: "" })), follow: [] };
-    const picks = (p2.picks ?? []).filter((p: { id: number }) => ids.includes(Number(p.id))).slice(0, 3).map((p: { id: number; why?: string; quote?: string; tip?: string }) => {
+    let picks = (p2.picks ?? []).filter((p: { id: number }) => ids.includes(Number(p.id))).slice(0, 3).map((p: { id: number; why?: string; quote?: string; tip?: string }) => {
       const d = BY_ID.get(Number(p.id))!;
       const quote = p.quote && d.i && d.i.includes(String(p.quote).replace(/[「」“”"]/g, "")) ? String(p.quote).replace(/[「」“”"]/g, "") : "";
       return { id: d.id, why: String(p.why ?? ""), quote, tip: String(p.tip ?? ""), km: here && d.xy ? Number(km(here, pos(d)).toFixed(1)) : undefined, hours: H[d.id]?.line || undefined };
     });
     const miss = picks.filter((p: { id: number; hours?: string }) => !p.hours).map((p: { id: number }) => p.id);
-    if (miss.length) { const H2 = await hours(miss); for (const p of picks as { id: number; hours?: string }[]) if (!p.hours && H2[p.id]?.line) p.hours = H2[p.id].line; }
+    let H2: Record<number, { open: boolean | null; line: string }> = {};
+    if (miss.length) { H2 = await hours(miss); for (const p of picks as { id: number; hours?: string }[]) if (!p.hours && H2[p.id]?.line) p.hours = H2[p.id].line; }
+    // going now: never hand back a place that is closed right now, as long as something open is left
+    if (nowQ) {
+      const isClosed = (id: number) => (H[id]?.open ?? H2[id]?.open) === false;
+      const openPicks = picks.filter((p: { id: number }) => !isClosed(p.id));
+      if (openPicks.length) picks = openPicks;
+      for (const i of ids) {
+        if (picks.length >= 3) break;
+        if (H[i]?.open !== true || picks.some((p: { id: number }) => p.id === i)) continue;
+        const d = BY_ID.get(i)!;
+        picks.push({ id: i, why: short(d.i ?? "", 48), quote: "", tip: "", km: here && d.xy ? Number(km(here, pos(d)).toFixed(1)) : undefined, hours: H[i].line });
+      }
+    }
     return out({ say: (note ? note + " " : "") + String(p2.say ?? ""), picks, follow: (p2.follow ?? []).slice(0, 2).map(String), ms: Date.now() - t0, ms_pick: t2 - t1 });
   } catch (e) {
     console.error(e);
