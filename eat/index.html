@@ -491,7 +491,7 @@ const r=document.querySelector('.btn.k[data-rand]');if(r)r.insertAdjacentHTML('a
 const five=D.filter(x=>x.r==='5').sort(()=>Math.random()-.5).slice(0,24);
 const one=five.map(x=>`<a data-k="${D.indexOf(x)}"><b>★5</b>${esc(x.n.replace(/[（(].*$/,''))}</a>`).join('');
 const t=document.createElement('div');t.className='xtick';t.innerHTML=`<div class="tr">${one}${one}</div>`;
-(document.getElementById('go4')||h).insertAdjacentElement('afterend',t);
+(document.querySelector('.hero')||h).insertAdjacentElement('beforebegin',t);
 t.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)openSheet(D[+a.dataset.k])});
 })();
 </script>
@@ -655,7 +655,7 @@ fetch('/eat/topics.json').then(r=>r.json()).then(T=>{$('#tps').innerHTML=T.slice
 #protz .ins em{grid-column:2;grid-row:1/4;font-style:normal;font-size:22px;align-self:center}
 #protz .ins .epat{-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 85%);mask-image:linear-gradient(90deg,transparent 35%,#000 85%)}
 </style>
-<style>#go4+.xtick{margin-top:30px!important;margin-bottom:6px!important}</style>
+<style>.xtick:has(+.hero){margin-top:18px!important;margin-bottom:0!important}.xtick+.hero{padding-top:52px!important}</style>
 <script>EatPat.auto('#protz .ins',el=>['insider','酒吧',.35])</script>
 <script>EatPat.auto('#tps a,#go4 a',el=>{const h=el.getAttribute('href');const m={'/eat/c/eat/':'面 饭','/eat/c/drink/':'咖啡','/eat/c/play/':'星','/eat/c/area/':'韩'};return [h,m[h]||el.textContent,.3]})</script>
 </body>
