@@ -235,10 +235,19 @@ async function ask(q){q=(q||'').trim();if(!q||busy)return;try{EatStats.ev('ask')
   if(!err&&r){const picks=(r.picks||[]).filter(p=>byId.has(p.id));
     a.innerHTML=`<div class="ai-say">${esc(r.say||'')}</div>${picks.map(p=>card(byId.get(p.id),p)).join('')}${(r.follow||[]).length?`<div class="ai-fu">${r.follow.map(f=>`<button>${esc(f)}</button>`).join('')}</div>`:''}`;
     turns.push({q,say:r.say||'',ids:picks.map(p=>p.id)});turns=turns.slice(-3)}
-  else{a.innerHTML=`<div class="ai-say">${/limit/.test(err)?(err==='limit_ip'?'今天问得有点多了，明天再来吧。':'今天大家问得太多，AI 搭子下班了，明天再来。'):'AI 搭子暂时不在线'}，先按关键词帮你找：</div>`;
-    const [res]=search(q);a.insertAdjacentHTML('beforeend',res.length?res.slice(0,3).map(x=>card(x,{})).join(''):'<div class="ai-say">没找到，区域或人均放宽一点再试。</div>')}
+  else{a.innerHTML=`<div class="ai-say">${/limit/.test(err)?(err==='limit_ip'?'今天问得有点多了，AI 搭子先休息，我按关键词帮你挑几家：':'今天大家问得太多，AI 搭子下班了，我按关键词帮你挑几家：'):'AI 搭子暂时不在线，我按关键词帮你挑几家：'}</div>`;
+    const res=relaxed(q);a.insertAdjacentHTML('beforeend',res.slice(0,3).map(x=>card(x,{})).join(''))}
   a.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.2,1)'});
   b.scrollIntoView({block:'start',behavior:'smooth'});busy=false}
+function relaxed(q){
+  const sh=a=>a.slice().sort(()=>Math.random()-.5);
+  let [r]=search(q);if(r.length)return r;
+  const q2=q.replace(/周[一二三四五六日天末]|今天|今晚|明天|上午|中午|下午茶?|傍晚|晚上|夜宵|宵夜|一个人|两个人|几个人|带娃|想|吃点?|喝点?|去|找|一下|好的|好吃的?|什么|哪[里儿家]|[，,。？?！!]/g,' ').trim();
+  if(q2){[r]=search(q2);if(r.length)return r}
+  for(const w of (q2||q).split(/\s+/).filter(w=>w.length>=2)){[r]=search(w);if(r.length)return r}
+  const T=[[/甜|蛋糕|糖水|下午茶|冰淇淋/,/甜|蛋糕|糖水|冰淇淋|烘焙|可颂|蛋挞|面包/],[/咖啡|brunch|早午餐/i,/咖啡|Cafe|Brunch/i],[/喝一杯|酒/,/酒|Bar|精酿/i],[/面|粉/,/面|粉|米线/],[/火锅|麻辣/,/火锅|麻辣|冒菜/],[/烤/,/烤|烧/],[/日料|寿司/,/日|寿司|Omakase/i],[/韩/,/韩/]];
+  for(const [k,v] of T)if(k.test(q)){r=D.filter(x=>x.r!=='X'&&v.test((x.t||'')+(x.d||'')));if(r.length)return sh(r.filter(x=>+x.r>=4).length?r.filter(x=>+x.r>=4):r)}
+  return sh(D.filter(x=>+x.r>=4))}
 const q0=new URLSearchParams(location.search).get('q');if(q0){history.replaceState(null,'',location.pathname);ask(q0)}
 })();
 </script>
