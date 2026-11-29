@@ -1,3 +1,5 @@
+import os
+import sys
 #!/usr/bin/env python3
 """Sync restaurant data copies from the master D in eat/app/index.html.
 
@@ -106,6 +108,11 @@ def main():
     if not check:
         import build_pages  # one static page per place, and the sitemap
         build_pages.build(repo)
+        try:  # share images, only when playwright is around; unchanged ones are skipped
+            import subprocess
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_og.py'), repo], check=False, timeout=900)
+        except Exception as ex:
+            print('share images skipped:', ex)
     if check and bad:
         sys.exit(1)
 

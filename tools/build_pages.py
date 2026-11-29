@@ -106,6 +106,7 @@ def page(d, near):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="悉尼小报">
 <meta property="og:title" content="{e(d['n'])} {e(area)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/eat/og/s{d['id']}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -171,7 +172,7 @@ h2.sec{font:900 19px var(--zh);margin:28px 0 4px}
 """
 
 
-def head(title, desc, url, right='<a class="mp" href="/eat/t/">全部专题 →</a>'):
+def head(title, desc, url, right='<a class="mp" href="/eat/t/">全部专题 →</a>', img='home'):
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -182,6 +183,7 @@ def head(title, desc, url, right='<a class="mp" href="/eat/t/">全部专题 →<
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="悉尼小报">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/eat/og/{img}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{TCSS}</style>
@@ -244,7 +246,7 @@ def topic_page(t, names, others):
                 ('<div class="sb">%s</div>' % e(sub)) if sub and not tagline else '',
                 ('<div class="sb">%s</div>' % e(it['price'])) if it.get('price') else ''))
     more = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (o['slug'], KIND[o['kind']][0], KIND[o['kind']][1], e(o['title']), e(o['sub'])) for o in others)
-    return head(t['title'] + ' 悉尼小报', t['sub'] + '。' + t['intro'][:80], url) + f"""<main>
+    return head(t['title'] + ' 悉尼小报', t['sub'] + '。' + t['intro'][:80], url, img='t-' + t['slug']) + f"""<main>
  <div class="th" style="background:{bg};color:{fg}"><span class="k">{e(t['kind'])}</span><h1>{e(t['title'])}</h1><p>{e(t['sub'])}</p></div>
  {('<p class="intro">' + e(t['intro']) + '</p>') if t['intro'] else ''}
  {''.join(body)}

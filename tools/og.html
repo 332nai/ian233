@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,800&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<script src="/eat/pat.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#f7f4ef;font-family:"Noto Sans SC",sans-serif;color:#141414}
+#c{position:relative;width:1200px;height:630px;display:flex}
+.L{flex:1;padding:56px 60px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:14px;font:900 34px "Noto Serif SC",serif}.logo i{width:30px;height:30px;background:#d6342a;display:block}.logo b{color:#d6342a;margin-left:-14px}
+.nm{margin-top:auto;font:800 78px/1.08 "Newsreader","Noto Serif SC",serif;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nm.s{font-size:62px}.nm.xs{font-size:52px}
+.mt{margin-top:22px;font:500 28px "Noto Sans SC",sans-serif;color:#6f6a62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{margin-top:14px;font-size:34px;letter-spacing:4px;color:#d6342a}.st span{opacity:.22}
+.R{position:relative;width:430px;overflow:hidden;display:flex;align-items:flex-end;padding:40px}
+.R .ty{position:absolute;top:40px;left:40px;font:700 26px "Noto Sans SC";opacity:.85}
+.R .ds{position:relative;font:900 44px/1.2 "Noto Serif SC",serif;background:rgba(255,255,255,.9);padding:10px 22px;border-radius:20px;max-width:100%}
+/* topic / channel */
+.T{position:relative;width:1200px;height:630px;padding:56px 64px;display:flex;flex-direction:column;overflow:hidden}
+.T .k{position:relative;font:700 30px "Noto Sans SC";letter-spacing:.1em;margin-top:30px;opacity:.85}
+.T h1{position:relative;margin-top:auto;font:900 84px/1.12 "Newsreader","Noto Serif SC",serif;max-width:1000px}
+.T h1.s{font-size:68px}
+.T p{position:relative;margin-top:22px;font:500 32px "Noto Sans SC";opacity:.8}
+.T .logo{position:relative;color:#141414}
+.T .epat{-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 75%);mask-image:linear-gradient(100deg,transparent 30%,#000 75%)}
+</style></head><body><div id="c"></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LOGO='<div class="logo"><i></i>悉尼<b>小报</b></div>';
+window.shop=d=>{const p=EatPat.pal(d.t),n=d.n.length,cls=n>34?'xs':n>18?'s':'';const r=+d.r||0;
+ document.getElementById('c').innerHTML=`<div class="L">${LOGO}<div class="nm ${cls}">${esc(d.n)}</div><div class="mt">${esc(d.t)}　${esc(d.a)}${d.p?'　人均 $'+d.p:''}</div>${r?`<div class="st">${'★'.repeat(r)}<span>${'★'.repeat(5-r)}</span></div>`:''}</div>
+ <div class="R" style="background:${p[0]};color:${p[1]}">${EatPat.svg(d.n,d.t+' '+(d.d||''),p[1],.4)}<span class="ty">${esc(d.t)}</span>${d.dish?`<span class="ds">${esc(d.dish)}</span>`:''}</div>`};
+window.topic=t=>{const c=document.getElementById('c');c.innerHTML=`<div class="T" style="background:${t.bg};color:${t.fg}">${EatPat.svg(t.seed,t.pat,t.fg,.35)}<div class="logo">${'<i></i>悉尼<b>小报</b>'}</div><div class="k">${esc(t.kind)}</div><h1 class="${t.title.length>14?'s':''}">${esc(t.title)}</h1><p>${esc(t.sub)}</p></div>`};
+</script></body></html>
