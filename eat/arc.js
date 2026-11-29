@@ -6,10 +6,10 @@
     '.arc.drag{cursor:grabbing}.arc.drag .cd{transition:opacity .3s!important}',
     '.arc .cd{position:absolute;left:50%;top:60px;width:180px;height:250px;margin-left:-90px;border-radius:20px;background:#fff;box-shadow:0 18px 40px -18px rgba(60,40,20,.35);transform-origin:50% 1500px;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,box-shadow .3s;overflow:hidden;display:flex;flex-direction:column;-webkit-user-drag:none;cursor:pointer}',
     '.arc .cd .top{position:relative;overflow:hidden;height:124px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}',
-    '.arc .cd .top:after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.45) 50%,transparent 58%);transform:translateX(-60%);animation:arcsh 6s ease-in-out infinite}',
+    '.arc .cd .top:after{z-index:1;content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.45) 50%,transparent 58%);transform:translateX(-60%);animation:arcsh 6s ease-in-out infinite}',
     '@keyframes arcsh{0%,70%{transform:translateX(-60%)}100%{transform:translateX(60%)}}',
-    '.arc .cd .ty{align-self:flex-start;font:500 12px "Noto Sans SC",system-ui,sans-serif;opacity:.8}',
-    '.arc .cd .dish{font:900 19px/1.2 "Newsreader","Noto Serif SC",serif}',
+    '.arc .cd .ty{position:relative;align-self:flex-start;font:500 12px "Noto Sans SC",system-ui,sans-serif;opacity:.85}',
+    '.arc .cd .dish{position:relative;align-self:flex-start;font:900 17px/1.25 "Newsreader","Noto Serif SC",serif;background:rgba(255,255,255,.88);padding:3px 9px;border-radius:9px;max-width:100%;box-sizing:border-box}',
     '.arc .cd .bt{padding:12px 16px 14px;display:flex;flex-direction:column;flex:1}',
     '.arc .cd .nm{font:700 17px/1.3 "Newsreader","Noto Serif SC",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
     '.arc .cd .mt{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#8a857d;gap:6px}',
@@ -26,7 +26,7 @@
   function dish(x) { return (x.d || x.t || '').split(/[、，,]/)[0].replace(/[（(].*$/, '').slice(0, 12); }
   function card(x) {
     var c = pal(x.t);
-    return '<div class="top" style="background:' + c[0] + ';color:' + c[1] + '"><span class="ty">' + esc(x.t) + '</span><span class="dish">' + esc(dish(x)) + '</span></div>' +
+    return '<div class="top" style="background:' + c[0] + ';color:' + c[1] + '">' + (window.EatPat ? EatPat.svg(x.n, x.t + ' ' + (x.d || ''), c[1]) : '') + '<span class="ty">' + esc(x.t) + '</span><span class="dish">' + esc(dish(x)) + '</span></div>' +
       '<div class="bt"><div class="nm">' + esc(x.n) + '</div><div class="mt"><span class="ad">' + esc(String(x.a || '').replace(/[（(,].*$/, '').trim()) + (x.p ? ' · $' + x.p : '') + '</span><span class="st">' + stars(x.r) + '</span></div></div>';
   }
   var injected = false;

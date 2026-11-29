@@ -53,8 +53,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.9);backdrop
 .logo{font:900 18px var(--zh)}.logo i{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:8px}.logo b{color:var(--red)}
 .hd .mp{margin-left:auto;font-size:13px;color:var(--sub)}
 main{max-width:680px;margin:0 auto;padding:6px 18px 0}
-.cov{border-radius:22px;padding:16px 18px;height:112px;display:flex;flex-direction:column;justify-content:space-between}
-.cov span{font-size:12.5px;opacity:.85}.cov b{font:700 16px/1.3 var(--zh);opacity:.9}.cov b:before{content:'招牌 · ';font-weight:400;opacity:.7}
+.cov{border-radius:22px;padding:16px 18px;height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.cov span{font-size:12.5px;opacity:.85}.cov b{font:700 16px/1.3 var(--zh);align-self:flex-start;background:rgba(255,255,255,.88);padding:3px 10px;border-radius:9px}.cov b:before{content:'招牌 · ';font-weight:400;opacity:.7}
 .xph{margin:0 -18px 6px;padding:0 18px}
 h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .en{margin:-2px 0 8px;color:var(--sub);font-size:14px}
@@ -128,6 +128,8 @@ def page(d, near):
 </main>
 <div class="toast" id="toast">链接已复制</div>
 <script src="/eat/stats.js" defer></script>
+<script src="/eat/pat.js"></script>
+<script>try{{EatPat.paint(document.querySelector('#pg .cov'),{json.dumps(d['n'], ensure_ascii=False)},{json.dumps(d['t'] + ' ' + (d.get('d') or ''), ensure_ascii=False)})}}catch(e){{}}</script>
 <script src="/eat/photos.js"></script>
 <script src="/eat/place.js"></script>
 <script src="/eat/reviews.js"></script>
@@ -183,6 +185,9 @@ def head(title, desc, url, right='<a class="mp" href="/eat/t/">全部专题 →<
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700;6..72,800&family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{TCSS}</style>
 <script src="/eat/stats.js" defer></script>
+<script src="/eat/pat.js"></script>
+<style>.th,.tc,.chh{{position:relative;overflow:hidden}}.th>*,.tc>*,.chh>*{{position:relative}}.tc .epat,.th .epat,.chh .epat{{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 80%);mask-image:linear-gradient(90deg,transparent 30%,#000 80%)}}</style>
+<script>EatPat.auto(".th,.tc,.chh",el=>[el.getAttribute("href")||location.pathname,el.textContent,.3])</script>
 </head>
 <body>
 <header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a>{right}</div></header><script src="/eat/nav.js" data-page="topics" data-label="专题"></script>

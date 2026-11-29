@@ -1086,7 +1086,7 @@ function renderList(){window._cn=0;let vis=D.filter(match);const DT=isDT()&&vb;
   const meta=d=>`${esc(F.t(d))} · ${esc(F.a(d))}${d.p?' · '+T().pp+PX(d):''}`;
   let h=DT?`<div class="vhead"><div><b>${T().inview(vis.length)}</b><span>${T().hint}</span></div><button id="shuf">${T().shuf}</button></div>`:'';
   RO.forEach(r=>{const arr=vis.filter(d=>d.r===r).sort((a,b)=>hsh(a.n+SEED)-hsh(b.n+SEED));if(!arr.length)return;
-    h+=`<div class="sec"><h2>${RT[r]}<span>${T().cnt(arr.length)}</span></h2>`+arr.map(d=>`<div class="card${(window._cn=(window._cn||0)+1)<=12?' fu':''}" style="animation-delay:${Math.min(window._cn,12)*.05}s" data-i="${D.indexOf(d)}">${ARR}<b>${esc(F.n(d))}</b><div class="intro">${esc(F.i(d))}</div><div class="m">${meta(d)}</div></div>`).join('')+'</div>'});
+    h+=`<div class="sec"><h2>${RT[r]}<span>${T().cnt(arr.length)}</span></h2>`+arr.map(d=>`<div class="card${(window._cn=(window._cn||0)+1)<=12?' fu':''}" style="animation-delay:${Math.min(window._cn,12)*.05}s" data-i="${D.indexOf(d)}">${ARR}<i class="lth"><em>${esc((d.d||d.t||'').split(/[、，,]/)[0].replace(/[（(].*$/,'').slice(0,8))}</em></i><b>${esc(F.n(d))}</b><div class="intro">${esc(F.i(d))}</div><div class="m">${meta(d)}</div></div>`).join('')+'</div>'});
   if(!vis.length)h+=`<div class="empty">${T().empty}</div>`;
   $('#list').innerHTML=h;const s=$('#shuf');if(s)s.onclick=e=>{e.stopPropagation();SEED=String(Math.random());renderList();$('#side').scrollTop=0}}
 let _lt=null;function schedList(){if(!isDT())return;clearTimeout(_lt);_lt=setTimeout(renderList,150)}
@@ -2055,6 +2055,14 @@ body[data-v=list] header{position:sticky!important;top:0;z-index:40;background:r
 body[data-v=list] #fbar{padding:6px 16px 2px!important;width:auto!important;right:auto!important}body[data-v=list] #fbar .fb{width:auto!important;height:34px!important;padding:0 14px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--sans)!important;font-size:13px!important;overflow:visible!important}
 </style>
 <script>addEventListener('load',()=>{if(/^#list/.test(location.hash))setTimeout(()=>scrollTo(0,0),0)})</script>
+<script src="/eat/pat.js"></script>
+<style>
+#list .card{padding-right:94px!important;min-height:92px}
+#list .card .lth{position:absolute;right:14px;top:14px;width:68px;height:68px;border-radius:14px;overflow:hidden;display:flex;align-items:flex-end;padding:5px;box-sizing:border-box;font-style:normal}
+#list .card .lth em{position:relative;font:700 10.5px/1.2 var(--zh);font-style:normal;background:rgba(255,255,255,.88);border-radius:6px;padding:2px 5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.xc-top>*,.nc-top>*,.pk-t>*{position:relative}
+</style>
+<script>EatPat.auto('#list .lth,.xc-top,.nc-top,.pk-t',el=>{const c=el.closest('[data-i]');const d=c&&D[+c.dataset.i];if(!d)return null;if(el.classList.contains('lth')){const p=EatPat.pal(d.t);el.style.background=p[0];el.style.color=p[1]}return [d.n,d.t+' '+(d.d||'')]})</script>
 <script src="/eat/arc.js"></script>
 <style>#sc h2,#sc h3,#sc h1{padding-right:84px}#arcw{display:none;margin:-10px -16px 0}#arcw .arc{height:310px}body[data-v=list] #arcw{display:block}</style>
 <script>addEventListener('load',()=>{try{const P=D.map((d,i)=>[d,i]).filter(([d])=>+d.r>=4).sort(()=>Math.random()-.5).slice(0,24);
