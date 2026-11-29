@@ -66,6 +66,17 @@ async function hours(ids: number[]): Promise<Record<number, { open: boolean | nu
 }
 const NOW = /现在|今晚|宵夜|夜宵|马上|一会|还开|还在营业|开着|附近|nearby|now|tonight/i;
 const LATER = /明天|周末|下次|改天|下周|明早|明晚|tomorrow|weekend/i;
+// "今天", "下午茶", "周日下午" asked on a Sunday: all mean going today, so closed places are dropped too
+const TODAY = /今天|今日|今儿|today|这会|早餐|早饭|早午餐|brunch|午饭|午餐|中午|下午|下午茶|傍晚|晚饭|晚餐|晚上/i;
+const WD = ["日", "一", "二", "三", "四", "五", "六"];
+function sydDay() { const s = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", weekday: "short" }).format(new Date()); return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(s.slice(0, 3)); }
+function todayQ(q: string) {
+  const m = q.match(/(?:周|星期|礼拜)([一二三四五六日天])/);
+  const named = m ? WD.indexOf(m[1] === "天" ? "日" : m[1]) : -1, d = sydDay();
+  if (named >= 0) return named === d;
+  if (/周末|weekend/i.test(q)) return d === 0 || d === 6;
+  return TODAY.test(q);
+}
 function lateNow() { const h = Number(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hour: "numeric", hourCycle: "h23" }).format(new Date())); return h >= 20 || h < 6; }
 
 const stars = (r: string) => (r === "X" ? "不推荐" : r + "星");
@@ -329,7 +340,7 @@ export async function handle(req: Request): Promise<Response> {
       if (NEAR.test(q) && !here && !c?.place) note = /[\u4e00-\u9fff]/.test(q) ? "没拿到你的位置，先按口碑推荐几家；点输入框左边的定位按钮，就能按距离推荐。" : "I could not get your location, so here are well rated picks. Tap the pin by the input box for nearby ones.";
     }
     // opening hours: when the question is about now (or it is late), drop places Google says are closed
-    const nowQ = !LATER.test(q) && (NOW.test(q) || lateNow());
+    const nowQ = (!LATER.test(q) || todayQ(q)) && (NOW.test(q) || todayQ(q) || lateNow());
     let H = await hours(ids.slice(0, 8));
     if (nowQ) {
       const open = ids.filter((i) => H[i]?.open !== false);
