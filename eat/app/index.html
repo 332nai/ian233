@@ -941,7 +941,7 @@ html body .ctrl{top:118px;right:14px;border:0;box-shadow:0 10px 30px -14px rgba(
 <div id="fbar"></div>
 <div id="mapWrap">
   <svg id="map" xmlns="http://www.w3.org/2000/svg">
-    <rect x="-2000" y="-2000" width="5000" height="5000" fill="#f3f1ed"/><g id="tiles"></g>
+    <rect x="-2000" y="-2000" width="5000" height="5000" fill="#f3f1ed"/><g id="tiles"></g><g id="tlab"></g>
     <path class="wat" d="M4394.7,-2503.3 L973.7,-2503.3 L973.7,0.0 L978.9,158.4 L963.2,285.2 L939.5,339.0 L963.2,364.4 L973.7,405.6 L944.7,418.3 L894.7,373.9 L873.7,386.6 L842.1,364.4 L821.1,348.6 L842.1,386.6 L857.9,459.5 L834.2,510.2 L810.5,469.0 L794.7,500.7 L768.4,475.3 L750.0,510.2 L736.8,503.8 L721.1,503.8 L705.3,481.6 L671.1,481.6 L631.6,459.5 L578.9,462.6 L513.2,443.6 L460.5,430.9 L421.1,418.3 L368.4,411.9 L289.5,405.6 L184.2,396.1 L157.9,402.4 L157.9,411.9 L289.5,421.4 L373.7,430.9 L389.5,475.3 L400.0,443.6 L442.1,453.1 L468.4,491.1 L478.9,459.5 L539.5,475.3 L547.4,526.0 L565.8,481.6 L605.3,500.7 L597.4,564.0 L626.3,519.7 L652.6,510.2 L665.8,529.2 L671.1,557.7 L678.9,583.0 L692.1,557.7 L705.3,538.7 L710.5,576.7 L718.4,545.0 L731.6,522.8 L739.5,538.7 L747.4,526.0 L755.3,545.0 L765.8,532.3 L768.4,564.0 L781.6,557.7 L786.8,576.7 L807.9,557.7 L823.7,583.0 L847.4,554.5 L873.7,576.7 L900.0,538.7 L921.1,494.3 L931.6,462.6 L942.1,491.1 L928.9,586.2 L915.8,636.9 L889.5,681.3 L865.8,732.0 L863.2,817.5 L828.9,903.1 L815.8,966.4 L784.2,998.1 L710.5,1029.8 L631.6,1109.0 L578.9,1140.7 L578.9,2883.5 L4394.7,2883.5Z" fill="#d7e2e6" stroke="none" stroke-width="1"/>
     <path class="wat" d="M500.0,887.2 L578.9,830.2 L684.2,842.9 L750.0,871.4 L828.9,903.1 L815.8,966.4 L710.5,982.3 L578.9,998.1 L473.7,950.6Z" fill="#d7e2e6" stroke="none" stroke-width="1"/>
     <g id="labs"></g>
@@ -2069,7 +2069,7 @@ body[data-v=list] #fbar{padding:6px 16px 2px!important;width:auto!important;righ
 <script>addEventListener('load',()=>{try{const P=D.map((d,i)=>[d,i]).filter(([d])=>+d.r>=4).sort(()=>Math.random()-.5).slice(0,24);
 EatArc.mount(document.getElementById('arcw'),P.map(([d])=>({n:d.n,a:d.a,t:d.t,r:d.r,p:d.p,d:d.d})),k=>open(P[k][1]))}catch(e){console.warn(e)}})</script>
 <style>
-#tiles image{opacity:.62;filter:grayscale(1) brightness(1.06) contrast(.9)}
+#tiles image{opacity:1}#tlab image{opacity:.7}
 #pins,#clus{transition:opacity .35s}body:not(.mapready) #pins,body:not(.mapready) #clus{opacity:0}
 body.tiled #map .wat,body.tiled #labs{display:none}
 #attr{position:absolute;right:6px;bottom:4px;z-index:3;font:400 9.5px/1.3 var(--sans);color:#8a857d;background:rgba(255,255,255,.7);padding:1px 5px;border-radius:4px;pointer-events:auto}
@@ -2084,11 +2084,11 @@ body:not([data-v=map]) #attr{display:none}
   const tx=(lon,z)=>Math.floor((lon+180)/360*2**z);
   const ty=(lat,z)=>{const r=lat*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)};
   const lon0=(x,z)=>x/2**z*360-180,lat0=(y,z)=>{const n=Math.PI-2*Math.PI*y/2**z;return 180/Math.PI*Math.atan(Math.sinh(n))};
-  const G=document.getElementById('tiles'),NS='http://www.w3.org/2000/svg',have=new Map();let cur=-1,t=0,ok=false;
+  const G=document.getElementById('tiles'),L=document.getElementById('tlab'),NS='http://www.w3.org/2000/svg',have=new Map();let cur=-1,t=0,ok=false;
   const wrapEl=document.getElementById('mapWrap');
   function draw(){t=0;if(typeof vb==='undefined'||!vb||document.body.dataset.v!=='map')return;
     const w=wrapEl.getBoundingClientRect().width||390,sc=w/vb.w;
-    let z=Math.round(Math.log2(K1*360*sc/256));z=Math.max(9,Math.min(18,z));
+    let z=Math.round(Math.log2(K1*360*sc/256));z=Math.max(9,Math.min(16,z));
     const x0=tx(LON(vb.x),z),x1=tx(LON(vb.x+vb.w),z),y0=ty(LAT(vb.y),z),y1=ty(LAT(vb.y+vb.h),z);
     if((x1-x0+1)*(y1-y0+1)>140)return;
     const want=new Set();
@@ -2096,12 +2096,13 @@ body:not([data-v=map]) #attr{display:none}
       const im=document.createElementNS(NS,'image'),a=X(lon0(x,z)),b=Y(lat0(y,z)),c=X(lon0(x+1,z)),d=Y(lat0(y+1,z));
       im.setAttribute('x',a);im.setAttribute('y',b);im.setAttribute('width',c-a+.4);im.setAttribute('height',d-b+.4);im.setAttribute('preserveAspectRatio','none');
       im.dataset.z=z;im.addEventListener('load',()=>{if(!ok){ok=true;document.body.classList.add('tiled')}},{once:true});
-      im.setAttributeNS('http://www.w3.org/1999/xlink','href',`https://tile.openstreetmap.org/${z}/${x}/${y}.png`);
-      have.set(k,im);G.appendChild(im)}
+      im.setAttributeNS('http://www.w3.org/1999/xlink','href',`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/${z}/${y}/${x}`);
+      const lb=im.cloneNode();lb.classList.add('lb');lb.setAttributeNS('http://www.w3.org/1999/xlink','href',`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/${z}/${y}/${x}`);
+      im.lb=lb;have.set(k,im);G.appendChild(im);L.appendChild(lb)}
     /* tiles of other zoom levels stay underneath for a moment so nothing blinks */
-    if(z!==cur){const old=[...have].filter(([k,im])=>+im.dataset.z!==z);old.forEach(([k,im])=>G.insertBefore(im,G.firstChild));
-      setTimeout(()=>old.forEach(([k,im])=>{if(+im.dataset.z!==cur){im.remove();have.delete(k)}}),900);cur=z}
-    if(have.size>400)[...have].forEach(([k,im])=>{if(!want.has(k)&&+im.dataset.z===z){im.remove();have.delete(k)}});
+    if(z!==cur){const old=[...have].filter(([k,im])=>+im.dataset.z!==z);old.forEach(([k,im])=>{G.insertBefore(im,G.firstChild);if(im.lb)im.lb.remove()});
+      setTimeout(()=>old.forEach(([k,im])=>{if(+im.dataset.z!==cur){im.remove();if(im.lb)im.lb.remove();have.delete(k)}}),900);cur=z}
+    if(have.size>400)[...have].forEach(([k,im])=>{if(!want.has(k)&&+im.dataset.z===z){im.remove();if(im.lb)im.lb.remove();have.delete(k)}});
   }
   const sched=()=>{if(!t)t=setTimeout(draw,90)};
   const o=setVB;setVB=function(){const r=o.apply(this,arguments);sched();if(!document.body.classList.contains('mapready')&&document.querySelector('#clus').childElementCount)requestAnimationFrame(()=>document.body.classList.add('mapready'));return r};
@@ -2109,7 +2110,7 @@ body:not([data-v=map]) #attr{display:none}
   {const c=document.getElementById('clus');const mo=new MutationObserver(()=>{if(c.childElementCount){document.body.classList.add('mapready');mo.disconnect()}});mo.observe(c,{childList:true});if(c.childElementCount)document.body.classList.add('mapready')}
   document.body.classList.add('tiled');setTimeout(()=>{if(!ok)document.body.classList.remove('tiled')},4000);
   addEventListener('resize',sched);sched();
-  const a=document.createElement('div');a.id='attr';a.innerHTML='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> ';wrapEl.appendChild(a);
+  const a=document.createElement('div');a.id='attr';a.innerHTML='Esri, HERE, Garmin, © OpenStreetMap';wrapEl.appendChild(a);
 })();
 </script>
 </body>
