@@ -145,8 +145,8 @@ def main():
         res.append({'slug': slug, 'kind': kind, 'title': title, 'sub': sub, 'intro': intro or '', 'body': body})
     extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'topics_extra.json')
     if os.path.exists(extra):  # topics written here, not from the Xiaohongshu repo
-        have = {r['slug'] for r in res}
-        res += [t for t in json.load(open(extra, encoding='utf8')) if t['slug'] not in have]
+        ex = {t['slug']: t for t in json.load(open(extra, encoding='utf8'))}  # long versions win over the imported ones
+        res = [ex.pop(r['slug'], r) for r in res] + list(ex.values())
     dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'topics.json')
     json.dump(res, open(dst, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print('%d topics -> %s' % (len(res), dst))
