@@ -3610,18 +3610,48 @@
      },
      {
       "name": "Daikoku Teppanyaki",
-      "text": "只有24个座位的铁板烧，主打套餐，有澳洲牛排和龙虾尾。",
-      "sub": "88 Majors Bay Road, Concord"
+      "text": "Majors Bay Road 上的小铁板烧，只有 24 个座位，厨师在你面前的铁板上做菜。以套餐为主，有澳洲牛排和龙虾尾。座位少，周末一定要订。",
+      "sub": "88 Majors Bay Road, Concord",
+      "info": [
+       [
+        "地址",
+        "88 Majors Bay Road"
+       ],
+       [
+        "营业",
+        "周二到周日晚餐，周末有午餐，周一休息"
+       ]
+      ]
      },
      {
       "name": "Da Franco Incontro",
-      "text": "意大利菜和海鲜。",
-      "sub": "137 Parramatta Road, Concord"
+      "text": "Parramatta Road 上的老派意大利家庭餐厅，一对夫妻经营，Franco 本人下厨。菜单很经典：卡邦尼意面、玛格丽特披萨、小牛肉片和海鲜，带一家老小来最合适。",
+      "sub": "137 Parramatta Road, Concord",
+      "info": [
+       [
+        "地址",
+        "137 Parramatta Road"
+       ],
+       [
+        "电话",
+        "02 9747 4700"
+       ]
+      ]
      },
      {
       "name": "Sud",
-      "text": "南意街头小吃风格，柴火披萨和手工意面。",
-      "sub": "10 Cabarita Road, Concord"
+      "text": "Cabarita Road 上的南意大利街头小吃馆，店名就是意大利语「南方」。西西里出生的主厨 Paolo Gatto 和家人一起开的，柴火烤窑的烟味飘满整条街。招牌是 Pugliese 披萨上的布拉塔芝士，还有各种窑烤的「panozzo」面包，羊排和提拉米苏也常被点名。周末人多，最好订位。",
+      "sub": "10 Cabarita Road, Concord",
+      "info": [
+       [
+        "地址",
+        "10 Cabarita Road"
+       ],
+       [
+        "营业",
+        "周一周二休息，周三到周日晚餐，周末有午餐"
+       ]
+      ]
      }
     ]
    },
@@ -3663,8 +3693,14 @@
      },
      {
       "name": "Meno Diciotto",
-      "text": "意式冰淇淋店，还有冰淇淋卷和冰淇淋cannoli。",
-      "sub": "93 Majors Bay Road, Concord"
+      "text": "Majors Bay Road 上的意式冰淇淋小店，店名是意大利语「零下十八度」。冰淇淋拿过不少比赛奖牌，除了单球，还有做成长条蛋糕的冰淇淋卷和冰淇淋夹心 cannoli，夏天晚饭后来一球刚好。",
+      "sub": "93 Majors Bay Road, Concord",
+      "info": [
+       [
+        "地址",
+        "93 Majors Bay Road"
+       ]
+      ]
      }
     ]
    },
@@ -3742,8 +3778,14 @@
      },
      {
       "name": "Skinny Tony's Really Italian",
-      "text": "意大利菜，在Five Dock Park旁边。",
-      "sub": "20b Barnstaple Road"
+      "text": "开在 Five Dock Park 里的大型意大利餐厅，所在地是以前的 Five Dock 保龄球俱乐部，现在叫 The Home Grounds，可以顺便玩赤脚草地保龄球。能坐几百人，气氛热闹，最出名的是一米长的炸马苏里拉芝士条，适合一大群人或者办聚会。",
+      "sub": "20b Barnstaple Road",
+      "info": [
+       [
+        "地址",
+        "20b Barnstaple Road"
+       ]
+      ]
      },
      {
       "name": "Banh Banh Espresso",
@@ -4003,8 +4045,14 @@
      },
      {
       "name": "Goblin",
-      "text": "Summer Hill白天是咖啡馆，晚上变成小酒馆。",
-      "sub": ""
+      "text": "Summer Hill 火车站旁边的咖啡馆，2012 年开业，老板是厨师 Eliot Ritchie。白天卖全天早餐、三明治和汉堡，晚上变成喝鸡尾酒和葡萄酒的小酒吧。砖墙木桌，后面有个种着蓝花楹的大院子，带小孩来也很自在。",
+      "sub": "",
+      "info": [
+       [
+        "地址",
+        "6 Sloane Street, Summer Hill"
+       ]
+      ]
      }
     ]
    },
@@ -4013,13 +4061,25 @@
     "items": [
      {
       "name": "Paesanella",
-      "text": "意大利芝士和熟食店，有芝士做的“蛋糕”。",
-      "sub": ""
+      "text": "Haberfield Ramsay Street 上的芝士熟食店，2016 年由 Nick Vanos 接手。最出名的是「芝士蛋糕」：马斯卡彭、蓝纹芝士和无花果酱一层层叠起来，切一块回家配饼干。店里也卖 Paesanella 自家的真空包装熟肉，法国芝士选择很多。",
+      "sub": "",
+      "info": [
+       [
+        "地址",
+        "88 Ramsay Street, Haberfield"
+       ]
+      ]
      },
      {
       "name": "Peppe's Pasta",
-      "text": "新鲜意面和酱汁的老店。",
-      "sub": ""
+      "text": "Haberfield 的新鲜意面老店，1993 年由 Joe Cassaniti 创立。他家本来就是做面包的，开着有名的 Haberfield Bakery，后来他在面包店里做起了新鲜意面，2001 年在面包店旁边开了门店。很多带馅的意面是急冻的，记得带个保温袋去。",
+      "sub": "",
+      "info": [
+       [
+        "地址",
+        "151 Ramsay Street, Haberfield"
+       ]
+      ]
      }
     ]
    },
@@ -4644,13 +4704,23 @@
      },
      {
       "name": "Kazzi Beach Greek",
-      "text": "Balmoral海边的希腊菜。",
+      "text": "Balmoral 海边的希腊小馆，天气好的周末坐在外面最舒服。旋转烤肉味道足，八爪鱼和乳香口味的冰淇淋是很多人回头的原因。有食客觉得卷饼偏贵、分量小，点盘装的更划算。",
       "sub": ""
      },
      {
       "name": "Rosso Cavallino",
-      "text": "意大利披萨。",
-      "sub": ""
+      "text": "Military Road 上的小披萨店兼冰淇淋店，2010 年开业，在 St Ives 也有分店。那不勒斯风格的披萨很受街坊欢迎，还有甜品披萨。座位很少，最适合打包带去 Balmoral 海滩吃。",
+      "sub": "",
+      "info": [
+       [
+        "地址",
+        "803 Military Road"
+       ],
+       [
+        "营业",
+        "傍晚开始，以外卖为主"
+       ]
+      ]
      }
     ]
    },
@@ -4680,8 +4750,18 @@
      },
      {
       "name": "Four Frogs Creperie",
-      "text": "法式可丽饼。",
-      "sub": ""
+      "text": "四个想念家乡可丽饼的法国人开的可丽饼店，2013 年开业。咸的是用自家磨的荞麦粉做的 galette，可以夹火腿芝士或者蒜香蜗牛；甜的从最简单的黄油糖柠檬，到上桌前点火的柑曼怡可丽饼。可以配一杯苹果酒，过生日还会用巧克力酱写字。",
+      "sub": "",
+      "info": [
+       [
+        "地址",
+        "175 Avenue Road"
+       ],
+       [
+        "营业",
+        "每天早午餐，周四到周日有晚餐"
+       ]
+      ]
      },
      {
       "name": "Penny Royal / The Source",
