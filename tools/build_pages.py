@@ -153,7 +153,7 @@ pg.querySelector('.shr').onclick=async()=>{{const u=location.href.split('#')[0];
 
 KIND = {'吃': ('#fbd9c9', '#8a3a1c'), '喝': ('#f7e6a3', '#6a5410'), '玩': ('#d8e8f6', '#1d4a73'), '街区': ('#d6eedc', '#1f5b33')}
 KIND_ORDER = ['吃', '喝', '玩', '街区']
-FEATURED = ['nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
+FEATURED = ['december-2026', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
 
 TCSS = CSS + """
 .th{border-radius:22px;padding:22px 20px 20px}.th .k{font-size:12.5px;font-weight:700;letter-spacing:.08em}
@@ -394,18 +394,59 @@ def topic_page(t, names, others):
 
 
 def topics_index(T):
-    sec = []
-    for k in KIND_ORDER:
+    def meta(t):
+        f = t.get('feature') or {}
+        return f.get('deck', t['sub']), f.get('read', 5), f.get('vtitle', t['title'])
+    def card(t, cls='kc'):
+        deck, rd, vt = meta(t)
+        return ('<a class="%s" href="/eat/t/%s/"><span class="kv"><img src="/eat/cv/%s.svg" alt="" loading="lazy"></span>'
+                '<span class="kk">%s，读完约 %d 分钟</span><b>%s</b><span class="kd">%s</span></a>') % (cls, t['slug'], t['slug'], e(t['kind']), rd, e(t['title']), e(deck))
+    by = {t['slug']: t for t in T}
+    hero = by.get(FEATURED[0])
+    must = [by[s] for s in FEATURED[1:3] if s in by]
+    used = {hero['slug']} | {t['slug'] for t in must}
+    names = {'吃': '吃', '喝': '喝', '玩': '玩', '街区': '街区指南'}
+    lines = {'吃': '价格表、榜单和值得专门跑一趟的店', '喝': '咖啡、精酿和鸡尾酒', '玩': '节日、花季、展览和老悉尼的故事', '街区': '一个区一个区地吃过去'}
+    chips = ''.join('<a href="#k-%d">%s<i>%d</i></a>' % (i, names[k], sum(1 for t in T if t['kind'] == k)) for i, k in enumerate(KIND_ORDER))
+    secs = ''
+    for i, k in enumerate(KIND_ORDER):
         ts = [t for t in T if t['kind'] == k]
-        if not ts:
-            continue
-        sec.append('<h2>%s</h2>' % e({'吃': '吃', '喝': '喝', '玩': '玩', '街区': '街区指南'}[k]) + ''.join(
-            '<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (t['slug'], KIND[k][0], KIND[k][1], e(t['title']), e(t['sub'])) for t in ts))
-    return head('专题 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '') + f"""<main>
- <h1>专题</h1>
- <section class="tl">{''.join(sec)}</section>
+        if ts:
+            secs += '<section class="ks" id="k-%d"><div class="ksh"><h2>%s</h2><p>%s</p></div><div class="krow">%s</div></section>' % (i, names[k], lines[k], ''.join(card(t) for t in ts))
+    deck, rd, vt = meta(hero)
+    css = """
+.mh{padding:18px 0 4px}.mh h1{margin:0;font:900 56px/1 "Noto Serif SC",serif;letter-spacing:.02em}
+.mh p{margin:10px 0 0;font:400 15px/1.7 "Noto Serif SC",serif;color:var(--sub)}
+.chip{display:flex;gap:8px;margin:16px -18px 0;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none}.chip::-webkit-scrollbar{display:none}
+.chip a{flex:none;padding:7px 14px;background:#fff;border:1.5px solid #141414;font:700 14px var(--sans)}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
+.hz{display:block;position:relative;margin:18px -18px 0;height:min(74vh,600px);min-height:440px;overflow:hidden;background:#F7F3EC}
+.hz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hz .vt{position:absolute;top:18px;right:14px;margin:0;writing-mode:vertical-rl;font:900 clamp(38px,11vw,60px)/1.08 "Noto Serif SC",serif;letter-spacing:.06em;color:#141414;background:#F7F3EC;padding:14px 10px 16px;box-shadow:6px 6px 0 #FF48B0}
+.hz .nw{position:absolute;left:14px;top:18px;background:#FFE800;padding:4px 10px;font:700 13px var(--sans)}
+.hd2{margin:16px 0 0}.hd2 b{display:block;font:900 26px/1.35 "Noto Serif SC",serif}.hd2 p{margin:8px 0 0;font:400 16px/1.8 "Noto Serif SC",serif}
+.hd2 span{display:block;margin-top:8px;font-size:13px;color:var(--sub)}
+.mu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:34px 0 0;padding-top:14px;border-top:2px solid #141414}
+.mu h2,.ksh h2{grid-column:1/-1;margin:0;font:900 22px "Noto Serif SC",serif}
+.kc,.mc{display:block}.kv{display:block;aspect-ratio:3/4;overflow:hidden;background:#F7F3EC}.kv img{width:100%;height:100%;object-fit:cover;display:block}
+.kc b,.mc b{display:block;margin-top:6px;font:800 17px/1.4 "Noto Serif SC",serif}
+.kk{display:block;margin-top:10px;font-size:12px;color:#a3301f}
+.kd{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font:400 13.5px/1.7 "Noto Serif SC",serif;color:#4a4744}
+.ks{margin-top:40px;padding-top:14px;border-top:2px solid #141414}.ksh p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.krow{display:flex;gap:14px;margin:14px -18px 0;padding:0 18px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none}.krow::-webkit-scrollbar{display:none}
+.krow .kc{flex:none;width:min(44vw,210px);scroll-snap-align:start}
+@media(min-width:700px){.krow{flex-wrap:wrap;overflow:visible}.krow .kc{width:calc(33.3% - 10px)}}
+"""
+    h = head('专题 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '')
+    h = h.replace('</head>', '<style>' + css + '</style>\n</head>', 1)
+    return h + f"""<main>
+ <div class="mh"><h1>专题</h1><p>{len(T)} 篇长文，按吃、喝、玩和街区分好。每篇都有地图，网站上有的店可以直接点进去。</p></div>
+ <nav class="chip">{chips}</nav>
+ <a class="hz" href="/eat/t/{hero['slug']}/"><img src="/eat/cv/{hero['slug']}.svg" alt=""><span class="nw">本期主打</span><h2 class="vt">{'<br>'.join(e(x) for x in vt.split('/'))}</h2></a>
+ <a class="hd2" href="/eat/t/{hero['slug']}/" style="display:block"><b>{e(hero['title'])}</b><p>{e(deck)}</p><span>{e(hero['kind'])}，读完约 {rd} 分钟</span></a>
+ <section class="mu"><h2>本周必读</h2>{''.join(card(t, 'mc') for t in must)}</section>
+ {secs}
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
- <footer>悉尼小报 ian233.com</footer>
+ <footer>悉尼小报 ian233.com</footer>
 </main>
 </body>
 </html>
@@ -435,13 +476,18 @@ def build_topics(repo, D):
         os.makedirs(p, exist_ok=True)
         open(os.path.join(p, 'index.html'), 'w', encoding='utf8').write(topic_page(t, names, others))
         keep.add(t['slug'])
+    cv = os.path.join(repo, 'eat/cv')
+    os.makedirs(cv, exist_ok=True)
+    for t in T:
+        if t.get('feature'):
+            shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers', t['feature']['cover'] + '.svg'), os.path.join(cv, t['slug'] + '.svg'))
     open(os.path.join(root, 'index.html'), 'w', encoding='utf8').write(topics_index(T))
     for x in os.listdir(root):
         if os.path.isdir(os.path.join(root, x)) and x not in keep:
             shutil.rmtree(os.path.join(root, x))
     order = [s for s in FEATURED if any(t['slug'] == s for t in T)] + [t['slug'] for t in T if t['slug'] not in FEATURED]
     by = {t['slug']: t for t in T}
-    idx = [{'slug': s, 'kind': by[s]['kind'], 'title': by[s]['title'], 'sub': by[s]['sub']} for s in order]
+    idx = [{'slug': s, 'kind': by[s]['kind'], 'title': by[s]['title'], 'sub': by[s]['sub'], 'deck': (by[s].get('feature') or {}).get('deck', ''), 'cv': bool(by[s].get('feature'))} for s in order]
     open(os.path.join(repo, 'eat/topics.json'), 'w', encoding='utf8').write(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
     print('eat/t/<slug>/              %4d topic pages' % len(T))
     return [t['slug'] for t in T]

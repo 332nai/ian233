@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice"><defs><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.1  0 0 0 0.55 -0.12"/></filter><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.5" cy="3.5" r="1.6" fill="#0078BF"/></pattern><pattern id="htp" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><circle cx="3" cy="3" r="1.3" fill="#FF48B0"/></pattern></defs>
+<rect width="600" height="760" fill="#F7F3EC"/>
+<g style="mix-blend-mode:multiply">
+<circle cx="380" cy="230" r="170" fill="#FFE800"/>
+<circle cx="380" cy="230" r="170" fill="url(#htp)" opacity=".35"/>
+<path d="M0 470 Q75 440 150 470 T300 470 T450 470 T600 470 V760 H0Z" fill="#0078BF"/>
+<path d="M0 520 Q75 490 150 520 T300 520 T450 520 T600 520" fill="none" stroke="#F7F3EC" stroke-width="4" style="mix-blend-mode:normal"/>
+<path d="M0 575 Q75 545 150 575 T300 575 T450 575 T600 575" fill="none" stroke="#F7F3EC" stroke-width="4" style="mix-blend-mode:normal"/>
+<path d="M330 455 L330 210 L455 440Z" fill="#FF48B0"/><path d="M322 455 L322 250 L250 440Z" fill="#FF48B0" opacity=".75"/>
+<path d="M240 455 H470 L440 492 H270Z" fill="#141414"/>
+<path d="M120 150 L180 330 L60 330Z" fill="#0078BF"/><path d="M120 220 L195 420 L45 420Z" fill="#0078BF"/>
+<rect x="110" y="420" width="20" height="40" fill="#141414"/>
+<path d="M120 112 l9 20 22 2 -17 14 6 21 -20 -12 -20 12 6 -21 -17 -14 22 -2z" fill="#FFE800"/>
+<g fill="#FFE800"><circle cx="95" cy="290" r="7"/><circle cx="148" cy="300" r="7"/><circle cx="85" cy="380" r="7"/><circle cx="160" cy="390" r="7"/><circle cx="120" cy="350" r="7"/></g>
+<path d="M440 600 Q470 640 500 660" fill="none" stroke="#141414" stroke-width="4"/><path d="M440 600 Q450 650 452 680" fill="none" stroke="#141414" stroke-width="4"/>
+<path d="M440 600 q20 -20 45 -8 q-25 6 -30 22z" fill="#0078BF"/>
+<circle cx="500" cy="680" r="26" fill="#FF48B0"/><circle cx="452" cy="700" r="26" fill="#FF48B0"/>
+<circle cx="492" cy="672" r="7" fill="#F7F3EC" style="mix-blend-mode:normal"/><circle cx="444" cy="692" r="7" fill="#F7F3EC" style="mix-blend-mode:normal"/>
+</g>
+<rect width="600" height="760" filter="url(#gr)" opacity=".55"/></svg>
