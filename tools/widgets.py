@@ -44,7 +44,7 @@ def money(*xs):
     return None
 
 def box(title, sub, inner, note=''):
-    return WCSS + '<section class="wd"><h4>%s</h4><p class="ws">%s</p>%s%s</section>' % (e(title), e(sub), inner, ('<p class="note">%s</p>' % e(note)) if note else '')
+    return WCSS + '<section class="wd"><h4>%s</h4><p class="ws">%s</p>%s</section>' % (e(title), e(sub), inner)
 
 # ---------------------------------------------------------------- price chart
 def price(t):

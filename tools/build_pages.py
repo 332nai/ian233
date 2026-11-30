@@ -208,7 +208,7 @@ def src_line(src):
     if src.get('url'):
         name = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(src['url']), name)
     sp = ('原文是 %s 和 %s 的合作内容。' % (e(src['name']), e(src['sp']))) if src.get('sp') else ''
-    return '<p class="src">整理自 %s，内容为本站重写，价格和日期以官方为准。%s</p>' % (name, sp)
+    return '<p class="src">来源：%s</p>' % name
 
 
 COORD = {}
@@ -341,10 +341,10 @@ def feature_page(t, names, others):
                 cur['items'] += 1
     mp = ''
     if pins:
-        mp = ('<figure class="fmapw" id="fmw"><div id="fmap"></div><figcaption><span>%s</span><button type="button" id="fmt">收起地图</button></figcaption></figure>'
+        mp = ('<figure class="fmapw" id="fmw"><div id="fmap"></div><figcaption><span></span><button type="button" id="fmt">收起地图</button></figcaption></figure>'
               '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
               '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>'
-              '<script>window.FPINS=%s</script>') % (e(f.get('mapnote', '读到哪家，地图就跳到哪家')), json.dumps(pins, ensure_ascii=False))
+              '<script>window.FPINS=%s</script>') % json.dumps(pins, ensure_ascii=False)
     filt = [s_ for s_ in secs if s_.get('items')]
     chips = ''
     if len(filt) >= 2:
