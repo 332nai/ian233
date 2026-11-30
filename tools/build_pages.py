@@ -198,6 +198,16 @@ def head(title, desc, url, right='<a class="mp" href="/eat/t/">全部专题 →<
 """
 
 
+def src_line(src):
+    if not src:
+        return ''
+    name = e(src['name']) + ' 原文'
+    if src.get('url'):
+        name = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(src['url']), name)
+    sp = ('原文是 %s 和 %s 的合作内容。' % (e(src['name']), e(src['sp']))) if src.get('sp') else ''
+    return '<p class="src">整理自 %s，内容为本站重写，价格和日期以官方为准。%s</p>' % (name, sp)
+
+
 def topic_page(t, names, others):
     bg, fg = KIND[t['kind']]
     url = '%s/eat/t/%s/' % (SITE, t['slug'])
@@ -251,7 +261,7 @@ def topic_page(t, names, others):
  <div class="th" style="background:{bg};color:{fg}"><span class="k">{e(t['kind'])}</span><h1>{e(t['title'])}</h1><p>{e(t['sub'])}</p></div>
  {('<p class="intro">' + e(t['intro']) + '</p>') if t['intro'] else ''}
  {''.join(body)}
- {('<p class="src">整理自 <a href="' + e(t['src']['url']) + '" target="_blank" rel="noopener">' + e(t['src']['name']) + ' 原文</a>，介绍为本站重写，价格和日期以店家为准。</p>') if t.get('src') else ''}
+ {src_line(t.get('src'))}
  <section class="tl"><h2>更多专题</h2>{more}</section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
