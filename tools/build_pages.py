@@ -210,6 +210,7 @@ def src_line(src):
     return '<p class="src">整理自 %s，内容为本站重写，价格和日期以官方为准。%s</p>' % (name, sp)
 
 
+COORD = {}
 FCSS = """
 :root{--pk:#FF48B0;--bl:#0078BF;--ye:#FFE800;--paper:#F7F3EC}
 .fcov{position:relative;margin:0 -18px;height:min(78vh,640px);min-height:460px;overflow:hidden;background:var(--paper)}
@@ -251,6 +252,14 @@ def feature_page(t, names, others):
     url = '%s/eat/t/%s/' % (SITE, t['slug'])
     svg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers', f['cover'] + '.svg'), encoding='utf8').read()
     pins, out, n = [], [], 0
+    def hit_of(nm):
+        nm = nm.partition('｜')[0]
+        return names.get(re.sub(r'\s+', '', re.split(r'[（(]', nm)[0]).lower())
+    cand = [COORD[h] for b in t['body'] for it in b.get('items', []) for h in [hit_of(it['name'])] if h and COORD.get(h)]
+    local = t['slug'].startswith(('area-', 'marrickville-'))
+    mid = [sorted(c[0] for c in cand)[len(cand) // 2], sorted(c[1] for c in cand)[len(cand) // 2]] if cand else None
+    def near(c):
+        return not local or (abs(c[0] - mid[0]) < .03 and abs(c[1] - mid[1]) < .035)
     for blk in t['body']:
         if 'p' in blk:
             out.append('<p class="fp">%s</p>' % e(blk['p']))
@@ -269,6 +278,8 @@ def feature_page(t, names, others):
             hit = names.get(key)
             title = ('<a href="/eat/s/%d/">%s</a>' % (hit, e(name))) if hit else e(name)
             num = ''
+            if not it.get('pin') and hit and COORD.get(hit) and near(COORD[hit]):
+                it = dict(it, pin=COORD[hit])
             if it.get('pin'):
                 n += 1
                 num = '<span class="vn">%d</span>' % n
@@ -402,6 +413,9 @@ def topics_index(T):
 
 
 def build_topics(repo, D):
+    for d in D:
+        if d.get('xy'):
+            COORD[d['id']] = [round(-33.69 - d['xy'][1] * .36 / 1140.7, 5), round(d['xy'][0] * .38 / 1000 + 150.93, 5)]
     src = os.path.join(repo, 'tools/topics.json')
     if not os.path.exists(src):
         return []
