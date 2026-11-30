@@ -22,6 +22,7 @@ function ready(){
       var p=mk[n];if(p&&!w.classList.contains('min')){var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;M[rm?'setView':'flyTo']([p[1],p[2]],Math.max(M.getZoom(),14),{duration:.8})}})},{rootMargin:'-45% 0px -45% 0px'});
     vs.forEach(function(v){io.observe(v)});
   }
+  [].forEach.call(document.querySelectorAll('.ftoc a'),function(a){a.onclick=function(ev){ev.preventDefault();var hs=document.querySelectorAll('.ve h3');for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim()===a.dataset.go){hs[i].closest('.ve').scrollIntoView({behavior:'smooth',block:'center'});return}}}});
   var cs=document.querySelectorAll('.fchips button');
   [].forEach.call(cs,function(b){b.onclick=function(){[].forEach.call(cs,function(x){x.classList.toggle('on',x===b)});var k=b.dataset.s;
     [].forEach.call(document.querySelectorAll('.fs'),function(s){s.classList.toggle('hide',!!k&&s.dataset.s!==k&&s.querySelector('.ve'))});}});

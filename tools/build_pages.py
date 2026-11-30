@@ -259,6 +259,19 @@ FCSS = """
 .fchips button.on{background:#141414;color:#fff}
 .fs.hide{display:none}
 @media (prefers-reduced-motion:reduce){#fmap{transition:none}}
+.tp-l .fcov .vt{right:auto;left:14px;box-shadow:-6px 6px 0 var(--bl)}
+.tp-b .fcov .vt{top:auto;bottom:0;left:0;right:0;writing-mode:horizontal-tb;font-size:clamp(36px,10vw,58px);padding:16px 18px 18px;box-shadow:none;border-top:6px solid var(--pk)}
+.L-rank .ve{padding-right:0}.prc{position:absolute;right:0;top:-34px;background:var(--ye);padding:2px 10px;font:900 16px "Newsreader",serif;transform:rotate(3deg)}
+.L-rank .ve{margin-top:44px}
+.L-essay .flede:first-letter,.L-timeline .flede:first-letter{float:left;font:900 62px/1 "Noto Serif SC",serif;margin:6px 10px 0 0;color:var(--pk)}
+.L-essay .fp,.L-timeline .fp{font-size:17.5px;line-height:2.1}
+.L-timeline .fs .fp{position:relative;padding:0 0 0 26px;margin:0;padding-bottom:22px;border-left:3px solid var(--bl)}
+.L-timeline .fs .fp:before{content:"";position:absolute;left:-9px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--pk)}
+.L-list .ve{border:0;padding:16px;background:#fff;margin-top:18px}.L-list .ve .vn{left:-10px;top:-10px}
+.L-list .vart{width:92px;height:92px}
+.ftoc{margin:30px 0 0;padding:14px 16px;background:#fff;border-top:4px solid #141414}
+.ftoc h4{margin:0 0 8px;font:900 17px "Noto Serif SC",serif}.ftoc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:14px}
+.ftoc li{break-inside:avoid;font-size:13.5px;line-height:1.5;padding:4px 0}.ftoc b{display:inline-block;min-width:22px;color:var(--pk)}
 """
 
 
@@ -275,7 +288,7 @@ def feature_page(t, names, others):
     mid = [sorted(c[0] for c in cand)[len(cand) // 2], sorted(c[1] for c in cand)[len(cand) // 2]] if cand else None
     def near(c):
         return not local or (abs(c[0] - mid[0]) < .03 and abs(c[1] - mid[1]) < .035)
-    pins, secs, cur, n, uid = [], [], None, 0, 0
+    pins, secs, cur, n, uid, toc = [], [], None, 0, 0, []
     def push(html):
         nonlocal cur
         if cur is None:
@@ -314,9 +327,15 @@ def feature_page(t, names, others):
             dl = ('<dl>%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(a), e(b)) for a, b in info)) if info else ''
             sub = it.get('sub') or ''
             uid += 1
-            art = covers_gen.spot(name, (tag or '') + ' ' + sub + ' ' + it.get('text', '')[:40], '%s%d' % (t['slug'][:3], uid))
-            push('<div class="ve"%s>%s<div class="vhd"><div><h3>%s</h3>%s</div><span class="vart">%s</span></div>%s%s</div>' % (
-                dn, num, title, ('<span class="tg">%s%s</span>' % (e(tag), ('，' + e(sub)) if tag and sub else e(sub) if not tag else '')) if (tag or sub) else '',
+            art = covers_gen.spot(name, (tag or '') + ' ' + sub + ' ' + it.get('text', '')[:40], '%s%d' % (t['slug'][:3], uid), t['title'])
+            prc = ''
+            if f.get('layout') == 'rank':
+                mm = re.search(r'\$\s?(\d{2,4})', ' '.join([it.get('sub') or '', it['name'], it.get('price') or ''] + [b for a, b in (it.get('info') or [])]))
+                if mm:
+                    prc = '<span class="prc">$%s</span>' % mm.group(1)
+            toc.append((n if it.get('pin') else 0, name))
+            push('<div class="ve"%s>%s%s<div class="vhd"><div><h3>%s</h3>%s</div><span class="vart">%s</span></div>%s%s</div>' % (
+                dn, num, prc, title, ('<span class="tg">%s%s</span>' % (e(tag), ('，' + e(sub)) if tag and sub else e(sub) if not tag else '')) if (tag or sub) else '',
                 art, ('<p>%s</p>' % e(it['text'])) if it.get('text') else '', dl))
             if cur is not None and 'items' in cur:
                 cur['items'] += 1
@@ -331,6 +350,9 @@ def feature_page(t, names, others):
     if len(filt) >= 2:
         chips = '<nav class="fchips" aria-label="只看"><button class="on" data-s="">全部</button>%s</nav>' % ''.join('<button data-s="%s">%s</button>' % (e(x['h']), e(x['h'])) for x in filt)
     body = ''.join('<section class="fs" data-s="%s">%s</section>' % (e(x['h']), ''.join(x['html'])) for x in secs)
+    tocs = ''
+    if f.get('layout') == 'area' and len(toc) > 6:
+        tocs = '<nav class="ftoc"><h4>这一篇写到的 %d 家</h4><ol>%s</ol></nav>' % (len(toc), ''.join('<li><a href="#" data-go="%s">%s%s</a></li>' % (e(nm), ('<b>%d</b>' % k) if k else '', e(nm)) for k, nm in toc))
     wid = ''
     if f.get('widget'):
         import widgets
@@ -340,6 +362,8 @@ def feature_page(t, names, others):
     h = h.replace('</head>', '<style>' + FCSS + '</style>\n</head>', 1)
     vt = f.get('vtitle', t['title'])
     lay = f.get('layout', 'guide')
+    tpos = {'rank': 'l', 'list': 'l', 'area': 'b'}.get(lay, 'r')
+    h = h.replace('<body>', '<body class="tp-%s">' % tpos, 1)
     return h + f"""<main class="L-{lay}">
 <article>
  <section class="fcov">{svg}<h1 class="vt{' dk' if f.get('dark') else ''}">{'<br>'.join(e(x) for x in vt.split('/'))}</h1></section>
@@ -347,6 +371,7 @@ def feature_page(t, names, others):
  <div class="fby"><span>文 <b>{e(f.get('by', '老杨'))}</b></span><span>{e(f['date'])}更新，读完约 {f.get('read', 8)} 分钟</span></div>
  <p class="flede">{e(t['intro'])}</p>
  {wid}
+ {tocs}
  {chips}
  {mp}
  {body}
@@ -356,7 +381,7 @@ def feature_page(t, names, others):
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
 </main>
-<script src="/eat/feat.js?v=1"></script>
+<script src="/eat/feat.js?v=2"></script>
 </body>
 </html>
 """

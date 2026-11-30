@@ -197,7 +197,7 @@ SPOT = [  # keyword regex, motif
 ]
 PAIRS = [(PK, BL), (BL, PK), (YE, BL), (PK, YE), (BL, YE)]
 
-def spot(name, text, uid):
+def spot(name, text, uid, hint=''):
     import re as _re, hashlib
     h = int(hashlib.md5(name.encode()).hexdigest(), 16)
     a, b = PAIRS[h % len(PAIRS)]
@@ -206,6 +206,11 @@ def spot(name, text, uid):
         if _re.search(rx, name + ' ' + text, _re.I):
             body = fn(a, b)
             break
+    if body is None:
+        for rx, fn in SPOT:
+            if hint and _re.search(rx, hint, _re.I):
+                body = fn(a, b)
+                break
     if body is None:
         body = plate(PA, a)
     rot = (h >> 5) % 21 - 10
