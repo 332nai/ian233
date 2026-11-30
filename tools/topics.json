@@ -16,7 +16,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 8,
    "map_after": 0,
-   "mapnote": "粉色编号和文中活动对应，位置是活动所在的大致区域。"
+   "mapnote": "粉色编号和文中活动对应，位置是活动所在的大致区域。",
+   "widget": "december"
   },
   "body": [
    {
@@ -983,7 +984,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 10,
    "map_after": 2,
-   "mapnote": "粉色编号和文中看点对应，按官网坐标标注。"
+   "mapnote": "粉色编号和文中看点对应，按官网坐标标注。",
+   "widget": "nye"
   }
  },
  {
@@ -1093,7 +1095,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "price"
   }
  },
  {
@@ -1196,7 +1199,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "price"
   }
  },
  {
@@ -1315,7 +1319,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "bookings"
   }
  },
  {
@@ -1460,7 +1465,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "price"
   }
  },
  {
@@ -1618,7 +1624,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "price"
   }
  },
  {
@@ -1758,7 +1765,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "price"
   }
  },
  {
@@ -1948,7 +1956,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 5,
    "dark": true,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "late"
   }
  },
  {
@@ -2319,7 +2328,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "mango"
   }
  },
  {
@@ -2378,7 +2388,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "coffee"
   }
  },
  {
@@ -2898,7 +2909,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "cocktail"
   }
  },
  {
@@ -3024,7 +3036,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "jacaranda"
   }
  },
  {
@@ -3132,7 +3145,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "fruit"
   }
  },
  {
@@ -3206,7 +3220,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "chinatown"
   }
  },
  {
@@ -4897,7 +4912,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 9,
    "map_after": 1,
-   "mapnote": "粉色编号和文中肉铺对应。位置是大致范围，出发前用店名在地图上再搜一下。"
+   "mapnote": "粉色编号和文中肉铺对应。位置是大致范围，出发前用店名在地图上再搜一下。",
+   "widget": "ham"
   }
  },
  {
@@ -4958,7 +4974,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "price"
   }
  },
  {
@@ -5182,7 +5199,8 @@
    "date": "2026 年 11 月 30 日",
    "read": 4,
    "dark": false,
-   "map_after": 0
+   "map_after": 0,
+   "widget": "books"
   }
  },
  {

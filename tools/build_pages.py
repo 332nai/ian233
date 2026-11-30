@@ -8,6 +8,7 @@ and visitor reviews still load in the browser.
 Usage: python3 build_pages.py <repo_dir>   (sync_data.py runs it too)
 """
 import json, os, re, sys, shutil, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from urllib.parse import quote
 
 SITE = 'https://ian233.com'
@@ -244,14 +245,28 @@ FCSS = """
 .fbox li{margin:4px 0;font:400 15.5px/1.8 "Noto Serif SC",serif}
 .fbox ul{margin:0;padding-left:18px}
 .fend{margin:46px 0 0;padding-top:14px;border-top:2px solid #141414}
+.vhd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.vart{flex:none;width:62px;height:62px;margin-top:-4px}.vart svg{width:100%;height:100%;display:block}
+.fmapw{position:sticky;top:52px;z-index:10;margin:30px -18px 0;background:#fff;box-shadow:0 10px 20px -16px rgba(0,0,0,.4)}
+#fmap{height:27vh;min-height:190px;transition:height .3s}
+.fmapw.min #fmap{height:0;min-height:0}
+.fmapw figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 18px;font-size:12.5px;color:var(--sub)}
+.fmapw figcaption button{flex:none;border:1.5px solid #141414;padding:3px 10px;font:700 12.5px var(--sans);color:#141414}
+.fpin.on{background:var(--ye);color:#141414;transform:scale(1.35);border-color:#141414}
+.ve.on{border-left-color:var(--pk)}
+.fchips{display:flex;gap:8px;margin:28px -18px 0;padding:0 18px;overflow-x:auto;scrollbar-width:none}.fchips::-webkit-scrollbar{display:none}
+.fchips button{flex:none;padding:7px 13px;border:1.5px solid #141414;background:#fff;font:700 13.5px var(--sans)}
+.fchips button.on{background:#141414;color:#fff}
+.fs.hide{display:none}
+@media (prefers-reduced-motion:reduce){#fmap{transition:none}}
 """
 
 
 def feature_page(t, names, others):
+    import covers_gen
     f = t['feature']
     url = '%s/eat/t/%s/' % (SITE, t['slug'])
     svg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers', f['cover'] + '.svg'), encoding='utf8').read()
-    pins, out, n = [], [], 0
     def hit_of(nm):
         nm = nm.partition('｜')[0]
         return names.get(re.sub(r'\s+', '', re.split(r'[（(]', nm)[0]).lower())
@@ -260,73 +275,91 @@ def feature_page(t, names, others):
     mid = [sorted(c[0] for c in cand)[len(cand) // 2], sorted(c[1] for c in cand)[len(cand) // 2]] if cand else None
     def near(c):
         return not local or (abs(c[0] - mid[0]) < .03 and abs(c[1] - mid[1]) < .035)
+    pins, secs, cur, n, uid = [], [], None, 0, 0
+    def push(html):
+        nonlocal cur
+        if cur is None:
+            cur = {'h': '', 'html': []}
+            secs.append(cur)
+        cur['html'].append(html)
     for blk in t['body']:
         if 'p' in blk:
-            out.append('<p class="fp">%s</p>' % e(blk['p']))
+            push('<p class="fp">%s</p>' % e(blk['p']))
             continue
         if blk.get('quote'):
-            out.append('<blockquote class="pq">%s</blockquote>' % e(blk['quote']))
+            push('<blockquote class="pq">%s</blockquote>' % e(blk['quote']))
             continue
         if blk.get('box'):
-            out.append('<aside class="fbox"><h4>%s</h4><ul>%s</ul></aside>' % (e(blk['box']), ''.join('<li>%s</li>' % e(x) for x in blk['list'])))
+            push('<aside class="fbox"><h4>%s</h4><ul>%s</ul></aside>' % (e(blk['box']), ''.join('<li>%s</li>' % e(x) for x in blk['list'])))
             continue
         if blk.get('h'):
-            out.append('<h2 class="fh">%s</h2>' % e(blk['h']) + ('<p class="fsub">%s</p>' % e(blk['sub']) if blk.get('sub') else ''))
+            cur = {'h': blk['h'], 'html': [], 'items': 0}
+            secs.append(cur)
+            cur['html'].append('<h2 class="fh">%s</h2>' % e(blk['h']) + ('<p class="fsub">%s</p>' % e(blk['sub']) if blk.get('sub') else ''))
         for it in blk.get('items', []):
             name, _, tag = it['name'].partition('｜')
-            key = re.sub(r'\s+', '', re.split(r'[（(]', name)[0]).lower()
-            hit = names.get(key)
+            hit = hit_of(it['name'])
             title = ('<a href="/eat/s/%d/">%s</a>' % (hit, e(name))) if hit else e(name)
-            num = ''
             if not it.get('pin') and hit and COORD.get(hit) and near(COORD[hit]):
                 it = dict(it, pin=COORD[hit])
+            num, dn = '', ''
             if it.get('pin'):
                 n += 1
                 num = '<span class="vn">%d</span>' % n
+                dn = ' data-n="%d"' % n
                 pins.append([n, it['pin'][0], it['pin'][1], name])
             info = it.get('info') or []
             if it.get('price'):
                 info = info + [['提示', it['price']]]
             dl = ('<dl>%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(a), e(b)) for a, b in info)) if info else ''
             sub = it.get('sub') or ''
-            out.append('<div class="ve">%s<h3>%s</h3>%s%s%s</div>' % (
-                num, title, ('<span class="tg">%s%s</span>' % (e(tag), ('，' + e(sub)) if tag and sub else e(sub) if not tag else '')) if (tag or sub) else '',
-                ('<p>%s</p>' % e(it['text'])) if it.get('text') else '', dl))
+            uid += 1
+            art = covers_gen.spot(name, (tag or '') + ' ' + sub + ' ' + it.get('text', '')[:40], '%s%d' % (t['slug'][:3], uid))
+            push('<div class="ve"%s>%s<div class="vhd"><div><h3>%s</h3>%s</div><span class="vart">%s</span></div>%s%s</div>' % (
+                dn, num, title, ('<span class="tg">%s%s</span>' % (e(tag), ('，' + e(sub)) if tag and sub else e(sub) if not tag else '')) if (tag or sub) else '',
+                art, ('<p>%s</p>' % e(it['text'])) if it.get('text') else '', dl))
+            if cur is not None and 'items' in cur:
+                cur['items'] += 1
     mp = ''
     if pins:
-        mp = ('<figure class="fmapw"><div id="fmap"></div><figcaption>%s</figcaption></figure>'
+        mp = ('<figure class="fmapw" id="fmw"><div id="fmap"></div><figcaption><span>%s</span><button type="button" id="fmt">收起地图</button></figcaption></figure>'
               '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
               '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>'
-              '<script>(function(){var P=%s;var m=L.map("fmap",{scrollWheelZoom:false,attributionControl:true});'
-              'L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Esri"}).addTo(m);'
-              'var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class=fpin>"+p[0]+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);g.push([p[1],p[2]])});'
-              'var la=g.map(function(x){return x[0]}).sort(),lo=g.map(function(x){return x[1]}).sort(),c=[la[la.length>>1],lo[lo.length>>1]];var h=g.filter(function(x){return Math.abs(x[0]-c[0])<.06&&Math.abs(x[1]-c[1])<.08});m.fitBounds(h.length>1?h:g,{padding:[30,30]});})()</script>') % (e(f.get('mapnote', '数字和文中的编号对应。')), json.dumps(pins, ensure_ascii=False))
-    pos = f.get('map_after', 0)
-    if mp:
-        hs = [i for i, x in enumerate(out) if x.startswith('<h2')]
-        at = hs[pos] if pos < len(hs) else len(out)
-        out.insert(at, mp)
+              '<script>window.FPINS=%s</script>') % (e(f.get('mapnote', '读到哪家，地图就跳到哪家')), json.dumps(pins, ensure_ascii=False))
+    filt = [s_ for s_ in secs if s_.get('items')]
+    chips = ''
+    if len(filt) >= 2:
+        chips = '<nav class="fchips" aria-label="只看"><button class="on" data-s="">全部</button>%s</nav>' % ''.join('<button data-s="%s">%s</button>' % (e(x['h']), e(x['h'])) for x in filt)
+    body = ''.join('<section class="fs" data-s="%s">%s</section>' % (e(x['h']), ''.join(x['html'])) for x in secs)
+    wid = ''
+    if f.get('widget'):
+        import widgets
+        wid = widgets.render(f['widget'], t)
     more = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (o['slug'], KIND[o['kind']][0], KIND[o['kind']][1], e(o['title']), e(o['sub'])) for o in others)
     h = head(t['title'] + ' 悉尼小报', t['sub'] + '。' + t['intro'][:80], url, img='t-' + t['slug'])
     h = h.replace('</head>', '<style>' + FCSS + '</style>\n</head>', 1)
     vt = f.get('vtitle', t['title'])
-    return h + f"""<main>
+    lay = f.get('layout', 'guide')
+    return h + f"""<main class="L-{lay}">
 <article>
  <section class="fcov">{svg}<h1 class="vt{' dk' if f.get('dark') else ''}">{'<br>'.join(e(x) for x in vt.split('/'))}</h1></section>
  <p class="fdeck">{e(f.get('deck', t['sub']))}</p>
  <div class="fby"><span>文 <b>{e(f.get('by', '老杨'))}</b></span><span>{e(f['date'])}更新，读完约 {f.get('read', 8)} 分钟</span></div>
  <p class="flede">{e(t['intro'])}</p>
- {''.join(out)}
+ {wid}
+ {chips}
+ {mp}
+ {body}
  <div class="fend">{src_line(t.get('src'))}</div>
 </article>
  <section class="tl"><h2>更多专题</h2>{more}</section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
 </main>
+<script src="/eat/feat.js?v=1"></script>
 </body>
 </html>
 """
-
 
 def topic_page(t, names, others):
     if t.get('feature'):

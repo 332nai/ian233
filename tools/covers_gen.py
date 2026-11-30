@@ -161,3 +161,55 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ---------- spot illustrations for each venue ----------
+def fish(c=BL, c2=PK):
+    return ('<path d="M-110 0 Q-40 -70 60 -20 L110 -60 L100 0 L110 60 L60 20 Q-40 70 -110 0Z" fill="%s"/>'
+            '<circle cx="-60" cy="-10" r="9" fill="%s" style="mix-blend-mode:normal"/><path d="M-20 -30 q15 30 0 60 M10 -30 q15 30 0 60" fill="none" stroke="%s" stroke-width="5"/>') % (c, PA, c2)
+def burst(c=PK):
+    return ''.join('<line x1="%.0f" y1="%.0f" x2="%.0f" y2="%.0f" stroke="%s" stroke-width="9" stroke-linecap="round"/>' % (30 * math.cos(a), 30 * math.sin(a), 110 * math.cos(a), 110 * math.sin(a), c) for a in [k * math.pi / 8 for k in range(16)]) + '<circle r="18" fill="%s"/>' % c
+def dumpling(c=PA, c2=BL):
+    return ('<path d="M-110 30 Q-100 -70 0 -75 Q100 -70 110 30 Q0 60 -110 30Z" fill="%s" stroke="%s" stroke-width="6" style="mix-blend-mode:normal"/>'
+            '<path d="M-60 -50 q10 25 0 50 M-20 -70 q10 30 0 60 M20 -70 q10 30 0 60 M60 -50 q10 25 0 50" fill="none" stroke="%s" stroke-width="5"/>') % (c, c2, c2)
+def cake(c=PK, c2=YE):
+    return ('<rect x="-100" y="-20" width="200" height="110" fill="%s"/><path d="M-100 -20 Q-75 20 -50 -20 Q-25 20 0 -20 Q25 20 50 -20 Q75 20 100 -20 V-50 H-100Z" fill="%s"/>'
+            '<circle cx="0" cy="-80" r="24" fill="%s"/>') % (c2, c, PK)
+def ham(c=PK, c2=YE):
+    return ('<path d="M-90 60 C-120 -10 -40 -100 40 -90 C110 -80 120 0 70 40 C20 80 -50 110 -90 60Z" fill="%s"/>'
+            '<g stroke="%s" stroke-width="6">%s</g><path d="M-80 55 L-130 110" stroke="%s" stroke-width="26" stroke-linecap="round"/>') % (
+            c, BL, ''.join('<line x1="%d" y1="-90" x2="%d" y2="90"/><line x1="%d" y1="-90" x2="%d" y2="90"/>' % (x, x + 80, x + 80, x) for x in (-100, -50, 0)), c2)
+def pin(c=PK):
+    return '<path d="M0 110 Q-90 0 -80 -40 Q-70 -110 0 -110 Q70 -110 80 -40 Q90 0 0 110Z" fill="%s"/><circle cx="0" cy="-40" r="32" fill="%s" style="mix-blend-mode:normal"/>' % (c, PA)
+
+SPOT = [  # keyword regex, motif
+ (r'寿司|omakase|日料|居酒屋|刺身|鱼生', lambda a, b: sushi(a, b)), (r'牛排|烤肉|steak|炭火|烧肉', lambda a, b: steak(a, b)),
+ (r'火腿|肉铺|butcher|meat|smokehouse', lambda a, b: ham(a, YE)), (r'生蚝|海鲜|鱼|seafood|oyster|fish', lambda a, b: fish(a, b)),
+ (r'咖啡|coffee|cafe|烘焙商|烘豆', lambda a, b: cup(a, b)), (r'精酿|啤酒|brew|pub|酒馆|hotel', lambda a, b: beer(YE if a != YE else PK, b)),
+ (r'鸡尾酒|cocktail|酒吧|bar|特调|金酒|gin', lambda a, b: cocktail(a, b)), (r'葡萄酒|wine|侍酒', lambda a, b: wine(a, b)),
+ (r'披萨|pizza|意大利|意面|千层面|pasta|osteria|trattoria', lambda a, b: pizza(YE, a)), (r'饺|点心|上海|小笼|dumpling|早茶', lambda a, b: dumpling(PA, a)),
+ (r'面|粉|拉面|越南|泰|马来|叻沙|pho|ramen|noodle|汤', lambda a, b: bowl(a, b)), (r'芒果|mango', lambda a, b: mango(YE, a)),
+ (r'冰淇淋|gelato|甜品|蛋糕|甜点|雪冰|cake', lambda a, b: cake(a, YE)), (r'面包|可颂|烘焙|bakery|croissant|酥', lambda a, b: croissant(YE, a)),
+ (r'烟花|看点|lawn|park|reserve|point|cove|quay', lambda a, b: burst(a)), (r'蓝花楹|花园|植物园|jacaranda|garden', lambda a, b: flower_tree(BL, '#8B5CF6')),
+ (r'书|book', lambda a, b: book(a, b)), (r'店|store|服装|包|二手|潮牌', lambda a, b: bag(a, b)),
+ (r'市集|夜市|market', lambda a, b: lantern(a, YE)), (r'展|美术馆|museum|gallery|艺术', lambda a, b: lattice(BL)),
+ (r'音乐|演出|颂歌|芭蕾|concert|歌剧', lambda a, b: star(a, 90)), (r'帆船|游艇|yacht', lambda a, b: sails(PA, a)),
+]
+PAIRS = [(PK, BL), (BL, PK), (YE, BL), (PK, YE), (BL, YE)]
+
+def spot(name, text, uid):
+    import re as _re, hashlib
+    h = int(hashlib.md5(name.encode()).hexdigest(), 16)
+    a, b = PAIRS[h % len(PAIRS)]
+    body = None
+    for rx, fn in SPOT:
+        if _re.search(rx, name + ' ' + text, _re.I):
+            body = fn(a, b)
+            break
+    if body is None:
+        body = plate(PA, a)
+    rot = (h >> 5) % 21 - 10
+    bgc = [YE, PK, BL][(h >> 9) % 3]
+    body = body.replace('id="lc"', 'id="lc%s"' % uid).replace('url(#lc)', 'url(#lc%s)' % uid)
+    return ('<svg viewBox="-150 -150 300 300" aria-hidden="true"><circle cx="%d" cy="%d" r="120" fill="%s" opacity=".35"/><g style="mix-blend-mode:multiply" transform="rotate(%d) scale(.92)">%s</g></svg>') % (
+        (h >> 3) % 60 - 30, (h >> 7) % 60 - 30, bgc, rot, body)
