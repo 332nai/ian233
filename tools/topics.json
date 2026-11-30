@@ -2286,5 +2286,179 @@
     ]
    }
   ]
+ },
+ {
+  "slug": "revamped-pubs",
+  "kind": "喝",
+  "title": "今年翻新的 7 家老酒馆",
+  "sub": "换了装修，也换了厨房",
+  "intro": "2026 年悉尼有好几家老酒馆重新装修，很多还请来了有名的厨师。夏天想找地方喝一杯，可以从这几家开始。",
+  "src": {
+   "name": "Broadsheet",
+   "url": "https://www.broadsheet.com.au/sydney/food-and-drink/article/new-revamped-sydney-pubs-2026"
+  },
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "Balmain Public House｜12月11日开",
+      "sub": "Darling Street, Balmain",
+      "text": "原来的 Cat & Fiddle，花了大约 300 万澳元，关门翻修了四个月。一楼打通了，新开一间 100 座的餐厅，主厨做过 Bessie's 和 Three Blue Ducks。菜单比一般酒馆讲究：火山石烤肉、柴火披萨，牛排薯条单独一份菜单，英式早餐全天都有。",
+      "price": ""
+     },
+     {
+      "name": "Tempe Hotel｜Tony's Tavern",
+      "sub": "Tempe",
+      "text": "Marrickville 肉铺 Whole Beast 的老板来管厨房，肉自己切，菜单自己写，菜也自己做。有干式熟成牛肉汉堡、铁皮木熏的香肠，还有专门为这里切的带骨熟成安格斯臀肉。",
+      "price": "周六 11 点到 1 点早午餐放题；12 月 11 日起，周五下午 3 点开始有亲子烧烤"
+     },
+     {
+      "name": "The Observer",
+      "sub": "The Rocks",
+      "text": "列入文物保护的老酒馆，Duke of Clarence 的团队翻修了将近四年，整体走英式风格。楼下是橡木吧台，楼上有飞镖和斯诺克。吃的有周日烤肉、炸肉排、两种派，还有苏格兰蛋和香肠卷。喝的有爱尔兰咖啡、桶装艾尔啤酒，酒单上还有英国产的白葡萄酒。",
+      "price": ""
+     },
+     {
+      "name": "Fitzroy Dining Room",
+      "sub": "Woolloomooloo",
+      "text": "一家开了 150 多年的老酒馆，楼上的小餐厅现在有了自己的厨房和名字。主厨做过 Ester 和 Ante，菜单一半英式酒馆，一半法式小馆：乡村猪肉冻、乳清芝士团子、春季羊臀肉、时令鱼配青口。楼下的酒吧还是老样子。",
+      "price": ""
+     },
+     {
+      "name": "The Carlisle Castle",
+      "sub": "Newtown",
+      "text": "Bat & Ball 团队年中接手这家 150 年的老店，加了两张台球桌，以前的投注窗口改成了卖酒的小店。下酒菜有黑布丁苏格兰蛋、猪头肉冻，主菜有维也纳式炸肉排和牛排健力士派。屋顶那只狮子还在。",
+      "price": ""
+     },
+     {
+      "name": "The Mitch",
+      "sub": "Alexandria",
+      "text": "1920 年开的老酒馆，中间换过好几个名字。新老板花了一年改造，餐厅还是做意大利菜，有柴火披萨、意式 spritz 和意大利酒单。外面加了啤酒花园，后面有台球和看球的地方，店里没有老虎机。",
+      "price": ""
+     },
+     {
+      "name": "Sydney Park Hotel",
+      "sub": "Lord Street 和 King Street 路口",
+      "text": "1891 年开的街角大酒馆，今年翻新后，楼顶加了一个露天酒吧，看得到 Sydney Park。一楼还是放体育比赛、卖健力士的酒吧，二楼小馆的菜单一半南美，一半爱尔兰。",
+      "price": "周四 5 点到 7 点，玛格丽特 $15"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "christmas-ham",
+  "kind": "吃",
+  "title": "圣诞火腿去哪订",
+  "sub": "10 家独立肉铺，价格和截单时间",
+  "intro": "好的圣诞火腿要提前订，晚了会卖完。下面 10 家都是悉尼的独立肉铺，价格和日期按店家公布的整理，下单前最好再跟店里确认一下。",
+  "src": {
+   "name": "Broadsheet",
+   "url": "https://www.broadsheet.com.au/sydney/food-and-drink/article/best-christmas-hams-local-butchers-2026"
+  },
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "Emilio's Butcher",
+      "sub": "Rozelle",
+      "text": "两位从 Feather & Bone 出来的肉铺师傅开的街角小店，只用新州小农场放养的传统品种猪。火腿是去骨的，好切，先用盐水慢腌，再用木头熏。店里也有火鸡和意式烤猪卷。",
+      "price": "整只 $38.95/公斤，半只 $39.95/公斤；到店或电话 02 8377 9786"
+     },
+     {
+      "name": "Meaty's",
+      "sub": "Stanmore",
+      "text": "三个在 Field to Fork 共事过的朋友开的，每天早上在店里分一整头牛。火腿自己做，有整只、半只和迷你带皮的，还可以配一款跟 Sam Miranda 酒庄一起做的白葡萄酒糖浆。",
+      "price": "整只和半只 $19.99/公斤，迷你 $29.99/公斤；电话 0411 143 719"
+     },
+     {
+      "name": "Whole Beast Butchery",
+      "sub": "Marrickville",
+      "text": "整只进货，自己分切。火腿用 Cowra 的放养猪，带骨慢腌，再用澳洲铁皮木轻轻熏一下，味道偏浓。一直做到圣诞，不预订直接去店里也能买到。",
+      "price": "整只、半只、四分之一只都是 $28.95/公斤"
+     },
+     {
+      "name": "LP's Quality Meats",
+      "sub": "Marrickville",
+      "text": "悉尼很多餐厅菜单上写着的熏肉就是他家做的。用 Borrowdale 的放养猪，红糖加盐腌，再用榉木熏，带一点甜。最小的一种不到 2 公斤，也有半只和整只去骨的，每年都会卖完。",
+      "price": "统一 $50/公斤，预订要付定金，12 月内取货"
+     },
+     {
+      "name": "Black Forest Smokehouse",
+      "sub": "Marrickville",
+      "text": "用传了四代的配方做熏肉，火腿最后用铁皮木熏。规格最全，从 1.2 公斤的去骨小块，到 10.5 公斤整只带骨的都有，也有放养猪的版本。",
+      "price": "整只带骨 $135 到 $160，放养整只 $200；12 月开始网上预订，满 $100 悉尼免运费"
+     },
+     {
+      "name": "Victor Churchill",
+      "sub": "Woollahra",
+      "text": "今年刚好 150 周年的老牌肉铺。用专门为它养的黑色 Berkshire 猪，饲料里有夏威夷果，肥肉分布均匀。按家传配方慢腌，再用榉木熏 12 个小时。",
+      "price": "$195（半只）到 $495（蜜汁整只）；网上预订"
+     },
+     {
+      "name": "Feather and Bone",
+      "sub": "Marrickville, Waverley",
+      "text": "每块肉都说得出来自哪个农场。火腿用新州再生牧场的传统品种猪，盐和糖腌过再熏，尽量保留肉本身的味道。也卖自家的蜂蜜糖浆。",
+      "price": "整只去骨 $255，带骨 $246，半只 $174.50 起；网上预订"
+     },
+     {
+      "name": "Field to Fork",
+      "sub": "Bondi, Vaucluse, Randwick, Paddington",
+      "text": "一家人经营的四家店，草饲放养，不用激素。整只或半只、带骨或去骨、要不要上糖浆都可以选，网上的价格是估价，最后按实际重量算。",
+      "price": "半只带骨 $112.50 起，整只带骨 $200 起；网上订单 12 月 22 日截止，12 月 18 日到 24 日取货"
+     },
+     {
+      "name": "Australian Meat Emporium",
+      "sub": "Alexandria",
+      "text": "店面像一个大冷库。火腿来自 Bangalow Sweet Pork 合作的家庭小农场，不用抗生素和激素，店里自己分切。也有小批量的迷你卷火腿。",
+      "price": "整只最高 $191.88，半只最高 $103.94，迷你卷 $35.99/公斤；预订 12 月 15 日早上 6 点截止"
+     },
+     {
+      "name": "Haverick Meats",
+      "sub": "悉尼市区送货",
+      "text": "平时给 Three Blue Ducks、Catalina 这些餐厅供肉，只有圣诞期间对外卖。火腿用拜伦湾小农场的黑色 Berkshire 猪，熏两次，外皮焦糖色，烤过也不容易干。",
+      "price": "半只带骨 $131.45，整只带骨 $197.10；12 月 10 日晚 10 点截单，12 月 17 日和 22 日送货"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "summer-lasagne",
+  "kind": "吃",
+  "title": "这个夏天的 3 块千层面",
+  "sub": "冬天的菜，今年夏天到处都是",
+  "intro": "千层面一般是冬天吃的，今年夏天悉尼却好几家新店都主推千层面。这 3 块各有特点：一块家常，一块很高，一块全素。",
+  "src": {
+   "name": "Broadsheet",
+   "url": "https://www.broadsheet.com.au/sydney/food-and-drink/article/best-new-lasagne-2026"
+  },
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "Rosina's Hot Table",
+      "sub": "Redfern",
+      "text": "新开的意大利小食堂，主角是老板外婆的千层面，跟她妈妈在意大利老家熟食店里卖的是同一款。酱汁多，表面烤得焦黄，很家常。每天都有素的，无麸质的要提前订。外带便宜两成，但还是趁热在店里吃最好。",
+      "price": "$24，配沙拉加 $3"
+     },
+     {
+      "name": "Vito's",
+      "sub": "CBD",
+      "text": "Morrison's 团队 10 月开的两层意大利餐厅，170 个座位，走 60 年代纽约意式路线，有金色马赛克和大吊灯。千层面叠了 10 层，比宽还高，自己做的面皮，慢炖牛肉酱。",
+      "price": "$36，只在午餐供应，每天中午 12 点起"
+     },
+     {
+      "name": "The Carlisle Castle",
+      "sub": "Newtown",
+      "text": "Bat & Ball 的千层面本来就出了名的大，团队接手这家老酒馆后，在这里做了一款素的：用晒干番茄和豌豆代替肉酱，配罗勒白酱、烤西葫芦和佩科里诺芝士。",
+      "price": "$27"
+     }
+    ]
+   }
+  ]
  }
 ]

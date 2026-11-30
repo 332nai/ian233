@@ -160,6 +160,7 @@ TCSS = CSS + """
 .th h1{margin:10px 0 6px}.th p{margin:0;opacity:.8;font-size:14.5px}
 .intro{font:400 16.5px/1.95 var(--zh);margin:20px 0 6px}
 .tp{font:400 16px/1.9 var(--zh);margin:10px 0}
+.src{margin:22px 0 0;font-size:13px;color:var(--sub)}.src a{text-decoration:underline}
 h2.sec{font:900 19px var(--zh);margin:28px 0 4px}
 .it{padding:14px 0;border-bottom:1px solid var(--line)}
 .it b{display:block;font:700 17px/1.4 var(--zh)}.it b a{text-decoration:underline;text-decoration-color:#d6342a;text-underline-offset:4px}.it b a.gl{text-decoration-color:#c9c2b6;text-decoration-style:dotted}
@@ -250,6 +251,7 @@ def topic_page(t, names, others):
  <div class="th" style="background:{bg};color:{fg}"><span class="k">{e(t['kind'])}</span><h1>{e(t['title'])}</h1><p>{e(t['sub'])}</p></div>
  {('<p class="intro">' + e(t['intro']) + '</p>') if t['intro'] else ''}
  {''.join(body)}
+ {('<p class="src">整理自 <a href="' + e(t['src']['url']) + '" target="_blank" rel="noopener">' + e(t['src']['name']) + ' 原文</a>，介绍为本站重写，价格和日期以店家为准。</p>') if t.get('src') else ''}
  <section class="tl"><h2>更多专题</h2>{more}</section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
