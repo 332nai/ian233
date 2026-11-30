@@ -201,6 +201,8 @@ def head(title, desc, url, right='<a class="mp" href="/eat/t/">全部专题 →<
 def src_line(src):
     if not src:
         return ''
+    if src.get('text'):
+        return '<p class="src">%s</p>' % e(src['text'])
     name = e(src['name']) + ' 原文'
     if src.get('url'):
         name = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(src['url']), name)
@@ -208,7 +210,116 @@ def src_line(src):
     return '<p class="src">整理自 %s，内容为本站重写，价格和日期以官方为准。%s</p>' % (name, sp)
 
 
+FCSS = """
+:root{--pk:#FF48B0;--bl:#0078BF;--ye:#FFE800;--paper:#F7F3EC}
+.fcov{position:relative;margin:0 -18px;height:min(78vh,640px);min-height:460px;overflow:hidden;background:var(--paper)}
+.fcov svg{position:absolute;inset:0;width:100%;height:100%}
+.fcov .vt{position:absolute;top:22px;right:14px;margin:0;writing-mode:vertical-rl;font:900 clamp(40px,11.5vw,64px)/1.08 "Noto Serif SC",serif;letter-spacing:.06em;color:#141414;background:var(--paper);padding:16px 10px 18px;box-shadow:6px 6px 0 var(--pk)}
+.fcov .vt.dk{box-shadow:6px 6px 0 var(--ye)}
+.fdeck{margin:26px 0 0;font:500 19px/1.75 "Noto Serif SC",serif;color:#141414}
+.fby{margin:16px 0 0;padding-top:12px;border-top:2px solid #141414;font-size:13px;line-height:1.7;color:var(--sub);display:flex;justify-content:space-between;gap:12px}
+.fby b{color:#141414;font-weight:700}
+.flede{font:400 17.5px/2 "Noto Serif SC",serif;margin:26px 0 0}
+.fp{font:400 17px/2 "Noto Serif SC",serif;margin:16px 0 0}
+.fh{margin:46px 0 4px;font:900 25px/1.35 "Noto Serif SC",serif;color:#141414}
+.fh:after{content:"";display:block;width:44px;height:6px;margin-top:10px;background:var(--pk)}
+.fsub{margin:2px 0 0;color:var(--sub);font-size:14px}
+.ve{position:relative;margin:30px 0 0;padding:0 0 0 18px;border-left:3px solid var(--bl)}
+.ve h3{margin:0;font:800 22px/1.3 "Newsreader","Noto Serif SC",serif}
+.ve h3 a{text-decoration:underline;text-decoration-color:var(--pk);text-decoration-thickness:3px;text-underline-offset:5px}
+.ve .vn{position:absolute;left:-15px;top:-2px;width:27px;height:27px;border-radius:50%;background:var(--pk);color:#fff;font:700 13px/27px var(--sans);text-align:center}
+.ve .tg{display:block;margin:4px 0 0;color:#a3301f;font-size:14px}
+.ve p{margin:10px 0 0;font:400 16.5px/1.95 "Noto Serif SC",serif}
+.ve dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;padding:12px 14px;background:#fff;font-size:13.5px;line-height:1.6}
+.ve dt{color:var(--sub)}.ve dd{margin:0}
+.pq{margin:44px -4px 8px;padding:0;font:900 26px/1.5 "Noto Serif SC",serif;color:var(--bl)}
+.pq:before{content:"“";display:block;font:900 64px/0.6 "Newsreader",serif;color:var(--pk);margin-bottom:10px}
+.fmapw{margin:40px -18px 0;background:#fff}
+#fmap{height:420px}
+.fmapw figcaption{padding:10px 18px 14px;font-size:13px;color:var(--sub)}
+.fpin{width:26px;height:26px;border-radius:50%;background:var(--pk);color:#fff;font:700 12px/26px var(--sans);text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.fbox{margin:34px 0 0;padding:18px 18px 16px;background:var(--ye)}
+.fbox h4{margin:0 0 8px;font:900 18px "Noto Serif SC",serif}
+.fbox li{margin:4px 0;font:400 15.5px/1.8 "Noto Serif SC",serif}
+.fbox ul{margin:0;padding-left:18px}
+.fend{margin:46px 0 0;padding-top:14px;border-top:2px solid #141414}
+"""
+
+
+def feature_page(t, names, others):
+    f = t['feature']
+    url = '%s/eat/t/%s/' % (SITE, t['slug'])
+    svg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers', f['cover'] + '.svg'), encoding='utf8').read()
+    pins, out, n = [], [], 0
+    for blk in t['body']:
+        if 'p' in blk:
+            out.append('<p class="fp">%s</p>' % e(blk['p']))
+            continue
+        if blk.get('quote'):
+            out.append('<blockquote class="pq">%s</blockquote>' % e(blk['quote']))
+            continue
+        if blk.get('box'):
+            out.append('<aside class="fbox"><h4>%s</h4><ul>%s</ul></aside>' % (e(blk['box']), ''.join('<li>%s</li>' % e(x) for x in blk['list'])))
+            continue
+        if blk.get('h'):
+            out.append('<h2 class="fh">%s</h2>' % e(blk['h']) + ('<p class="fsub">%s</p>' % e(blk['sub']) if blk.get('sub') else ''))
+        for it in blk.get('items', []):
+            name, _, tag = it['name'].partition('｜')
+            key = re.sub(r'\s+', '', re.split(r'[（(]', name)[0]).lower()
+            hit = names.get(key)
+            title = ('<a href="/eat/s/%d/">%s</a>' % (hit, e(name))) if hit else e(name)
+            num = ''
+            if it.get('pin'):
+                n += 1
+                num = '<span class="vn">%d</span>' % n
+                pins.append([n, it['pin'][0], it['pin'][1], name])
+            info = it.get('info') or []
+            if it.get('price'):
+                info = info + [['提示', it['price']]]
+            dl = ('<dl>%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(a), e(b)) for a, b in info)) if info else ''
+            sub = it.get('sub') or ''
+            out.append('<div class="ve">%s<h3>%s</h3>%s%s%s</div>' % (
+                num, title, ('<span class="tg">%s%s</span>' % (e(tag), ('，' + e(sub)) if tag and sub else e(sub) if not tag else '')) if (tag or sub) else '',
+                ('<p>%s</p>' % e(it['text'])) if it.get('text') else '', dl))
+    mp = ''
+    if pins:
+        mp = ('<figure class="fmapw"><div id="fmap"></div><figcaption>%s</figcaption></figure>'
+              '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
+              '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>'
+              '<script>(function(){var P=%s;var m=L.map("fmap",{scrollWheelZoom:false,attributionControl:true});'
+              'L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Esri"}).addTo(m);'
+              'var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class=fpin>"+p[0]+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);g.push([p[1],p[2]])});'
+              'var la=g.map(function(x){return x[0]}).sort(),lo=g.map(function(x){return x[1]}).sort(),c=[la[la.length>>1],lo[lo.length>>1]];var h=g.filter(function(x){return Math.abs(x[0]-c[0])<.06&&Math.abs(x[1]-c[1])<.08});m.fitBounds(h.length>1?h:g,{padding:[30,30]});})()</script>') % (e(f.get('mapnote', '数字和文中的编号对应。')), json.dumps(pins, ensure_ascii=False))
+    pos = f.get('map_after', 0)
+    if mp:
+        hs = [i for i, x in enumerate(out) if x.startswith('<h2')]
+        at = hs[pos] if pos < len(hs) else len(out)
+        out.insert(at, mp)
+    more = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (o['slug'], KIND[o['kind']][0], KIND[o['kind']][1], e(o['title']), e(o['sub'])) for o in others)
+    h = head(t['title'] + ' 悉尼小报', t['sub'] + '。' + t['intro'][:80], url, img='t-' + t['slug'])
+    h = h.replace('</head>', '<style>' + FCSS + '</style>\n</head>', 1)
+    vt = f.get('vtitle', t['title'])
+    return h + f"""<main>
+<article>
+ <section class="fcov">{svg}<h1 class="vt{' dk' if f.get('dark') else ''}">{'<br>'.join(e(x) for x in vt.split('/'))}</h1></section>
+ <p class="fdeck">{e(f.get('deck', t['sub']))}</p>
+ <div class="fby"><span>文 <b>{e(f.get('by', '老杨'))}</b></span><span>{e(f['date'])}更新，读完约 {f.get('read', 8)} 分钟</span></div>
+ <p class="flede">{e(t['intro'])}</p>
+ {''.join(out)}
+ <div class="fend">{src_line(t.get('src'))}</div>
+</article>
+ <section class="tl"><h2>更多专题</h2>{more}</section>
+ <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
+ <footer>悉尼小报 ian233.com</footer>
+</main>
+</body>
+</html>
+"""
+
+
 def topic_page(t, names, others):
+    if t.get('feature'):
+        return feature_page(t, names, others)
     bg, fg = KIND[t['kind']]
     url = '%s/eat/t/%s/' % (SITE, t['slug'])
 
