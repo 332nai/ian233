@@ -533,7 +533,7 @@ def topics_index(T, kind=None):
 .chip a.on{background:#141414;color:#fff}.chip a.on i{color:#FFE800}
 .mh .up{font:600 14px var(--sans);color:#8a8580}.mh .up:after{content:' /'}
 .ksh{position:relative}.ksh h2 a{color:inherit}.ksh .kall{position:absolute;right:0;top:4px;font:600 13.5px var(--sans);color:#a3301f}
-.kpg{border-top:0;margin-top:20px;padding-top:0}.kpg .tgg{margin-top:0;grid-template-columns:1fr;gap:30px}.kpg .kv{aspect-ratio:4/3}.kpg .kc b{font-size:21px}.kpg .kd{font-size:15px;-webkit-line-clamp:2}
+.kpg{border-top:0;margin-top:20px;padding-top:0}.kpg .tgg{margin-top:0;grid-template-columns:1fr;gap:0}.kpg .kc{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;padding:14px 0;border-bottom:1px solid #e2dcd1}.kpg .kv{grid-row:1/4;aspect-ratio:3/4}.kpg .kk{margin-top:0;grid-column:2}.kpg .kc b{grid-column:2;margin-top:2px;font-size:17px}.kpg .kd{grid-column:2;-webkit-line-clamp:2;font-size:13.5px;align-self:start;max-height:3.4em}
 .tgres{margin-top:26px;padding-top:14px;border-top:2px solid #141414}.tgg{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:14px}
 body.tgon .hz,body.tgon .hd2,body.tgon .mu,body.tgon .ks{display:none!important}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
 .hz{display:block;position:relative;margin:18px -18px 0;height:min(74vh,600px);min-height:440px;overflow:hidden;background:#F7F3EC}
@@ -568,7 +568,7 @@ body.tgon .hz,body.tgon .hd2,body.tgon .mu,body.tgon .ks{display:none!important}
  <div class="mh">{('<a class="up" href="/eat/t/">专题</a><h1>' + e(kind) + '</h1><p>' + e(KIND_LINE[kind]) + '，' + str(len(pool)) + ' 篇</p>') if kind else '<h1>专题</h1>'}</div>
  <nav class="chip">{chips}</nav>
  {tagrow}
- <section class="tgres" hidden><div class="ksh"><h2></h2></div><div class="tgg"></div></section>
+ <section class="tgres{' kpg' if kind else ''}" hidden><div class="ksh"><h2></h2></div><div class="tgg"></div></section>
  {body}
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
