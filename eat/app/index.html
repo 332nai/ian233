@@ -1105,7 +1105,7 @@ function open(i){window._openI=i;const d=D[i];const g='https://www.google.com/ma
   const body=F.i(d)||'',cut=body.length>70?body.slice(0,68)+'…':body,en=T().sw!=='EN';
   $('#sc').innerHTML=`<div class="pv"><div class="pvt"><h3>${esc(F.n(d))}</h3>${d.r===''?'':`<div class="rate r${d.r}">${STAR(d.r)}</div>`}<div class="m">${esc(F.t(d))} ${esc(F.a(d))}${d.p?' '+T().ppx+PX(d):''}</div></div><img class="pva" src="/eat/sp/${d.id}.svg" alt=""></div>
   ${cut?`<div class="body pvb">${esc(cut)}</div>`:''}${F.d(d)?`<div class="pvm"><b>${en?'Order':'点这几样'}</b>${esc(F.d(d))}</div>`:''}
-  <a class="pvgo" href="/eat/s/${d.id}/">${en?'Full page':'看完整介绍'}<span>${en?'map, topics, nearby':'地图、所属专题、附近好店'}</span></a>
+  <a class="pvgo" href="/eat/s/${d.id}/">${en?'Full page':'看完整介绍'}</a>
   <div class="acts"><a class="go" href="${g}" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${T().sw==='EN'?'Google 地图':'Google Maps'}</a><a class="grev" href="${g}" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>${T().sw==='EN'?'评论':'Reviews'}</a></div>`;
   $('#sheet').classList.add('on');$('#mask').classList.add('on');$('#sheet').scrollTop=0}
 function close(){$('#sheet').classList.remove('on');$('#mask').classList.remove('on')}

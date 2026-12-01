@@ -295,8 +295,8 @@ FCSS = """
 .L-list .ve{border:0;padding:16px;background:#fff;margin-top:18px}.L-list .ve .vn{left:-10px;top:-10px}
 .L-list .vart{width:92px;height:92px}
 .ftoc{margin:30px 0 0;padding:14px 16px;background:#fff;border-top:4px solid #141414}
-.ftoc h4{margin:0 0 8px;font:900 17px "Noto Serif SC",serif}.ftoc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:14px}
-.ftoc li{break-inside:avoid;font-size:13.5px;line-height:1.5;padding:4px 0}.ftoc b{display:inline-block;min-width:22px;color:var(--pk)}
+.ftoc h4{margin:0 0 8px;font:900 17px "Noto Serif SC",serif}.ftoc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;column-gap:14px}
+.ftoc li{min-width:0;font-size:13.5px;line-height:1.5;padding:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ftoc b{display:inline-block;min-width:24px;color:var(--pk)}
 """
 
 
@@ -341,11 +341,13 @@ def feature_page(t, names, others):
             if not it.get('pin') and hit and COORD.get(hit) and near(COORD[hit]):
                 it = dict(it, pin=COORD[hit])
             num, dn = '', ''
-            if it.get('pin'):
+            tip = bool(re.search(r'提醒|怎么|结论|小提示|几个数字|送谁|先想清楚|先搞清楚|一句话|抢位|订位提醒', (cur or {}).get('h', '') if cur else ''))
+            if not tip:
                 n += 1
                 num = '<span class="vn">%d</span>' % n
                 dn = ' data-n="%d"' % n
-                pins.append([n, it['pin'][0], it['pin'][1], name])
+                if it.get('pin'):
+                    pins.append([n, it['pin'][0], it['pin'][1], name])
             info = it.get('info') or []
             if it.get('price'):
                 info = info + [['提示', it['price']]]
@@ -358,7 +360,8 @@ def feature_page(t, names, others):
                 mm = re.search(r'\$\s?(\d{2,4})', ' '.join([it.get('sub') or '', it['name'], it.get('price') or ''] + [b for a, b in (it.get('info') or [])]))
                 if mm:
                     prc = '<span class="prc">$%s</span>' % mm.group(1)
-            toc.append((n if it.get('pin') else 0, name))
+            if not tip:
+                toc.append((n, name))
             push('<div class="ve"%s>%s%s<div class="vhd"><div><h3>%s</h3>%s</div><span class="vart">%s</span></div>%s%s</div>' % (
                 dn, num, prc, title, ('<span class="tg">%s%s</span>' % (e(tag), ('，' + e(sub)) if tag and sub else e(sub) if not tag else '')) if (tag or sub) else '',
                 art, ('<p>%s</p>' % e(it['text'])) if it.get('text') else '', dl))
@@ -377,7 +380,7 @@ def feature_page(t, names, others):
     body = ''.join('<section class="fs" data-s="%s">%s</section>' % (e(x['h']), ''.join(x['html'])) for x in secs)
     tocs = ''
     if f.get('layout') == 'area' and len(toc) > 6:
-        tocs = '<nav class="ftoc"><h4>这一篇写到的 %d 家</h4><ol>%s</ol></nav>' % (len(toc), ''.join('<li><a href="#" data-go="%s">%s%s</a></li>' % (e(nm), ('<b>%d</b>' % k) if k else '', e(nm)) for k, nm in toc))
+        tocs = '<nav class="ftoc"><h4>这一篇写到的 %d 家</h4><ol style="grid-template-rows:repeat(%d,auto)">%s</ol></nav>' % (len(toc), (len(toc) + 1) // 2, ''.join('<li><a href="#" data-go="%s">%s%s</a></li>' % (e(nm), ('<b>%d</b>' % k) if k else '', e(nm)) for k, nm in toc))
     wid = ''
     if f.get('widget'):
         import widgets
@@ -522,7 +525,7 @@ def topics_index(T):
     h = head('专题 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '')
     h = h.replace('</head>', '<style>' + css + '</style>\n</head>', 1)
     return h + f"""<main>
- <div class="mh"><h1>专题</h1><p>{len(T)} 篇长文，按吃、喝、玩和街区分好。每篇都有地图，网站上有的店可以直接点进去。</p></div>
+ <div class="mh"><h1>专题</h1></div>
  <nav class="chip">{chips}</nav>
  <a class="hz" href="/eat/t/{hero['slug']}/"><img src="/eat/cv/{hero['slug']}.svg" alt=""><span class="nw">本期主打</span><h2 class="vt">{'<br>'.join(e(x) for x in vt.split('/'))}</h2></a>
  <a class="hd2" href="/eat/t/{hero['slug']}/" style="display:block"><b>{e(hero['title'])}</b><p>{e(deck)}</p><span>{e(hero['kind'])}，读完约 {rd} 分钟</span></a>
