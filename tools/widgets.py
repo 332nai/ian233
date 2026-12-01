@@ -291,8 +291,28 @@ def infl(t):
     return box('这十来年，什么涨得最多', '', rows) + css
 
 
+# ---------------------------------------------------------------- crime by LGA
+def crime(t):
+    C = t.get('feature', {}).get('crime')
+    if not C:
+        return ''
+    btn = ''.join('<button data-i="%d"%s>%s</button>' % (i, ' class="on"' if i == 0 else '', e(k)) for i, k in enumerate(C['keys']))
+    inner = '<div class="cr"><div class="crb">%s</div><p class="crn" id="crn"></p><div id="crl"></div></div>' % btn
+    css = """<style>.cr .crb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.cr .crb button{all:unset;cursor:pointer;padding:5px 9px;border:1.5px solid #fff;color:#fff;font:700 13px var(--sans)}
+.cr .crb button.on{background:#FFE800;border-color:#FFE800;color:#141414}.cr .crn{color:#bdb6aa;font-size:12.5px;margin:0 0 6px}
+.cr .r{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:8px;padding:4px 0;font:600 12.5px var(--sans);color:#fff}
+.cr .r .b{position:relative;height:12px}.cr .r .b i{position:absolute;left:0;top:0;bottom:0;background:#0078BF}.cr .r.hi .b i{background:#FF48B0}
+.cr .r .b u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#FFE800}.cr .r em{font-style:normal;text-align:right}</style>"""
+    js = """<script>(function(){var C=%s;var l=document.getElementById('crl'),n=document.getElementById('crn'),B=document.querySelectorAll('.cr .crb button');
+function draw(i){var rows=C.lga.map(function(x){return [x[0],x[1][i]]}).sort(function(a,b){return b[1]-a[1]});var mx=Math.max(2,rows[0][1]);
+n.textContent=C.note[i]+'。黄线是全州平均水平。';
+l.innerHTML=rows.map(function(r){return '<div class="r'+(r[1]>=1.2?' hi':'')+'"><span>'+r[0]+'</span><span class="b"><i style="width:'+(r[1]/mx*100)+'%%"></i><u style="left:'+(1/mx*100)+'%%"></u></span><em>'+r[1].toFixed(1)+'</em></div>'}).join('')}
+[].forEach.call(B,function(b){b.onclick=function(){[].forEach.call(B,function(x){x.classList.remove('on')});b.classList.add('on');draw(+b.dataset.i)}});draw(0)})()</script>""" % json.dumps(C, ensure_ascii=False)
+    return box('选一种犯罪，看 34 个区排第几', '', inner) + css + js
+
+
 def render(name, t):
-    fn = {'infl': infl, 'airport': airport, 'price': price, 'nye': nye, 'ham': ham, 'late': late, 'december': december, 'fruit': fruit, 'chinatown': chinatown, 'coffee': coffee,
+    fn = {'crime': crime, 'infl': infl, 'airport': airport, 'price': price, 'nye': nye, 'ham': ham, 'late': late, 'december': december, 'fruit': fruit, 'chinatown': chinatown, 'coffee': coffee,
           'bookings': bookings, 'cocktail': cocktail, 'books': books,
           'jacaranda': lambda t: season(t, (9, 20), (10, 28), '每年 10 月底开始开花', '去 McDougall Street 看紫色隧道'),
           'mango': lambda t: season(t, (8, 1), (2, 31), '九十月开始', '十二月到一月最好吃')}.get(name)
