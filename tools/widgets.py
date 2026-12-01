@@ -308,7 +308,31 @@ function draw(i){var rows=C.lga.map(function(x){return [x[0],x[1][i]]}).sort(fun
 n.textContent=C.note[i]+'。黄线是全州平均水平。';
 l.innerHTML=rows.map(function(r){return '<div class="r'+(r[1]>=1.2?' hi':'')+'"><span>'+r[0]+'</span><span class="b"><i style="width:'+(r[1]/mx*100)+'%%"></i><u style="left:'+(1/mx*100)+'%%"></u></span><em>'+r[1].toFixed(1)+'</em></div>'}).join('')}
 [].forEach.call(B,function(b){b.onclick=function(){[].forEach.call(B,function(x){x.classList.remove('on')});b.classList.add('on');draw(+b.dataset.i)}});draw(0)})()</script>""" % json.dumps(C, ensure_ascii=False)
-    return box('选一种犯罪，看 34 个区排第几', '', inner) + css + js
+    sc = ''
+    if C.get('sc'):
+        W, H, L, B, T_, Rr = 340, 300, 34, 34, 12, 10
+        X = lambda v: L + v / 1.6 * (W - L - Rr)
+        Y = lambda v: H - B - min(v, 2.0) / 2.0 * (H - B - T_)
+        lab = {'City of Sydney': (-8, 4, 'end'), 'Burwood': (8, 4, 'start'), 'Waverley': (8, 4, 'start'), 'Willoughby': (8, 4, 'start'),
+               'Penrith': (8, -4, 'start'), 'Strathfield': (8, 11, 'start'), 'Parramatta': (-8, -2, 'end'), 'Randwick': (8, 12, 'start'),
+               'Central Coast': (8, 2, 'start'), 'Ku-ring-gai': (8, 4, 'start'), 'Mosman': (8, 4, 'start'), 'Fairfield': (8, 4, 'start')}
+        g = ['<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#555" stroke-dasharray="3 3"/>' % (X(0), Y(0), X(1.6), Y(1.6))]
+        g.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#FFE800"/><line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#FFE800"/>' % (X(1), T_, X(1), H - B, L, Y(1), W - Rr, Y(1)))
+        for nm, rx, vx in C['sc']:
+            col = '#FF48B0' if vx > rx * 1.4 else ('#0078BF' if rx > vx * 1.0 else '#fff')
+            cy = Y(vx)
+            g.append('<circle cx="%.1f" cy="%.1f" r="4.5" fill="%s"/>' % (X(rx), cy, col))
+            if nm in lab:
+                dx, dy, anchor = lab[nm]
+                t = 'CBD %.1f' % vx if nm == 'City of Sydney' else nm
+                g.append('<text x="%.1f" y="%.1f" text-anchor="%s" fill="#fff" font-size="10.5">%s</text>' % (X(rx) + dx, cy + dy, anchor, e(t)))
+        g.append('<text x="%d" y="%d" fill="#bdb6aa" font-size="10.5" text-anchor="end">居住风险 →</text>' % (W - Rr, H - 10))
+        g.append('<text x="12" y="%d" fill="#bdb6aa" font-size="10.5" transform="rotate(-90 12 %d)" text-anchor="end">人流风险 →</text>' % (T_ + 4, T_ + 4))
+        g.append('<text x="%d" y="%d" fill="#FF48B0" font-size="11" font-weight="700">商场和夜生活型</text>' % (L + 4, T_ + 12))
+        g.append('<text x="%d" y="%d" fill="#0078BF" font-size="11" font-weight="700" text-anchor="end">居住型</text>' % (W - Rr, Y(0.15)))
+        svg = '<svg viewBox="0 0 %d %d" width="100%%" style="display:block;font-family:var(--sans)">%s</svg>' % (W, H, ''.join(g))
+        sc = box('同样是 1 倍，风险不一样', '', '<p class="crn">横轴是住在这里的风险，纵轴是来这里的风险，黄线是全州平均。粉色的点人流风险远高于居住风险，蓝色的点正好相反。CBD 的人流风险是 3.6 倍，超出了图的范围。</p>' + svg)
+    return box('选一种犯罪，看 34 个区排第几', '', inner) + css + js + sc
 
 
 def render(name, t):
