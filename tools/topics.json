@@ -4885,8 +4885,18 @@
      },
      {
       "name": "Monté",
-      "text": "Norton Street上的现代澳洲菜。",
-      "sub": ""
+      "text": "Norton Street 上的现代澳洲菜小馆，带一点法式做法，主厨兼老板是 Louis Hong，2016 年开业。白天做早午餐，晚上做正餐，店里安静，适合约会或者小聚。",
+      "sub": "",
+      "info": [
+       [
+        "地址",
+        "1/256 Norton Street"
+       ],
+       [
+        "营业",
+        "周日周一休息"
+       ]
+      ]
      }
     ]
    },
@@ -5386,14 +5396,18 @@
      {
       "name": "Ripples at Chowder Bay",
       "sub": "",
-      "text": "Chowder Bay码头上的海景餐厅。傍晚坐在木平台上看日落。",
-      "price": ""
-     },
-     {
-      "name": "Salt Meats Cheese",
-      "sub": "",
-      "text": "意大利熟食店兼餐厅，火腿芝士拼盘和柴火披萨。店里还能买意大利食材。",
-      "price": ""
+      "text": "开在 Chowder Bay 一栋 19 世纪潜艇布雷兵站的老房子里，原来的木梁和 1890 年代的螺旋楼梯都还在，属于悉尼港国家公园的范围，几乎每个座位都看得到海。菜单是现代澳洲菜加地中海风味，招牌有西澳龙虾意面、佛罗伦萨大牛排和整只烤羊肩，酒单也很长。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "Building 7C, Chowder Bay Road"
+       ],
+       [
+        "交通",
+        "路边计时停车；也可以坐水上的士到 Chowder Bay 码头"
+       ]
+      ]
      },
      {
       "name": "Kazzi Beach Greek",
@@ -5475,8 +5489,18 @@
      {
       "name": "Mosman Rowers",
       "sub": "",
-      "text": "Mosman Bay水上的老划船俱乐部。生蚝配桃红，可以租桨板下水。",
-      "price": ""
+      "text": "1911 年成立的老划船俱乐部，是悉尼最老的运动俱乐部之一，2019 年由 Bird & Bear 团队接手重开。整面落地窗对着 Mosman Bay，外面是大木平台，吃的是汉堡、披萨、炸鱼薯条这类俱乐部菜，可以带狗，也欢迎刚游完泳的人。住在 5 公里内的要先登记会员，外区的签到当访客就行。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "3 Centenary Drive"
+       ],
+       [
+        "交通",
+        "Mosman Bay 渡轮码头走 5 分钟"
+       ]
+      ]
      },
      {
       "name": "The Buena",
