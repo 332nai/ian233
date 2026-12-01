@@ -512,8 +512,9 @@ def topics_index(T):
     css = """
 .mh{padding:18px 0 4px}.mh h1{margin:0;font:900 56px/1 "Noto Serif SC",serif;letter-spacing:.02em}
 .mh p{margin:10px 0 0;font:400 15px/1.7 "Noto Serif SC",serif;color:var(--sub)}
-.chip{display:flex;gap:8px;margin:16px -18px 0;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none}.chip::-webkit-scrollbar{display:none}
-.chip a{flex:none;padding:7px 14px;background:#fff;border:1.5px solid #141414;font:700 14px var(--sans)}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
+.chip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.chip a{display:flex;justify-content:center;align-items:center;padding:9px 4px;background:#fff;border:1.5px solid #141414;font:700 14px var(--sans);white-space:nowrap}
+@media(min-width:700px){.chip{grid-template-columns:repeat(5,1fr)}}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
 .hz{display:block;position:relative;margin:18px -18px 0;height:min(74vh,600px);min-height:440px;overflow:hidden;background:#F7F3EC}
 .hz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hz .vt{position:absolute;top:18px;right:14px;margin:0;writing-mode:vertical-rl;font:900 clamp(38px,11vw,60px)/1.08 "Noto Serif SC",serif;letter-spacing:.06em;color:#141414;background:#F7F3EC;padding:14px 10px 16px;box-shadow:6px 6px 0 #FF48B0}
