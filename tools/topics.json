@@ -45,6 +45,33 @@
         "怎么去",
         "火车到 Cabramatta 站，出站就是"
        ]
+      ],
+      "spots": [
+       [
+        "Pho Tau Bay",
+        "牛肉河粉，1980 年从自家车库起步的老店",
+        "Cabramatta"
+       ],
+       [
+        "Tan Viet Noodle House",
+        "脆皮鸡蛋面，Cabramatta 招牌",
+        "Cabramatta"
+       ],
+       [
+        "Battambang",
+        "柬埔寨菜，粿条汤和大份分享菜",
+        "Cabramatta"
+       ],
+       [
+        "Vinata's Hot Bread",
+        "越南法包，很多人心中的第一",
+        "Cabramatta"
+       ],
+       [
+        "Phu Quoc",
+        "自己卷的越南米纸卷",
+        "Cabramatta"
+       ]
       ]
      },
      {
@@ -57,6 +84,18 @@
         "怎么去",
         "Canley Vale 站，或从 Cabramatta 开车 5 分钟"
        ]
+      ],
+      "spots": [
+       [
+        "Holy Basil",
+        "老挝和泰国菜，晚上很热闹",
+        "Canley Heights"
+       ],
+       [
+        "Twelve Spices",
+        "越南菜，适合多人聚餐",
+        "Canley Heights"
+       ]
       ]
      },
      {
@@ -68,6 +107,18 @@
        [
         "怎么去",
         "M1 地铁到 Bankstown"
+       ]
+      ],
+      "spots": [
+       [
+        "An Restaurant",
+        "1987 年开的河粉老店",
+        "Bankstown"
+       ],
+       [
+        "My Canh",
+        "河粉以外的越南家常菜",
+        "Bankstown"
        ]
       ]
      }
@@ -90,13 +141,47 @@
         "最佳时间",
         "斋月晚上，2027 年大约在 2 月到 3 月"
        ]
+      ],
+      "spots": [
+       [
+        "Jasmins Restaurant Lakemba",
+        "黎巴嫩家常菜，便宜量大",
+        "Lakemba"
+       ],
+       [
+        "Al Aseel Lakemba",
+        "黎巴嫩连锁的老店之一",
+        "Lakemba"
+       ],
+       [
+        "Dhaka Delight",
+        "孟加拉甜品店",
+        "Lakemba"
+       ]
       ]
      },
      {
       "name": "Greenacre 和 Punchbowl",
       "sub": "黎巴嫩",
       "text": "Lakemba 旁边，是黎巴嫩家庭开的炭烤店和面包店最集中的地方。点 manoush（一种烤饼，最常见的是撒满百里香芝麻的 zaatar 口味）、烤羊肉、鹰嘴豆泥。",
-      "price": ""
+      "price": "",
+      "spots": [
+       [
+        "Al Aseel Greenacre",
+        "Al Aseel 的第一家店，天天满座",
+        "Greenacre"
+       ],
+       [
+        "Al Yasmin",
+        "黎巴嫩菜，菜单很长，分量很大",
+        "Punchbowl"
+       ],
+       [
+        "Al Afrah Pastry",
+        "1982 年开的黎巴嫩甜品店，点 knafeh",
+        "Punchbowl"
+       ]
+      ]
      },
      {
       "name": "Granville",
@@ -107,6 +192,23 @@
        [
         "怎么去",
         "T1 或 T2 到 Granville 站"
+       ]
+      ],
+      "spots": [
+       [
+        "El Jannah Granville",
+        "1998 年的第一家店，炭烤鸡配蒜蓉酱",
+        "Granville"
+       ],
+       [
+        "Hawa",
+        "黎巴嫩烤肉和炭烤鸡",
+        "Granville"
+       ],
+       [
+        "Mina Bakery",
+        "黎巴嫩烤饼",
+        "Granville"
        ]
       ]
      }
@@ -125,6 +227,28 @@
         "怎么去",
         "Parramatta 站走 10 分钟，或 Harris Park 站"
        ]
+      ],
+      "spots": [
+       [
+        "Chatkazz",
+        "孟买街头小吃，全素，不能订位",
+        "Harris Park"
+       ],
+       [
+        "Billu's Indian Eatery",
+        "2004 年最早的几家之一，旁遮普菜",
+        "Harris Park"
+       ],
+       [
+        "Dosa Hut Harris Park",
+        "50 多种 dosa，评价数全澳最多的餐厅之一",
+        "Harris Park"
+       ],
+       [
+        "Taj Indian Sweets",
+        "2003 年开，Harris Park 的第一家，点 thali",
+        "Harris Park"
+       ]
       ]
      },
      {
@@ -137,19 +261,65 @@
         "怎么去",
         "T1 或 T2 到 Auburn 站"
        ]
+      ],
+      "spots": [
+       [
+        "New Star Kebab",
+        "土耳其烤肉和 pide，营业到半夜",
+        "Auburn"
+       ],
+       [
+        "Mado",
+        "土耳其冰淇淋和早餐",
+        "Auburn"
+       ],
+       [
+        "Real Turkish Delight",
+        "土耳其软糖作坊",
+        "Auburn"
+       ],
+       [
+        "Khaybar Authentic Afghan Cuisine",
+        "阿富汗家常菜，适合多人",
+        "Auburn"
+       ]
       ]
      },
      {
       "name": "Merrylands",
       "sub": "阿富汗",
       "text": "悉尼的阿富汗菜中心。点 kabuli pulao，是一种配羊肉、胡萝卜丝和葡萄干的抓饭，还有馕和阿富汗饺子 mantu。",
-      "price": ""
+      "price": "",
+      "spots": [
+       [
+        "Kabul House",
+        "最早的阿富汗餐厅之一，周六晚上排队",
+        "Merrylands"
+       ],
+       [
+        "Kebab Al-Hojat",
+        "阿富汗烤羊排",
+        "Merrylands"
+       ],
+       [
+        "Al Shami",
+        "叙利亚早餐 fatteh",
+        "Merrylands"
+       ]
+      ]
      },
      {
       "name": "Toongabbie",
       "sub": "斯里兰卡",
       "text": "以斯里兰卡菜出名。点 kottu，就是把薄饼切碎和肉、蛋、菜一起在铁板上炒，还有 hoppers，一种碗形的米浆薄饼，中间可以打一个蛋。",
-      "price": ""
+      "price": "",
+      "spots": [
+       [
+        "XDream",
+        "斯里兰卡 hoppers，下午 4 点以后才有",
+        "Toongabbie"
+       ]
+      ]
      }
     ]
    },
@@ -160,7 +330,24 @@
       "name": "Leichhardt 和 Haberfield",
       "sub": "意大利",
       "text": "二战后大批意大利人移民悉尼，Leichhardt 一度被叫作小意大利，Norton Street 上都是咖啡馆和餐厅。今天很多意大利家庭搬到了 Haberfield 和 Five Dock，所以最好的意大利熟食店、甜品店和 mozzarella 作坊反而在那边。点什么：在 Bar Italia 坐露天喝咖啡吃 gelato，在 Haberfield 买新鲜的 mozzarella 和 cannoli。",
-      "price": ""
+      "price": "",
+      "spots": [
+       [
+        "Bar Italia",
+        "Norton Street 上的老咖啡馆和 gelato",
+        "Leichhardt"
+       ],
+       [
+        "Pasticceria Papa",
+        "意式奶酪蛋糕和 cannoli",
+        "Haberfield"
+       ],
+       [
+        "Paesanella",
+        "现做 mozzarella",
+        "Haberfield"
+       ]
+      ]
      },
      {
       "name": "Petersham",
@@ -172,13 +359,57 @@
         "怎么去",
         "T2 到 Petersham 站"
        ]
+      ],
+      "spots": [
+       [
+        "Sweet Belem",
+        "葡式蛋挞和葡式甜面包",
+        "Petersham"
+       ],
+       [
+        "Silvas Portuguese Charcoal Chicken",
+        "葡式炭烤鸡，周一休息",
+        "Petersham"
+       ],
+       [
+        "Gloria's",
+        "开了三十多年的葡萄牙小馆",
+        "Petersham"
+       ],
+       [
+        "Petersham Charcoal Chicken Shop",
+        "老牌炭烤鸡",
+        "Petersham"
+       ]
       ]
      },
      {
       "name": "Marrickville",
       "sub": "希腊和越南",
       "text": "五六十年代是希腊移民的大本营，希腊东正教堂、希腊熟食店至今都在。八十年代以后越南人多了起来，今天 Marrickville 最有名的是越南猪肉法包。一条街上能同时吃到希腊烤肉和越南河粉。",
-      "price": ""
+      "price": "",
+      "spots": [
+       [
+        "Marrickville Pork Roll",
+        "越南猪肉法包的原店",
+        "Marrickville"
+       ],
+       [
+        "Corinthian Rotisserie",
+        "开了几十年的希腊烤肉老店",
+        "Marrickville"
+       ],
+       [
+        "Pho PHD",
+        "南越风格河粉",
+        "Marrickville"
+       ],
+       [
+        "VN Street Foods",
+        "北越家常菜",
+        "Marrickville"
+       ]
+      ]
      }
     ]
    },
@@ -195,6 +426,28 @@
         "怎么去",
         "Central 或 Town Hall 走 5 到 10 分钟"
        ]
+      ],
+      "spots": [
+       [
+        "Chat Thai Haymarket",
+        "泰国城的元老，烤鸡和甜品",
+        "Haymarket"
+       ],
+       [
+        "Boon Cafe",
+        "泰国超市里的咖啡馆，早午餐和打抛饭",
+        "Haymarket"
+       ],
+       [
+        "Caysorn",
+        "泰南菜，很辣",
+        "Haymarket"
+       ],
+       [
+        "Thanon Khao San",
+        "门口有嘟嘟车，点泰式甜品",
+        "Haymarket"
+       ]
       ]
      },
      {
@@ -206,6 +459,18 @@
        [
         "怎么去",
         "L3 轻轨到 Kingsford"
+       ]
+      ],
+      "spots": [
+       [
+        "Ayam Goreng 99",
+        "1998 年开，印尼炸鸡和沙爹",
+        "Kingsford"
+       ],
+       [
+        "Indo Rasa",
+        "印尼家常菜",
+        "Kingsford"
        ]
       ]
      }
@@ -224,13 +489,52 @@
         "怎么去",
         "T1、T2 或 T9 到 Strathfield 站"
        ]
+      ],
+      "spots": [
+       [
+        "Don Don",
+        "韩国猪手、炸鸡和冷面",
+        "Strathfield"
+       ],
+       [
+        "Myeongdong",
+        "辣豆腐汤和生拌牛肉",
+        "North Strathfield"
+       ]
       ]
      },
      {
       "name": "Lidcombe 和 Eastwood",
       "sub": "韩国和中国",
       "text": "Lidcombe 是近几年韩国菜最热的地方，汤饭、刀削面和韩式中华料理很多。Eastwood 一半是华人一半是韩国人，晚上可以从韩国烤肉吃到港式糖水。",
-      "price": ""
+      "price": "",
+      "spots": [
+       [
+        "Sydney Tuna",
+        "蓝鳍金枪鱼刺身",
+        "Lidcombe"
+       ],
+       [
+        "Jeon & Kalguksu Jip",
+        "手工刀切面和煎饼",
+        "Lidcombe"
+       ],
+       [
+        "Songdo Gukbap",
+        "猪肉汤饭",
+        "Lidcombe"
+       ],
+       [
+        "ParkBongSook",
+        "盐烤排骨",
+        "Eastwood"
+       ],
+       [
+        "Miryang Gukbap",
+        "猪肉汤饭加面",
+        "Eastwood"
+       ]
+      ]
      }
     ]
    },

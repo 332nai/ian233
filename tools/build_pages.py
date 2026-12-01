@@ -273,6 +273,12 @@ FCSS = """
 .ve p{margin:10px 0 0;font:400 16.5px/1.95 "Noto Serif SC",serif}
 .ve dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;padding:12px 14px;background:#fff;font-size:13.5px;line-height:1.6}
 .ve dt{color:var(--sub)}.ve dd{margin:0}
+.ve .sp{margin:12px 0 0;border:1.5px solid var(--ink,#141414);background:#fff}
+.ve .sp summary{list-style:none;cursor:pointer;padding:10px 14px;font:700 14px var(--sans);display:flex;justify-content:space-between;align-items:center}
+.ve .sp summary::-webkit-details-marker{display:none}.ve .sp summary:after{content:'+';font-size:18px;line-height:1}.ve .sp[open] summary:after{content:'−'}
+.ve .sp ul{list-style:none;margin:0;padding:0 14px 6px}.ve .sp li{padding:9px 0;border-top:1px solid #e2dcd1;line-height:1.5}
+.ve .sp li a{font:700 15px var(--sans);color:inherit;text-decoration:underline;text-decoration-color:#FF48B0;text-decoration-thickness:2px;text-underline-offset:3px}
+.ve .sp li span{display:block;color:var(--sub);font-size:13px}
 .pq{margin:44px -4px 8px;padding:0;font:900 26px/1.5 "Noto Serif SC",serif;color:var(--bl)}
 .pq:before{content:"“";display:block;font:900 64px/0.6 "Newsreader",serif;color:var(--pk);margin-bottom:10px}
 .fmapw{margin:40px -18px 0;background:#fff}
@@ -366,6 +372,9 @@ def feature_page(t, names, others):
             if it.get('price'):
                 info = info + [['人均' if it['price'].startswith('人均') else ('价格' if '$' in it['price'] else '时间'), it['price'].replace('人均约 ', '约 ').replace('人均', '')]]
             dl = ('<dl>%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(a), e(b)) for a, b in info)) if info else ''
+            if it.get('spots'):
+                dl += '<details class="sp"><summary>知名餐厅 %d 家</summary><ul>%s</ul></details>' % (len(it['spots']), ''.join(
+                    '<li><a href="https://www.google.com/maps/search/?api=1&query=%s" target="_blank" rel="noopener">%s</a><span>%s</span></li>' % (quote(a + ' ' + c + ' NSW'), e(a), e(b)) for a, b, c in it['spots']))
             sub = it.get('sub') or ''
             uid += 1
             art = covers_gen.spot(name, (tag or '') + ' ' + sub + ' ' + it.get('text', '')[:40], '%s%d' % (t['slug'][:3], uid), t['title'])
