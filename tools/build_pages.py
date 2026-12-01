@@ -64,6 +64,18 @@ h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .m{margin-top:12px;color:var(--sub);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .body{font:400 16.5px/1.95 var(--zh);margin-top:16px}
 .must{font:400 16px/1.9 var(--zh);margin-top:14px}
+.sart{position:relative;height:240px;background:#F7F3EC!important;border-radius:0!important;margin:0 -18px;padding:16px 18px!important;overflow:hidden;display:block!important}
+.sart .sv{position:absolute;right:-10px;top:-8px;width:270px;height:270px}.sart .sv svg{width:100%;height:100%}
+.sart .sk{position:relative;font:700 13px var(--sans);background:#FFE800;padding:3px 9px;opacity:1!important;color:#141414}
+.sart b{position:absolute!important;left:18px;bottom:16px;background:#141414!important;color:#F7F3EC;border-radius:0!important;padding:5px 12px!important;font:700 15px/1.3 var(--zh)!important;box-shadow:5px 5px 0 #FF48B0}
+.sart b:before{content:'招牌 '!important;opacity:.7}
+.body{font:400 17.5px/2 "Noto Serif SC",serif!important}
+.must2{margin:22px 0 0;padding:14px 16px;background:#FFE800}.must2 h4{margin:0 0 4px;font:900 16px "Noto Serif SC",serif}.must2 p{margin:0;font:400 15.5px/1.8 "Noto Serif SC",serif}
+.intp{margin-top:34px;padding-top:12px;border-top:2px solid #141414}.intp h2{font:900 19px var(--zh);margin:0 0 10px}
+.intp a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.intp img{flex:none;width:56px;height:72px;object-fit:cover}
+.intp b{display:block;font:800 15.5px/1.4 "Noto Serif SC",serif}.intp em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.6}
+.smap{margin:30px -18px 0}#smap{height:230px}
+.spin{width:24px;height:24px;border-radius:50%;background:#0078BF;color:#fff;font:700 12px/24px var(--sans);text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}.spin.me{background:#FF48B0;width:30px;height:30px;line-height:30px;font-size:14px}
 .by{margin-top:14px;font-size:13px;color:var(--sub)}
 .near{margin-top:34px}
 .near h2{font:900 19px var(--zh);margin:0 0 10px}
@@ -83,7 +95,10 @@ SHARE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="cur
 CHAT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'
 
 
-def page(d, near):
+TOPIN = {}
+
+
+def page(d, near, intopics=()):
     bg, fg = pal(d['t'])
     url = '%s/eat/s/%d/' % (SITE, d['id'])
     area = plain(d['a'])
@@ -97,6 +112,13 @@ def page(d, near):
     nb = ''.join('<a href="/eat/s/%d/"><i style="background:%s;color:%s">%s</i><div><b>%s</b><span>%s %s</span></div><em>%s</em></a>' % (
         x['id'], pal(x['t'])[0], pal(x['t'])[1], e(dish(x)[:2]), e(x['n']), e(x['t']), e(plain(x['a'])), '★' * int(x['r']) if x['r'] in '2345' else '') for x in near)
     price = (' 人均约 $%s' % d['p']) if d.get('p') else ''
+    import covers_gen
+    art = covers_gen.spot(d['n'], d['t'] + ' ' + (d.get('d') or ''), 's%d' % d['id'], d['t'])
+    pts = []
+    if d.get('xy'):
+        ll = lambda x: [round(-33.69 - x['xy'][1] * .36 / 1140.7, 5), round(x['xy'][0] * .38 / 1000 + 150.93, 5)]
+        pts = [[0, ll(d)[0], ll(d)[1], d['n'], d['id']]] + [[k + 1, ll(x)[0], ll(x)[1], x['n'], x['id']] for k, x in enumerate(near) if x.get('xy')]
+    tps = ''.join('<a href="/eat/t/%s/"><img src="/eat/cv/%s.svg" alt="" loading="lazy"><span><b>%s</b><em>%s</em></span></a>' % (sl, sl, e(ti), e(dk)) for sl, ti, dk in intopics[:4])
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -116,12 +138,14 @@ def page(d, near):
 <body>
 <header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s={d['id']}#map">在地图上看 →</a></div></header><script src="/eat/nav.js"></script>
 <main id="pg" data-id="{d['id']}">
- <div class="cov" style="background:{bg};color:{fg}"><span>{e(d['t'])}</span><b>{e(dish(d))}</b></div>
+ <div class="cov sart"><span class="sk">{e(d['t'])}</span><span class="sv">{art}</span><b>{e(dish(d))}</b></div>
  <h1>{e(d['n'])}</h1>{('<div class="en">' + e(d['ne']) + '</div>') if d.get('ne') and d['ne'] != d['n'] else ''}
  {('<div class="rate r' + e(d['r']) + '">' + stars(d['r']) + '</div>') if d.get('r') else '<div class="rate rN" style="display:none"></div>'}
  <div class="m">{e(d['t'])} {e(d['a'])}{price}</div>
  <div class="body">{e(d.get('i'))}</div>
- {('<div class="must">推荐：' + e(d['d']) + '</div>') if d.get('d') else ''}
+ {('<aside class="must2"><h4>点这几样</h4><p>' + e(d['d']) + '</p></aside>') if d.get('d') else ''}
+ {('<section class="intp"><h2>出现在这些专题里</h2>' + tps + '</section>') if tps else ''}
+ {('<figure class="smap"><div id="smap"></div></figure>') if len(pts) > 1 else ''}
  {('<section class="near"><h2>附近还有</h2>' + nb + '</section>') if nb else ''}
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">逛店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
@@ -130,8 +154,9 @@ def page(d, near):
 <div class="toast" id="toast">链接已复制</div>
 <script src="/eat/stats.js" defer></script>
 <script src="/eat/pat.js"></script>
-<script>try{{EatPat.paint(document.querySelector('#pg .cov'),{json.dumps(d['n'], ensure_ascii=False)},{json.dumps(d['t'] + ' ' + (d.get('d') or ''), ensure_ascii=False)})}}catch(e){{}}</script>
+
 <script src="/eat/photos.js"></script>
+{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var P=' + json.dumps(pts, ensure_ascii=False) + ';var m=L.map("smap",{scrollWheelZoom:false,zoomControl:false,dragging:!L.Browser.mobile});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Esri"}).addTo(m);var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class=\'spin"+(p[0]?"":" me")+"\'>"+(p[0]||"★")+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);if(p[0])mk.on("click",function(){location.href="/eat/s/"+p[4]+"/"});g.push([p[1],p[2]])});m.fitBounds(g,{padding:[28,28],maxZoom:16})})()</script>') if len(pts) > 1 else ''}
 <script src="/eat/fav.js"></script>
 <script src="/eat/place.js"></script>
 <script src="/eat/reviews.js"></script>
@@ -614,6 +639,22 @@ def build(repo):
     root = os.path.join(repo, 'eat/s')
     os.makedirs(root, exist_ok=True)
     keep = set()
+    TOPIN.clear()
+    tp = os.path.join(repo, 'tools/topics.json')
+    if os.path.exists(tp):
+        nm = {}
+        for d in D:
+            for n_ in (d['n'], d.get('ne') or ''):
+                k = re.sub(r'\s+', '', re.split(r'[（(]', n_)[0]).lower()
+                if len(k) >= 3:
+                    nm.setdefault(k, d['id'])
+        for t in json.load(open(tp, encoding='utf8')):
+            for b in t['body']:
+                for it in b.get('items', []):
+                    k = re.sub(r'\s+', '', re.split(r'[（(]', it['name'].partition('｜')[0])[0]).lower()
+                    h = nm.get(k)
+                    if h and all(x[0] != t['slug'] for x in TOPIN.get(h, [])):
+                        TOPIN.setdefault(h, []).append((t['slug'], t['title'], (t.get('feature') or {}).get('deck', t['sub'])))
     for d in D:
         same = [x for x in D if x['id'] != d['id'] and x.get('rg') == d.get('rg') and x.get('r') in ('4', '5')]
         if d.get('xy'):
@@ -621,7 +662,7 @@ def build(repo):
         near = same[:5]
         p = os.path.join(root, str(d['id']))
         os.makedirs(p, exist_ok=True)
-        text = page(d, near)
+        text = page(d, near, TOPIN.get(d['id'], ()))
         f = os.path.join(p, 'index.html')
         if not os.path.exists(f) or open(f, encoding='utf8').read() != text:
             open(f, 'w', encoding='utf8').write(text)

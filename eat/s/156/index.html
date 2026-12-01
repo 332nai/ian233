@@ -32,6 +32,18 @@ h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .m{margin-top:12px;color:var(--sub);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .body{font:400 16.5px/1.95 var(--zh);margin-top:16px}
 .must{font:400 16px/1.9 var(--zh);margin-top:14px}
+.sart{position:relative;height:240px;background:#F7F3EC!important;border-radius:0!important;margin:0 -18px;padding:16px 18px!important;overflow:hidden;display:block!important}
+.sart .sv{position:absolute;right:-10px;top:-8px;width:270px;height:270px}.sart .sv svg{width:100%;height:100%}
+.sart .sk{position:relative;font:700 13px var(--sans);background:#FFE800;padding:3px 9px;opacity:1!important;color:#141414}
+.sart b{position:absolute!important;left:18px;bottom:16px;background:#141414!important;color:#F7F3EC;border-radius:0!important;padding:5px 12px!important;font:700 15px/1.3 var(--zh)!important;box-shadow:5px 5px 0 #FF48B0}
+.sart b:before{content:'招牌 '!important;opacity:.7}
+.body{font:400 17.5px/2 "Noto Serif SC",serif!important}
+.must2{margin:22px 0 0;padding:14px 16px;background:#FFE800}.must2 h4{margin:0 0 4px;font:900 16px "Noto Serif SC",serif}.must2 p{margin:0;font:400 15.5px/1.8 "Noto Serif SC",serif}
+.intp{margin-top:34px;padding-top:12px;border-top:2px solid #141414}.intp h2{font:900 19px var(--zh);margin:0 0 10px}
+.intp a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.intp img{flex:none;width:56px;height:72px;object-fit:cover}
+.intp b{display:block;font:800 15.5px/1.4 "Noto Serif SC",serif}.intp em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.6}
+.smap{margin:30px -18px 0}#smap{height:230px}
+.spin{width:24px;height:24px;border-radius:50%;background:#0078BF;color:#fff;font:700 12px/24px var(--sans);text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}.spin.me{background:#FF48B0;width:30px;height:30px;line-height:30px;font-size:14px}
 .by{margin-top:14px;font-size:13px;color:var(--sub)}
 .near{margin-top:34px}
 .near h2{font:900 19px var(--zh);margin:0 0 10px}
@@ -49,12 +61,14 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <body>
 <header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s=156#map">在地图上看 →</a></div></header><script src="/eat/nav.js?v=afd805cc"></script>
 <main id="pg" data-id="156">
- <div class="cov" style="background:#e9e4dc;color:#3d362c"><span>北京菜</span><b>烤鸭</b></div>
+ <div class="cov sart"><span class="sk">北京菜</span><span class="sv"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle cx="-5" cy="-21" r="120" fill="#0078BF" opacity=".35"/><g style="mix-blend-mode:multiply" transform="rotate(5) scale(.92)"><path d="M-110 0 Q-40 -70 60 -20 L110 -60 L100 0 L110 60 L60 20 Q-40 70 -110 0Z" fill="#FFE800"/><circle cx="-60" cy="-10" r="9" fill="#F7F3EC" style="mix-blend-mode:normal"/><path d="M-20 -30 q15 30 0 60 M10 -30 q15 30 0 60" fill="none" stroke="#0078BF" stroke-width="5"/></g></svg></span><b>烤鸭</b></div>
  <h1>老北京烤鸭店 Beijing Duck Restaurant</h1><div class="en">Beijing Duck Restaurant</div>
  <div class="rate rX">不推荐</div>
  <div class="m">北京菜 Thornleigh 人均约 $40</div>
  <div class="body">北京菜馆，烤鸭一套88刀，味道还可以但几乎没有摆盘。鱼香茄子、金沙粉丝虾球和姜汁黑芝麻汤圆普通可接受；宫廷酱香骨、葱爆羊肉、炸酱面和椒盐鸭架都是雷。人均约40刀，整体不好吃。</div>
- <div class="must">推荐：烤鸭（88刀一套）、鱼香茄子</div>
+ <aside class="must2"><h4>点这几样</h4><p>烤鸭（88刀一套）、鱼香茄子</p></aside>
+ 
+ <figure class="smap"><div id="smap"></div></figure>
  <section class="near"><h2>附近还有</h2><a href="/eat/s/305/"><i style="background:#e9e4dc;color:#3d362c">生煎</i><div><b>早点见面</b><span>上海生煎/点心 Gordon Village</span></div><em>★★★★</em></a><a href="/eat/s/478/"><i style="background:#fbd9c9;color:#8a3a1c">火锅</i><div><b>张妈妈特色川味馆</b><span>川菜 Gordon</span></div><em>★★★★</em></a><a href="/eat/s/461/"><i style="background:#fbd9c9;color:#8a3a1c">火爆</i><div><b>蜀香坊</b><span>川菜老店 Chatswood Interchange</span></div><em>★★★★★</em></a><a href="/eat/s/91/"><i style="background:#fbd9c9;color:#8a3a1c">炸串</i><div><b>夸父炸串</b><span>炸串 Chatswood</span></div><em>★★★★</em></a><a href="/eat/s/299/"><i style="background:#e9e4dc;color:#3d362c">卤肉</i><div><b>胡家客栈 Hu&#x27;s Inn</b><span>台湾菜 Chatswood</span></div><em>★★★★</em></a></section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">逛店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
@@ -63,8 +77,9 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <div class="toast" id="toast">链接已复制</div>
 <script src="/eat/stats.js?v=1a380365" defer></script>
 <script src="/eat/pat.js?v=570c13db"></script>
-<script>try{EatPat.paint(document.querySelector('#pg .cov'),"老北京烤鸭店 Beijing Duck Restaurant","北京菜 烤鸭（88刀一套）、鱼香茄子")}catch(e){}</script>
+
 <script src="/eat/photos.js?v=62a92aa8"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var P=[[0, -33.73033, 151.08105, "老北京烤鸭店 Beijing Duck Restaurant", 156], [1, -33.75577, 151.15333, "早点见面", 305], [2, -33.75646, 151.15352, "张妈妈特色川味馆", 478], [3, -33.79746, 151.17791, "蜀香坊", 461], [4, -33.79673, 151.18186, "夸父炸串", 91], [5, -33.79364, 151.18578, "胡家客栈 Hu's Inn", 299]];var m=L.map("smap",{scrollWheelZoom:false,zoomControl:false,dragging:!L.Browser.mobile});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Esri"}).addTo(m);var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class='spin"+(p[0]?"":" me")+"'>"+(p[0]||"★")+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);if(p[0])mk.on("click",function(){location.href="/eat/s/"+p[4]+"/"});g.push([p[1],p[2]])});m.fitBounds(g,{padding:[28,28],maxZoom:16})})()</script>
 <script src="/eat/fav.js?v=91698506"></script>
 <script src="/eat/place.js?v=6ef6d489"></script>
 <script src="/eat/reviews.js?v=1af97ed1"></script>

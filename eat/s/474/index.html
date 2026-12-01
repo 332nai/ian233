@@ -32,6 +32,18 @@ h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .m{margin-top:12px;color:var(--sub);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .body{font:400 16.5px/1.95 var(--zh);margin-top:16px}
 .must{font:400 16px/1.9 var(--zh);margin-top:14px}
+.sart{position:relative;height:240px;background:#F7F3EC!important;border-radius:0!important;margin:0 -18px;padding:16px 18px!important;overflow:hidden;display:block!important}
+.sart .sv{position:absolute;right:-10px;top:-8px;width:270px;height:270px}.sart .sv svg{width:100%;height:100%}
+.sart .sk{position:relative;font:700 13px var(--sans);background:#FFE800;padding:3px 9px;opacity:1!important;color:#141414}
+.sart b{position:absolute!important;left:18px;bottom:16px;background:#141414!important;color:#F7F3EC;border-radius:0!important;padding:5px 12px!important;font:700 15px/1.3 var(--zh)!important;box-shadow:5px 5px 0 #FF48B0}
+.sart b:before{content:'招牌 '!important;opacity:.7}
+.body{font:400 17.5px/2 "Noto Serif SC",serif!important}
+.must2{margin:22px 0 0;padding:14px 16px;background:#FFE800}.must2 h4{margin:0 0 4px;font:900 16px "Noto Serif SC",serif}.must2 p{margin:0;font:400 15.5px/1.8 "Noto Serif SC",serif}
+.intp{margin-top:34px;padding-top:12px;border-top:2px solid #141414}.intp h2{font:900 19px var(--zh);margin:0 0 10px}
+.intp a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.intp img{flex:none;width:56px;height:72px;object-fit:cover}
+.intp b{display:block;font:800 15.5px/1.4 "Noto Serif SC",serif}.intp em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.6}
+.smap{margin:30px -18px 0}#smap{height:230px}
+.spin{width:24px;height:24px;border-radius:50%;background:#0078BF;color:#fff;font:700 12px/24px var(--sans);text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}.spin.me{background:#FF48B0;width:30px;height:30px;line-height:30px;font-size:14px}
 .by{margin-top:14px;font-size:13px;color:var(--sub)}
 .near{margin-top:34px}
 .near h2{font:900 19px var(--zh);margin:0 0 10px}
@@ -49,12 +61,14 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <body>
 <header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s=474#map">在地图上看 →</a></div></header><script src="/eat/nav.js?v=afd805cc"></script>
 <main id="pg" data-id="474">
- <div class="cov" style="background:#d6eedc;color:#1f5b33"><span>越南菜</span><b>会安鸡饭</b></div>
+ <div class="cov sart"><span class="sk">越南菜</span><span class="sv"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle cx="-28" cy="-4" r="120" fill="#FFE800" opacity=".35"/><g style="mix-blend-mode:multiply" transform="rotate(5) scale(.92)"><path d="M-110 -10 H110 Q105 90 0 100 Q-105 90 -110 -10Z" fill="#FF48B0"/><path d="M-90 -10 q20 -40 45 -10 q20 -45 50 -5 q25 -40 55 0" fill="none" stroke="#FFE800" stroke-width="8"/><circle cx="-40" cy="-25" r="22" fill="#F7F3EC"/><circle cx="-40" cy="-25" r="9" fill="#FFE800"/><line x1="20" y1="-140" x2="90" y2="-10" stroke="#141414" stroke-width="7"/><line x1="45" y1="-150" x2="100" y2="-15" stroke="#141414" stroke-width="7"/><path d="M-60 40 h120" stroke="#F7F3EC" stroke-width="5" stroke-dasharray="10 10"/></g></svg></span><b>会安鸡饭</b></div>
  <h1>Tre Viet</h1>
  <div class="rate r3">★★★<span class="o">★★</span></div>
  <div class="m">越南菜 Chatswood 人均约 $22</div>
  <div class="body">Chatswood的越南餐厅，会安鸡饭很好吃，每块鸡肉都带着鸡冻，懂行的广东人会很欣赏。</div>
- <div class="must">推荐：会安鸡饭</div>
+ <aside class="must2"><h4>点这几样</h4><p>会安鸡饭</p></aside>
+ 
+ <figure class="smap"><div id="smap"></div></figure>
  <section class="near"><h2>附近还有</h2><a href="/eat/s/26/"><i style="background:#e9e4dc;color:#3d362c">卤肉</i><div><b>禚家 Cho Express</b><span>台式便当 Chatswood</span></div><em>★★★★★</em></a><a href="/eat/s/76/"><i style="background:#e9e4dc;color:#3d362c">和牛</i><div><b>Kajiken 歌志轩</b><span>拌面 Chatswood</span></div><em>★★★★</em></a><a href="/eat/s/42/"><i style="background:#f8d5de;color:#86213e">蝴蝶</i><div><b>Fabbrica Pasta Bar</b><span>意大利面 Chatswood Chase</span></div><em>★★★★</em></a><a href="/eat/s/299/"><i style="background:#e9e4dc;color:#3d362c">卤肉</i><div><b>胡家客栈 Hu&#x27;s Inn</b><span>台湾菜 Chatswood</span></div><em>★★★★</em></a><a href="/eat/s/91/"><i style="background:#fbd9c9;color:#8a3a1c">炸串</i><div><b>夸父炸串</b><span>炸串 Chatswood</span></div><em>★★★★</em></a></section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">逛店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
@@ -63,8 +77,9 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <div class="toast" id="toast">链接已复制</div>
 <script src="/eat/stats.js?v=1a380365" defer></script>
 <script src="/eat/pat.js?v=570c13db"></script>
-<script>try{EatPat.paint(document.querySelector('#pg .cov'),"Tre Viet","越南菜 会安鸡饭")}catch(e){}</script>
+
 <script src="/eat/photos.js?v=62a92aa8"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var P=[[0, -33.7955, 151.18426, "Tre Viet", 474], [1, -33.79591, 151.18464, "禚家 Cho Express", 26], [2, -33.79576, 151.18582, "Kajiken 歌志轩", 76], [3, -33.79456, 151.18612, "Fabbrica Pasta Bar", 42], [4, -33.79364, 151.18578, "胡家客栈 Hu's Inn", 299], [5, -33.79673, 151.18186, "夸父炸串", 91]];var m=L.map("smap",{scrollWheelZoom:false,zoomControl:false,dragging:!L.Browser.mobile});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Esri"}).addTo(m);var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class='spin"+(p[0]?"":" me")+"'>"+(p[0]||"★")+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);if(p[0])mk.on("click",function(){location.href="/eat/s/"+p[4]+"/"});g.push([p[1],p[2]])});m.fitBounds(g,{padding:[28,28],maxZoom:16})})()</script>
 <script src="/eat/fav.js?v=91698506"></script>
 <script src="/eat/place.js?v=6ef6d489"></script>
 <script src="/eat/reviews.js?v=1af97ed1"></script>

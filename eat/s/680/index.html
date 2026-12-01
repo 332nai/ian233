@@ -32,6 +32,18 @@ h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .m{margin-top:12px;color:var(--sub);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .body{font:400 16.5px/1.95 var(--zh);margin-top:16px}
 .must{font:400 16px/1.9 var(--zh);margin-top:14px}
+.sart{position:relative;height:240px;background:#F7F3EC!important;border-radius:0!important;margin:0 -18px;padding:16px 18px!important;overflow:hidden;display:block!important}
+.sart .sv{position:absolute;right:-10px;top:-8px;width:270px;height:270px}.sart .sv svg{width:100%;height:100%}
+.sart .sk{position:relative;font:700 13px var(--sans);background:#FFE800;padding:3px 9px;opacity:1!important;color:#141414}
+.sart b{position:absolute!important;left:18px;bottom:16px;background:#141414!important;color:#F7F3EC;border-radius:0!important;padding:5px 12px!important;font:700 15px/1.3 var(--zh)!important;box-shadow:5px 5px 0 #FF48B0}
+.sart b:before{content:'招牌 '!important;opacity:.7}
+.body{font:400 17.5px/2 "Noto Serif SC",serif!important}
+.must2{margin:22px 0 0;padding:14px 16px;background:#FFE800}.must2 h4{margin:0 0 4px;font:900 16px "Noto Serif SC",serif}.must2 p{margin:0;font:400 15.5px/1.8 "Noto Serif SC",serif}
+.intp{margin-top:34px;padding-top:12px;border-top:2px solid #141414}.intp h2{font:900 19px var(--zh);margin:0 0 10px}
+.intp a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.intp img{flex:none;width:56px;height:72px;object-fit:cover}
+.intp b{display:block;font:800 15.5px/1.4 "Noto Serif SC",serif}.intp em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.6}
+.smap{margin:30px -18px 0}#smap{height:230px}
+.spin{width:24px;height:24px;border-radius:50%;background:#0078BF;color:#fff;font:700 12px/24px var(--sans);text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}.spin.me{background:#FF48B0;width:30px;height:30px;line-height:30px;font-size:14px}
 .by{margin-top:14px;font-size:13px;color:var(--sub)}
 .near{margin-top:34px}
 .near h2{font:900 19px var(--zh);margin:0 0 10px}
@@ -49,12 +61,14 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <body>
 <header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s=680#map">在地图上看 →</a></div></header><script src="/eat/nav.js?v=afd805cc"></script>
 <main id="pg" data-id="680">
- <div class="cov" style="background:#f8d5de;color:#86213e"><span>意大利菜</span><b>海鲜意面</b></div>
+ <div class="cov sart"><span class="sk">意大利菜</span><span class="sv"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle cx="2" cy="13" r="120" fill="#FF48B0" opacity=".35"/><g style="mix-blend-mode:multiply" transform="rotate(-2) scale(.92)"><path d="M-110 0 Q-40 -70 60 -20 L110 -60 L100 0 L110 60 L60 20 Q-40 70 -110 0Z" fill="#FF48B0"/><circle cx="-60" cy="-10" r="9" fill="#F7F3EC" style="mix-blend-mode:normal"/><path d="M-20 -30 q15 30 0 60 M10 -30 q15 30 0 60" fill="none" stroke="#0078BF" stroke-width="5"/></g></svg></span><b>海鲜意面</b></div>
  <h1>Maranello&#x27;s</h1>
  <div class="rate rN" style="display:none"></div>
  <div class="m">意大利菜 Concord 人均约 $40</div>
  <div class="body">意面和柴火披萨，有儿童菜单，午市晚市都开。</div>
- <div class="must">推荐：海鲜意面、柴火披萨</div>
+ <aside class="must2"><h4>点这几样</h4><p>海鲜意面、柴火披萨</p></aside>
+ <section class="intp"><h2>出现在这些专题里</h2><a href="/eat/t/area-concord/"><img src="/eat/cv/area-concord.svg" alt="" loading="lazy"><span><b>Concord 吃什么</b><em>河边安静的住宅区，藏着一顶帽子的老牌印度菜、开到午夜的韩国酒馆，和一条意大利餐厅扎堆的 Majors Bay Road。</em></span></a></section>
+ <figure class="smap"><div id="smap"></div></figure>
  <section class="near"><h2>附近还有</h2><a href="/eat/s/503/"><i style="background:#d8e8f6;color:#1d4a73">和牛</i><div><b>Manmaruya BBQ</b><span>日式烤肉 Concord</span></div><em>★★★★</em></a><a href="/eat/s/138/"><i style="background:#e5defa;color:#43308a">辣牛</i><div><b>Noodlee</b><span>韩越融合越南粉 North Strathfield</span></div><em>★★★★★</em></a><a href="/eat/s/415/"><i style="background:#e5defa;color:#43308a">炭烤</i><div><b>Sydney Eels BBQ</b><span>韩式烤鳗鱼/鸭肉 Homebush</span></div><em>★★★★★</em></a><a href="/eat/s/444/"><i style="background:#e9e4dc;color:#3d362c">沙茶</i><div><b>Daruma Dumplings Beer House 不倒翁台式熱炒</b><span>台式热炒 Strathfield</span></div><em>★★★★★</em></a><a href="/eat/s/438/"><i style="background:#e9e4dc;color:#3d362c">江西</i><div><b>江西味道 Jiangxi Flavour</b><span>江西菜 Burwood</span></div><em>★★★★</em></a></section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">逛店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
@@ -63,8 +77,9 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <div class="toast" id="toast">链接已复制</div>
 <script src="/eat/stats.js?v=1a380365" defer></script>
 <script src="/eat/pat.js?v=570c13db"></script>
-<script>try{EatPat.paint(document.querySelector('#pg .cov'),"Maranello's","意大利菜 海鲜意面、柴火披萨")}catch(e){}</script>
+
 <script src="/eat/photos.js?v=62a92aa8"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var P=[[0, -33.85622, 151.10309, "Maranello's", 680], [1, -33.85695, 151.10374, "Manmaruya BBQ", 503], [2, -33.86333, 151.08835, "Noodlee", 138], [3, -33.86724, 151.0861, "Sydney Eels BBQ", 415], [4, -33.87267, 151.09382, "Daruma Dumplings Beer House 不倒翁台式熱炒", 444], [5, -33.87503, 151.10313, "江西味道 Jiangxi Flavour", 438]];var m=L.map("smap",{scrollWheelZoom:false,zoomControl:false,dragging:!L.Browser.mobile});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Esri"}).addTo(m);var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class='spin"+(p[0]?"":" me")+"'>"+(p[0]||"★")+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);if(p[0])mk.on("click",function(){location.href="/eat/s/"+p[4]+"/"});g.push([p[1],p[2]])});m.fitBounds(g,{padding:[28,28],maxZoom:16})})()</script>
 <script src="/eat/fav.js?v=91698506"></script>
 <script src="/eat/place.js?v=6ef6d489"></script>
 <script src="/eat/reviews.js?v=1af97ed1"></script>

@@ -32,6 +32,18 @@ h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .m{margin-top:12px;color:var(--sub);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .body{font:400 16.5px/1.95 var(--zh);margin-top:16px}
 .must{font:400 16px/1.9 var(--zh);margin-top:14px}
+.sart{position:relative;height:240px;background:#F7F3EC!important;border-radius:0!important;margin:0 -18px;padding:16px 18px!important;overflow:hidden;display:block!important}
+.sart .sv{position:absolute;right:-10px;top:-8px;width:270px;height:270px}.sart .sv svg{width:100%;height:100%}
+.sart .sk{position:relative;font:700 13px var(--sans);background:#FFE800;padding:3px 9px;opacity:1!important;color:#141414}
+.sart b{position:absolute!important;left:18px;bottom:16px;background:#141414!important;color:#F7F3EC;border-radius:0!important;padding:5px 12px!important;font:700 15px/1.3 var(--zh)!important;box-shadow:5px 5px 0 #FF48B0}
+.sart b:before{content:'招牌 '!important;opacity:.7}
+.body{font:400 17.5px/2 "Noto Serif SC",serif!important}
+.must2{margin:22px 0 0;padding:14px 16px;background:#FFE800}.must2 h4{margin:0 0 4px;font:900 16px "Noto Serif SC",serif}.must2 p{margin:0;font:400 15.5px/1.8 "Noto Serif SC",serif}
+.intp{margin-top:34px;padding-top:12px;border-top:2px solid #141414}.intp h2{font:900 19px var(--zh);margin:0 0 10px}
+.intp a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.intp img{flex:none;width:56px;height:72px;object-fit:cover}
+.intp b{display:block;font:800 15.5px/1.4 "Noto Serif SC",serif}.intp em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.6}
+.smap{margin:30px -18px 0}#smap{height:230px}
+.spin{width:24px;height:24px;border-radius:50%;background:#0078BF;color:#fff;font:700 12px/24px var(--sans);text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}.spin.me{background:#FF48B0;width:30px;height:30px;line-height:30px;font-size:14px}
 .by{margin-top:14px;font-size:13px;color:var(--sub)}
 .near{margin-top:34px}
 .near h2{font:900 19px var(--zh);margin:0 0 10px}
@@ -49,12 +61,14 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <body>
 <header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s=716#map">在地图上看 →</a></div></header><script src="/eat/nav.js?v=afd805cc"></script>
 <main id="pg" data-id="716">
- <div class="cov" style="background:#f7e6a3;color:#6a5410"><span>咖啡/早午餐</span><b>厚松饼</b></div>
+ <div class="cov sart"><span class="sk">咖啡/早午餐</span><span class="sv"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle cx="-12" cy="12" r="120" fill="#FF48B0" opacity=".35"/><g style="mix-blend-mode:multiply" transform="rotate(6) scale(.92)"><path d="M-70 -40 H70 L55 90 Q50 110 30 110 H-30 Q-50 110 -55 90Z" fill="#0078BF"/><path d="M68 -10 Q115 -10 110 30 Q105 65 58 60" fill="none" stroke="#0078BF" stroke-width="14"/><ellipse cx="0" cy="-40" rx="70" ry="16" fill="#FFE800"/><path d="M-10 -40 q20 -6 30 4 q-14 10 -30 -4z" fill="#F7F3EC"/><path d="M-20 -70 q-15 -25 5 -50 M15 -75 q-15 -25 5 -50" fill="none" stroke="#FFE800" stroke-width="6" stroke-linecap="round"/></g></svg></span><b>厚松饼</b></div>
  <h1>Happyfield</h1>
  <div class="rate rN" style="display:none"></div>
  <div class="m">咖啡/早午餐 Haberfield 人均约 $25</div>
  <div class="body">街角的明黄色咖啡馆，门口常常排队，招牌厚松饼淋枫糖浆。</div>
- <div class="must">推荐：厚松饼</div>
+ <aside class="must2"><h4>点这几样</h4><p>厚松饼</p></aside>
+ <section class="intp"><h2>出现在这些专题里</h2><a href="/eat/t/area-ashfield/"><img src="/eat/cv/area-ashfield.svg" alt="" loading="lazy"><span><b>Ashfield 吃什么</b><em>悉尼的「小上海」。小笼包、生煎、葱油拌面，往北走过 Parramatta Road，又是另一个世界：Haberfield 的意大利老街。</em></span></a></section>
+ <figure class="smap"><div id="smap"></div></figure>
  <section class="near"><h2>附近还有</h2><a href="/eat/s/52/"><i style="background:#f8d5de;color:#86213e">Ul</i><div><b>Dino&#x27;s</b><span>意式三明治 Five Dock</span></div><em>★★★★</em></a><a href="/eat/s/145/"><i style="background:#fbd9c9;color:#8a3a1c">辣子</i><div><b>辣妹厨房 Pretty Chef</b><span>贵州菜 Petersham</span></div><em>★★★★★</em></a><a href="/eat/s/485/"><i style="background:#d6eedc;color:#1f5b33">炸鸡</i><div><b>Chilli Basil Thai Noodle Bar</b><span>泰国菜 Burwood</span></div><em>★★★★</em></a><a href="/eat/s/547/"><i style="background:#fbd9c9;color:#8a3a1c">酸菜</i><div><b>渝人码头</b><span>川菜 Burwood</span></div><em>★★★★★</em></a><a href="/eat/s/17/"><i style="background:#fbd9c9;color:#8a3a1c">嫩牛</i><div><b>倔爷火锅</b><span>四川火锅 Burwood</span></div><em>★★★★</em></a></section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">逛店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
@@ -63,8 +77,9 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <div class="toast" id="toast">链接已复制</div>
 <script src="/eat/stats.js?v=1a380365" defer></script>
 <script src="/eat/pat.js?v=570c13db"></script>
-<script>try{EatPat.paint(document.querySelector('#pg .cov'),"Happyfield","咖啡/早午餐 厚松饼")}catch(e){}</script>
+
 <script src="/eat/photos.js?v=62a92aa8"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var P=[[0, -33.88056, 151.13858, "Happyfield", 716], [1, -33.86544, 151.1298, "Dino's", 52], [2, -33.89643, 151.15215, "辣妹厨房 Pretty Chef", 145], [3, -33.87548, 151.10457, "Chilli Basil Thai Noodle Bar", 485], [4, -33.87658, 151.104, "渝人码头", 547], [5, -33.87503, 151.10385, "倔爷火锅", 17]];var m=L.map("smap",{scrollWheelZoom:false,zoomControl:false,dragging:!L.Browser.mobile});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Esri"}).addTo(m);var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class='spin"+(p[0]?"":" me")+"'>"+(p[0]||"★")+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);if(p[0])mk.on("click",function(){location.href="/eat/s/"+p[4]+"/"});g.push([p[1],p[2]])});m.fitBounds(g,{padding:[28,28],maxZoom:16})})()</script>
 <script src="/eat/fav.js?v=91698506"></script>
 <script src="/eat/place.js?v=6ef6d489"></script>
 <script src="/eat/reviews.js?v=1af97ed1"></script>

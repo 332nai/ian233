@@ -32,6 +32,18 @@ h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .m{margin-top:12px;color:var(--sub);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .body{font:400 16.5px/1.95 var(--zh);margin-top:16px}
 .must{font:400 16px/1.9 var(--zh);margin-top:14px}
+.sart{position:relative;height:240px;background:#F7F3EC!important;border-radius:0!important;margin:0 -18px;padding:16px 18px!important;overflow:hidden;display:block!important}
+.sart .sv{position:absolute;right:-10px;top:-8px;width:270px;height:270px}.sart .sv svg{width:100%;height:100%}
+.sart .sk{position:relative;font:700 13px var(--sans);background:#FFE800;padding:3px 9px;opacity:1!important;color:#141414}
+.sart b{position:absolute!important;left:18px;bottom:16px;background:#141414!important;color:#F7F3EC;border-radius:0!important;padding:5px 12px!important;font:700 15px/1.3 var(--zh)!important;box-shadow:5px 5px 0 #FF48B0}
+.sart b:before{content:'招牌 '!important;opacity:.7}
+.body{font:400 17.5px/2 "Noto Serif SC",serif!important}
+.must2{margin:22px 0 0;padding:14px 16px;background:#FFE800}.must2 h4{margin:0 0 4px;font:900 16px "Noto Serif SC",serif}.must2 p{margin:0;font:400 15.5px/1.8 "Noto Serif SC",serif}
+.intp{margin-top:34px;padding-top:12px;border-top:2px solid #141414}.intp h2{font:900 19px var(--zh);margin:0 0 10px}
+.intp a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.intp img{flex:none;width:56px;height:72px;object-fit:cover}
+.intp b{display:block;font:800 15.5px/1.4 "Noto Serif SC",serif}.intp em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.6}
+.smap{margin:30px -18px 0}#smap{height:230px}
+.spin{width:24px;height:24px;border-radius:50%;background:#0078BF;color:#fff;font:700 12px/24px var(--sans);text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}.spin.me{background:#FF48B0;width:30px;height:30px;line-height:30px;font-size:14px}
 .by{margin-top:14px;font-size:13px;color:var(--sub)}
 .near{margin-top:34px}
 .near h2{font:900 19px var(--zh);margin:0 0 10px}
@@ -49,12 +61,14 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <body>
 <header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s=404#map">在地图上看 →</a></div></header><script src="/eat/nav.js?v=afd805cc"></script>
 <main id="pg" data-id="404">
- <div class="cov" style="background:#d8e8f6;color:#1d4a73"><span>日式Omakase</span><b>18道套餐</b></div>
+ <div class="cov sart"><span class="sk">日式Omakase</span><span class="sv"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle cx="15" cy="21" r="120" fill="#FFE800" opacity=".35"/><g style="mix-blend-mode:multiply" transform="rotate(7) scale(.92)"><rect x="-100" y="-10" width="200" height="70" rx="35" fill="#F7F3EC" style="mix-blend-mode:normal"/><rect x="-100" y="-10" width="200" height="70" rx="35" fill="url(#hty)"/><path d="M-110 -10 Q-60 -70 0 -60 Q60 -70 110 -10 Q60 10 0 5 Q-60 10 -110 -10Z" fill="#FFE800"/><g stroke="#F7F3EC" stroke-width="6" opacity=".8"><path d="M-70 -40 q20 15 10 35"/><path d="M-25 -55 q20 15 10 40"/><path d="M20 -55 q20 15 10 40"/><path d="M65 -42 q20 15 10 35"/></g><rect x="-14" y="-62" width="28" height="122" fill="#141414"/></g></svg></span><b>18道套餐</b></div>
  <h1>Jihomakase</h1>
  <div class="rate r5">★★★★★<span class="o"></span></div>
  <div class="m">日式Omakase North Bridge 人均约 $225</div>
  <div class="body">非常良心的日式Omakase，每位190刀，份量很足，很多菜式有巧思。食材不算顶级，但主厨手艺扎实。一共约18道，以为快结束时还会上拉面、四贯寿司和两道甜品，胃口小的人会吃不完。不难订位，加酒水人均约225刀，值得去。</div>
- <div class="must">推荐：18道套餐，含拉面、寿司、甜点</div>
+ <aside class="must2"><h4>点这几样</h4><p>18道套餐，含拉面、寿司、甜点</p></aside>
+ 
+ <figure class="smap"><div id="smap"></div></figure>
  <section class="near"><h2>附近还有</h2><a href="/eat/s/520/"><i style="background:#d8e8f6;color:#1d4a73">炸生</i><div><b>Sho Kaisendon</b><span>海鲜丼/日料 Crows Nest</span></div><em>★★★★★</em></a><a href="/eat/s/434/"><i style="background:#f7e6a3;color:#6a5410">抹茶</i><div><b>Freo</b><span>酸奶冰淇淋/烘焙 St Leonards</span></div><em>★★★★★</em></a><a href="/eat/s/535/"><i style="background:#d8e8f6;color:#1d4a73">辣味</i><div><b>Sumibi Yakiniku（原 Kashiwa 柏）</b><span>日式炭火烤肉 Crows Nest</span></div><em>★★★★★</em></a><a href="/eat/s/30/"><i style="background:#d8e8f6;color:#1d4a73">炸鸡</i><div><b>Ken-Chan Curry</b><span>日式咖喱/二郎系拉面 Neutral Bay</span></div><em>★★★★</em></a><a href="/eat/s/552/"><i style="background:#d8e8f6;color:#1d4a73">Om</i><div><b>Tobikiri Japanese Kitchen</b><span>Omakase/日料 Neutral Bay</span></div><em>★★★★★</em></a></section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">逛店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
@@ -63,8 +77,9 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <div class="toast" id="toast">链接已复制</div>
 <script src="/eat/stats.js?v=1a380365" defer></script>
 <script src="/eat/pat.js?v=570c13db"></script>
-<script>try{EatPat.paint(document.querySelector('#pg .cov'),"Jihomakase","日式Omakase 18道套餐，含拉面、寿司、甜点")}catch(e){}</script>
+
 <script src="/eat/photos.js?v=62a92aa8"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var P=[[0, -33.81106, 151.21147, "Jihomakase", 404], [1, -33.82514, 151.20067, "Sho Kaisendon", 520], [2, -33.82413, 151.19722, "Freo", 434], [3, -33.82801, 151.20208, "Sumibi Yakiniku（原 Kashiwa 柏）", 535], [4, -33.83085, 151.22309, "Ken-Chan Curry", 30], [5, -33.83221, 151.22252, "Tobikiri Japanese Kitchen", 552]];var m=L.map("smap",{scrollWheelZoom:false,zoomControl:false,dragging:!L.Browser.mobile});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Esri"}).addTo(m);var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class='spin"+(p[0]?"":" me")+"'>"+(p[0]||"★")+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);if(p[0])mk.on("click",function(){location.href="/eat/s/"+p[4]+"/"});g.push([p[1],p[2]])});m.fitBounds(g,{padding:[28,28],maxZoom:16})})()</script>
 <script src="/eat/fav.js?v=91698506"></script>
 <script src="/eat/place.js?v=6ef6d489"></script>
 <script src="/eat/reviews.js?v=1af97ed1"></script>

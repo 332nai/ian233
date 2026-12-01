@@ -32,6 +32,18 @@ h1{margin:18px 0 6px;font:900 28px/1.3 var(--zh)}
 .m{margin-top:12px;color:var(--sub);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .body{font:400 16.5px/1.95 var(--zh);margin-top:16px}
 .must{font:400 16px/1.9 var(--zh);margin-top:14px}
+.sart{position:relative;height:240px;background:#F7F3EC!important;border-radius:0!important;margin:0 -18px;padding:16px 18px!important;overflow:hidden;display:block!important}
+.sart .sv{position:absolute;right:-10px;top:-8px;width:270px;height:270px}.sart .sv svg{width:100%;height:100%}
+.sart .sk{position:relative;font:700 13px var(--sans);background:#FFE800;padding:3px 9px;opacity:1!important;color:#141414}
+.sart b{position:absolute!important;left:18px;bottom:16px;background:#141414!important;color:#F7F3EC;border-radius:0!important;padding:5px 12px!important;font:700 15px/1.3 var(--zh)!important;box-shadow:5px 5px 0 #FF48B0}
+.sart b:before{content:'招牌 '!important;opacity:.7}
+.body{font:400 17.5px/2 "Noto Serif SC",serif!important}
+.must2{margin:22px 0 0;padding:14px 16px;background:#FFE800}.must2 h4{margin:0 0 4px;font:900 16px "Noto Serif SC",serif}.must2 p{margin:0;font:400 15.5px/1.8 "Noto Serif SC",serif}
+.intp{margin-top:34px;padding-top:12px;border-top:2px solid #141414}.intp h2{font:900 19px var(--zh);margin:0 0 10px}
+.intp a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.intp img{flex:none;width:56px;height:72px;object-fit:cover}
+.intp b{display:block;font:800 15.5px/1.4 "Noto Serif SC",serif}.intp em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.6}
+.smap{margin:30px -18px 0}#smap{height:230px}
+.spin{width:24px;height:24px;border-radius:50%;background:#0078BF;color:#fff;font:700 12px/24px var(--sans);text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}.spin.me{background:#FF48B0;width:30px;height:30px;line-height:30px;font-size:14px}
 .by{margin-top:14px;font-size:13px;color:var(--sub)}
 .near{margin-top:34px}
 .near h2{font:900 19px var(--zh);margin:0 0 10px}
@@ -49,12 +61,14 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <body>
 <header><div class="hd"><a class="logo" href="/eat/"><i></i>悉尼<b>小报</b></a><a class="mp" href="/eat/app/?s=494#map">在地图上看 →</a></div></header><script src="/eat/nav.js?v=afd805cc"></script>
 <main id="pg" data-id="494">
- <div class="cov" style="background:#f8d5de;color:#86213e"><span>波斯菜</span><b>茄子酸奶酱配脆片</b></div>
+ <div class="cov sart"><span class="sk">波斯菜</span><span class="sv"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle cx="-9" cy="-7" r="120" fill="#0078BF" opacity=".35"/><g style="mix-blend-mode:multiply" transform="rotate(-2) scale(.92)"><circle r="120" fill="#F7F3EC" stroke="#0078BF" stroke-width="6" style="mix-blend-mode:normal"/><circle r="85" fill="none" stroke="#0078BF" stroke-width="3"/><path d="M-160 -80 V80 M-175 -80 V-30 Q-160 -15 -145 -30 V-80" fill="none" stroke="#141414" stroke-width="7"/><path d="M160 -80 Q185 0 160 20 V80" fill="none" stroke="#141414" stroke-width="7"/></g></svg></span><b>茄子酸奶酱配脆片</b></div>
  <h1>Surena Persian Restaurant</h1>
  <div class="rate r4">★★★★<span class="o">★</span></div>
  <div class="m">波斯菜 Carlingford 人均约 $27</div>
  <div class="body">网上两千多条评价、评分4.8的波斯餐厅，异域风情浓厚。茄子酸奶酱配脆饼很好吃；主菜烤鸡翅和炖羊腿香料浓郁，肉质好。餐后的波斯茶配一根糖棒，糖融化一半就拿出来，不然太甜。人均约27刀，很划算。</div>
- <div class="must">推荐：茄子酸奶酱配脆片、烤鸡翅、炖羊腿、波斯茶</div>
+ <aside class="must2"><h4>点这几样</h4><p>茄子酸奶酱配脆片、烤鸡翅、炖羊腿、波斯茶</p></aside>
+ 
+ <figure class="smap"><div id="smap"></div></figure>
  <section class="near"><h2>附近还有</h2><a href="/eat/s/379/"><i style="background:#d8e8f6;color:#1d4a73">红烧</i><div><b>OX LAN LanZhou Beef Noodle</b><span>兰州拉面 Carlingford Court</span></div><em>★★★★</em></a><a href="/eat/s/210/"><i style="background:#e9e4dc;color:#3d362c">砂锅</i><div><b>杨大姐砂锅米线</b><span>砂锅米线 Telopea</span></div><em>★★★★</em></a><a href="/eat/s/61/"><i style="background:#f7e6a3;color:#6a5410">Fi</i><div><b>Afterglow Eatery</b><span>Cafe Epping Park</span></div><em>★★★★</em></a><a href="/eat/s/58/"><i style="background:#e9e4dc;color:#3d362c">长沙</i><div><b>一呷一嗦（已关）</b><span>长沙米粉 Eastwood</span></div><em>★★★★</em></a><a href="/eat/s/255/"><i style="background:#e9e4dc;color:#3d362c">蛋黄</i><div><b>福恩手作中式糕点</b><span>中式糕点 Eastwood</span></div><em>★★★★</em></a></section>
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#list">逛店</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
@@ -63,8 +77,9 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:18px 0 8px}
 <div class="toast" id="toast">链接已复制</div>
 <script src="/eat/stats.js?v=1a380365" defer></script>
 <script src="/eat/pat.js?v=570c13db"></script>
-<script>try{EatPat.paint(document.querySelector('#pg .cov'),"Surena Persian Restaurant","波斯菜 茄子酸奶酱配脆片、烤鸡翅、炖羊腿、波斯茶")}catch(e){}</script>
+
 <script src="/eat/photos.js?v=62a92aa8"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var P=[[0, -33.78323, 151.04689, "Surena Persian Restaurant", 494], [1, -33.77679, 151.05236, "OX LAN LanZhou Beef Noodle", 379], [2, -33.79213, 151.04085, "杨大姐砂锅米线", 210], [3, -33.78263, 151.06965, "Afterglow Eatery", 61], [4, -33.79175, 151.0714, "一呷一嗦（已关）", 58], [5, -33.79547, 151.07653, "福恩手作中式糕点", 255]];var m=L.map("smap",{scrollWheelZoom:false,zoomControl:false,dragging:!L.Browser.mobile});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:17,attribution:"Esri"}).addTo(m);var g=[];P.forEach(function(p){var mk=L.marker([p[1],p[2]],{icon:L.divIcon({className:"",html:"<div class='spin"+(p[0]?"":" me")+"'>"+(p[0]||"★")+"</div>",iconSize:[26,26]})}).addTo(m).bindTooltip(p[3]);if(p[0])mk.on("click",function(){location.href="/eat/s/"+p[4]+"/"});g.push([p[1],p[2]])});m.fitBounds(g,{padding:[28,28],maxZoom:16})})()</script>
 <script src="/eat/fav.js?v=91698506"></script>
 <script src="/eat/place.js?v=6ef6d489"></script>
 <script src="/eat/reviews.js?v=1af97ed1"></script>
