@@ -31,7 +31,7 @@ def jobs():
         bg, fg = TK.get(t['kind'], KIND['吃'][:2])
         yield 't-' + t['slug'], 'topic', {'bg': bg, 'fg': fg, 'seed': '/eat/t/%s/' % t['slug'], 'pat': t['title'], 'kind': t['kind'], 'title': t['title'], 'sub': t['sub']}
     for slug, name, line in [('eat', '吃', '餐厅、小馆、甜品，按菜系找'), ('drink', '喝', '咖啡、精酿、鸡尾酒'), ('play', '玩', '烟花、花季、水果季、老街故事'), ('area', '街区', '一个区一个区地吃过去')]:
-        bg, fg, pat = KIND[{'eat': '吃', 'drink': '喝', 'play': '玩', 'area': '街区'}[slug]]
+        bg, fg, pat = KIND.get({'eat': '吃', 'drink': '喝', 'play': '玩', 'area': '街区'}[slug])
         yield 'c-' + slug, 'topic', {'bg': bg, 'fg': fg, 'seed': slug, 'pat': pat, 'kind': '栏目', 'title': name, 'sub': line}
     yield 'home', 'topic', {'bg': '#fbd9c9', 'fg': '#8a3a1c', 'seed': 'home', 'pat': '面', 'kind': '悉尼吃喝玩乐', 'title': '今天去哪儿', 'sub': '%d 家店　专题　地图　AI 搭子' % len(D)}
 

@@ -177,18 +177,22 @@ pg.querySelector('.shr').onclick=async()=>{{const u=location.href.split('#')[0];
 """
 
 
-KIND = {'排行榜': ('#fbd9c9', '#8a3a1c'), '新店速递': ('#ffd6ec', '#8a1d55'), '应季吃': ('#fff3a8', '#6a5410'), '过节去哪': ('#d8e8f6', '#1d4a73'),
-        '和谁去': ('#f3dccb', '#7a3b1a'), '逛街区': ('#d6eedc', '#1f5b33'), '周末出城': ('#d4ecf0', '#13525e'), '在家吃': ('#efe4d0', '#5e4a24'),
-        '悉尼生活': ('#e4e0f3', '#3b2f73'), '喝一杯': ('#f7e6a3', '#6a5410')}
-KIND_ORDER = ['排行榜', '新店速递', '应季吃', '过节去哪', '和谁去', '逛街区', '周末出城', '在家吃', '悉尼生活', '喝一杯']
-KIND_LINE = {'排行榜': '排名和比价', '新店速递': '最近开了什么', '应季吃': '这个月该吃什么', '过节去哪': '日历上的大日子',
-             '和谁去': '带爸妈、去约会、带孩子、一个人', '逛街区': '一个区一个区地吃过去', '周末出城': '开车一两小时的周末',
-             '在家吃': '买菜、超市和外卖', '悉尼生活': '华人视角的城市知识', '喝一杯': '咖啡、精酿和鸡尾酒'}
-CH_KINDS = {'eat': ['排行榜', '新店速递', '应季吃', '和谁去', '在家吃'], 'drink': ['喝一杯'], 'play': ['过节去哪', '悉尼生活', '周末出城'], 'area': ['逛街区']}
+class _K(dict):
+    def __missing__(self, k):
+        return ('#fbd9c9', '#8a3a1c')
+
+
+KIND = _K({'出门吃': ('#fbd9c9', '#8a3a1c'), '喝一杯': ('#f7e6a3', '#6a5410'), '出门玩': ('#d8e8f6', '#1d4a73'),
+           '逛街区': ('#d6eedc', '#1f5b33'), '在家吃': ('#efe4d0', '#5e4a24'), '悉尼生活': ('#e4e0f3', '#3b2f73')})
+KIND_ORDER = ['出门吃', '喝一杯', '出门玩', '逛街区', '在家吃', '悉尼生活']
+KIND_LINE = {'出门吃': '餐厅、甜品和价格表', '喝一杯': '咖啡、精酿和鸡尾酒', '出门玩': '活动、节日、花季和展览',
+             '逛街区': '一个区一个区地吃过去', '在家吃': '超市、水果和买回家的', '悉尼生活': '历史、华人区和城市知识'}
+TAG_ORDER = ['榜单', '新店', '应季', '过节', '出城', '带爸妈', '去约会', '带孩子', '一个人', '请客户', '过生日', '大聚餐']
+CH_KINDS = {'eat': ['出门吃', '在家吃'], 'drink': ['喝一杯'], 'play': ['出门玩', '悉尼生活'], 'area': ['逛街区']}
 
 
 def in_kind(t, k):
-    return t['kind'] == k or (k == '和谁去' and bool(t.get('tags')))
+    return t['kind'] == k
 FEATURED = ['december-2026', 'five-stars', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
 
 TCSS = CSS + """
@@ -496,8 +500,8 @@ def topics_index(T):
     def card(t, cls='kc', lab=None):
         deck, rd, vt = meta(t)
         lab = lab or t['kind']
-        return ('<a class="%s" href="/eat/t/%s/"><span class="kv"><img src="/eat/cv/%s.svg" alt="" loading="lazy"></span>'
-                '<span class="kk">%s，读完约 %d 分钟</span><b>%s</b><span class="kd">%s</span></a>') % (cls, t['slug'], t['slug'], e(lab), rd, e(t['title']), e(deck))
+        return ('<a class="%s" data-tags="%s" href="/eat/t/%s/"><span class="kv"><img src="/eat/cv/%s.svg" alt="" loading="lazy"></span>'
+                '<span class="kk">%s，读完约 %d 分钟</span><b>%s</b><span class="kd">%s</span></a>') % (cls, e(' '.join(t.get('tags') or [])), t['slug'], t['slug'], e(lab), rd, e(t['title']), e(deck))
     by = {t['slug']: t for t in T}
     hero = by.get(FEATURED[0])
     must = [by[s] for s in FEATURED[1:3] if s in by]
@@ -507,14 +511,21 @@ def topics_index(T):
     for i, k in enumerate(KIND_ORDER):
         ts = [t for t in T if in_kind(t, k)]
         if ts:
-            secs += '<section class="ks" id="k-%d"><div class="ksh"><h2>%s</h2><p>%s</p></div><div class="krow">%s</div></section>' % (i, k, KIND_LINE[k], ''.join(card(t, lab='，'.join(t.get('tags') or []) if k == '和谁去' else None) for t in ts))
+            secs += '<section class="ks" id="k-%d"><div class="ksh"><h2>%s</h2><p>%s</p></div><div class="krow">%s</div></section>' % (i, k, KIND_LINE[k], ''.join(card(t) for t in ts))
+    tags = [g for g in TAG_ORDER if any(g in (t.get('tags') or []) for t in T)]
+    tagrow = '<nav class="tgr">' + ''.join('<button data-t="%s">%s</button>' % (g, g) for g in tags) + '</nav>'
     deck, rd, vt = meta(hero)
     css = """
 .mh{padding:18px 0 4px}.mh h1{margin:0;font:900 56px/1 "Noto Serif SC",serif;letter-spacing:.02em}
 .mh p{margin:10px 0 0;font:400 15px/1.7 "Noto Serif SC",serif;color:var(--sub)}
 .chip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
 .chip a{display:flex;justify-content:center;align-items:center;padding:9px 4px;background:#fff;border:1.5px solid #141414;font:700 14px var(--sans);white-space:nowrap}
-@media(min-width:700px){.chip{grid-template-columns:repeat(5,1fr)}}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
+@media(min-width:700px){.chip{grid-template-columns:repeat(6,1fr)}}
+.tgr{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tgr button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;background:#ece6db;font:600 13px var(--sans);color:#3a3631}
+.tgr button.on{background:#141414;color:#fff}.tgr button:focus-visible{outline:2px solid #0078BF}
+.tgres{margin-top:26px;padding-top:14px;border-top:2px solid #141414}.tgg{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:14px}
+body.tgon .hz,body.tgon .hd2,body.tgon .mu,body.tgon .ks{display:none!important}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
 .hz{display:block;position:relative;margin:18px -18px 0;height:min(74vh,600px);min-height:440px;overflow:hidden;background:#F7F3EC}
 .hz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hz .vt{position:absolute;top:18px;right:14px;margin:0;writing-mode:vertical-rl;font:900 clamp(38px,11vw,60px)/1.08 "Noto Serif SC",serif;letter-spacing:.06em;color:#141414;background:#F7F3EC;padding:14px 10px 16px;box-shadow:6px 6px 0 #FF48B0}
@@ -537,6 +548,8 @@ def topics_index(T):
     return h + f"""<main>
  <div class="mh"><h1>专题</h1></div>
  <nav class="chip">{chips}</nav>
+ {tagrow}
+ <section class="tgres" hidden><div class="ksh"><h2></h2></div><div class="tgg"></div></section>
  <a class="hz" href="/eat/t/{hero['slug']}/"><img src="/eat/cv/{hero['slug']}.svg" alt=""><span class="nw">本期主打</span><h2 class="vt">{'<br>'.join(e(x) for x in vt.split('/'))}</h2></a>
  <a class="hd2" href="/eat/t/{hero['slug']}/" style="display:block"><b>{e(hero['title'])}</b><p>{e(deck)}</p><span>{e(hero['kind'])}，读完约 {rd} 分钟</span></a>
  <section class="mu"><h2>本周必读</h2>{''.join(card(t, 'mc') for t in must)}</section>
@@ -544,6 +557,15 @@ def topics_index(T):
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
 </main>
+<script>(function(){{var R=document.querySelector('.tgres'),G=R.querySelector('.tgg'),H=R.querySelector('h2'),B=document.querySelectorAll('.tgr button');
+var all=[].slice.call(document.querySelectorAll('.ks .kc'));
+function go(t){{B.forEach(function(b){{b.classList.toggle('on',b.dataset.t===t)}});document.body.classList.toggle('tgon',!!t);R.hidden=!t;G.innerHTML='';
+if(!t){{history.replaceState(null,'',location.pathname);return}}H.textContent=t;
+all.filter(function(a){{return (' '+a.dataset.tags+' ').indexOf(' '+t+' ')>=0}}).forEach(function(a){{G.appendChild(a.cloneNode(true))}});
+history.replaceState(null,'','?tag='+encodeURIComponent(t))}}
+B.forEach(function(b){{b.onclick=function(){{go(b.classList.contains('on')?'':b.dataset.t)}}}});
+document.querySelectorAll('.chip a').forEach(function(a){{a.addEventListener('click',function(){{go('')}})}});
+var q=new URLSearchParams(location.search).get('tag');if(q)go(q)}})();</script>
 </body>
 </html>
 """
