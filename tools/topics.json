@@ -6462,5 +6462,1224 @@
    "map_after": 0,
    "layout": "essay"
   }
+ },
+ {
+  "slug": "bondi-cafes",
+  "kind": "喝",
+  "title": "Bondi 6 家专心做咖啡的店",
+  "sub": "不靠网红 brunch，只看咖啡",
+  "intro": "Bondi的咖啡店多半靠brunch和海景撑场面，这次只挑咖啡本身有看头的6家，从北到南排。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "Jacks North Bondi",
+      "sub": "",
+      "text": "Brighton Blvd坡顶的咖啡窗，以前叫Bru。老板Jack Murat在昆士兰北部Mareeba有自己的咖啡园，豆子自己种、自己烘，卖的全是澳洲本土咖啡。座位很少，拿一杯走到草地上坐。",
+      "price": "每天6:30am至2pm"
+     },
+     {
+      "name": "Will & Co",
+      "sub": "",
+      "text": "Bondi本地烘焙商，2013年起家。总部的品鉴吧台可以喝V60单品手冲、续杯的批量滴滤，也可以点几款豆子并排对比的品鉴套餐。龙头里打燕麦奶冷萃，天热还有咖啡gelato奶昔。",
+      "price": "周一周二不开，下午早早收工"
+     },
+     {
+      "name": "Skittle Lane",
+      "sub": "",
+      "text": "Curlewis St上的烘焙商门店，豆子都是自家烘的当季豆。店里另有一个手冲吧台，赶时间就点意式，有空就点filter。货架上卖豆子、冲煮器具和日本陶器。",
+      "price": "周一到周五7am至2pm，周末到3pm"
+     },
+     {
+      "name": "Bennett Street Dairy",
+      "sub": "",
+      "text": "Bondi Rd上像船屋一样的木头小店。咖啡可以像啤酒一样从龙头里打出来，意式用的是Victoria Arduino Black Eagle。",
+      "price": ""
+     },
+     {
+      "name": "The Crabbe Hole",
+      "sub": "",
+      "text": "藏在Bondi Icebergs冬泳俱乐部里，几张小桌正对泳池和大海。普通一杯咖啡默认就是双份浓缩，拼配豆里有澳洲本土种的咖啡，配Brickfields的面包和自家果酱。",
+      "price": ""
+     },
+     {
+      "name": "MyFlowerMan",
+      "sub": "",
+      "text": "Fletcher St的小街里，靠近Tamarama。先是花店，后来开了咖啡窗，晚上变成小酒吧。买一束花，顺手带一杯咖啡。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "bondi-cafes",
+   "vtitle": "Bondi/咖啡",
+   "deck": "邦迪的咖啡店大多靠早午餐和海景撑场面。这 6 家不一样，从北到南，每家都是冲着咖啡本身去的。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  },
+  "src": null
+ },
+ {
+  "slug": "paddington-cafes",
+  "kind": "喝",
+  "title": "Paddington 6 家咖啡店",
+  "sub": "够你逛一个周末",
+  "intro": "Paddington这一片咖啡店很密，这次挑了6家，每家都有自己的看点。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "Adelaide's Kitchen",
+      "sub": "",
+      "text": "Regent St路口一栋白色老房子，今年7月开的。这栋房子做过理发店、服装概念店和钟表店，开咖啡店还是第一次。老板Adelaide Darling原来做平面设计，后来去爱尔兰Ballymaloe厨艺学校学了厨。现在主要卖烘焙：糖皮司康配果酱奶油、橙子蛋糕、巴斯克芝士蛋糕。饮品可以试豆蔻冷奶泡，上面撒了青柠皮。",
+      "price": "周二到周六7am至3pm"
+     },
+     {
+      "name": "Lè Baus",
+      "sub": "",
+      "text": "Victoria St一间旧车库改成的男装店，店名在波斯语里就是\"衣服\"。店里有个定做的咖啡吧，用本地烘焙商Diggy Doos的豆子，还有一面墙的黑胶，可以自己挑来放。主理人Bayan Fanaeyan以前在Oscar Hunt和Tom Ford做定制。",
+      "price": "周三到周六10am至5pm，周日11am至4pm"
+     },
+     {
+      "name": "Sonder",
+      "sub": "",
+      "text": "在Five Ways，一栋排屋改的，里里外外分了好几个区域，墙上是整面的拼贴壁画，后面还藏着个小院子。早餐一直供应到下午5点。",
+      "price": ""
+     },
+     {
+      "name": "Jacob the Angel",
+      "sub": "",
+      "text": "在25hours The Olympia酒店一楼，原店在伦敦，跟The Palomar是同一个团队带来悉尼的。咖啡用Ona的豆子，也有仪式级抹茶。最大的看点是Lune的可颂和kouign amann，Lune自家店以外，能买到的地方不多。店名来自1651年在英国开出第一家咖啡馆的Jacob。",
+      "price": "每天7am至3pm"
+     },
+     {
+      "name": "Ampersand",
+      "sub": "",
+      "text": "Oxford St上的书店咖啡馆，三层楼放了大约三万本二手书。2025年1000 Libraries办的全球投票里，它排在世界最美书店咖啡馆第六名，那次投票超过20万票。可以坐在书架中间吃早午餐，店里的chai是用七种香料自己调的。",
+      "price": ""
+     },
+     {
+      "name": "Mecca Coffee",
+      "sub": "",
+      "text": "在Glenmore Rd的The Intersection。Mecca 2005年创立，在大家还只看拉花的年代，就开始讲豆子的产地和处理法。Paddington这家的吧台是开放的，用一台La Marzocco Leva拉杆咖啡机，做咖啡的每一步都看得到。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "paddington-cafes",
+   "vtitle": "Paddington/咖啡",
+   "deck": "老房子、旧车库、三层楼的二手书店，Paddington 的咖啡店密度很高，这 6 家每家都有自己的看点。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  },
+  "src": null
+ },
+ {
+  "slug": "beachfront-restaurants",
+  "kind": "吃",
+  "title": "一线海景餐厅人均 $46 起",
+  "sub": "能直接看到大海和沙滩的",
+  "intro": "上一篇海港餐厅很多人问，有没有能直接看到大海和沙滩的。这次只选一线海景，开车一小时内都算。算法不变：一个前菜加一个主菜，不算饮料，只有套餐的按套餐算。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "最划算：North Bondi RSL，人均$46",
+      "sub": "",
+      "text": "邦迪海滩北头的退伍军人俱乐部，露台正对整个海湾，和Icebergs看的是同一片海。不是会员也能进，门口登记证件就行。炸鱼薯条$28，下午去坐露台。",
+      "price": ""
+     },
+     {
+      "name": "自驾一日游：Scarborough Hotel，人均$46",
+      "sub": "",
+      "text": "开车一小时到Wollongong北边，悬崖上的大草坪对着太平洋，扫码点餐，带小孩和老人都方便。顺路去Sea Cliff Bridge拍照。",
+      "price": ""
+     },
+     {
+      "name": "约会：Pilu，人均$99",
+      "sub": "",
+      "text": "Freshwater海滩上的一栋白色老房子，真正建在沙滩上，三面是窗。撒丁岛菜，招牌是烤乳猪$75。周末要点三道菜。",
+      "price": ""
+     },
+     {
+      "name": "看鲸鱼：Jonah's，人均$145",
+      "sub": "",
+      "text": "Whale Beach的悬崖顶上，每张桌子都对着太平洋。晚餐三道菜$145，6月到11月去，带上望远镜真能看到鲸鱼。也可以从Rose Bay坐水上飞机过去。",
+      "price": ""
+     },
+     {
+      "name": "最不值：Rick Stein，人均$90",
+      "sub": "",
+      "text": "英国名厨去年底在Coogee开的店，名气最大，但炸鱼薯条$45，比RSL贵一半。餐厅在InterContinental一楼，隔一条马路才是海滩，想看海要坐户外。",
+      "price": ""
+     },
+     {
+      "name": "其他两家一句话",
+      "sub": "",
+      "text": "Bobbys $62，Cronulla海滩边，坐火车就能到，整面落地窗看冲浪。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "Sean's $140，North Bondi开了三十多年的小店，只有45个座位，菜单每天换。"
+   },
+   {
+    "p": "很多店周末和公众假期有附加费。"
+   }
+  ],
+  "feature": {
+   "cover": "beachfront-restaurants",
+   "vtitle": "一线海景/餐厅",
+   "deck": "不是海港，是真正的大海和沙滩。开车一小时以内，人均从 $46 到 $145，最便宜的那家看的就是邦迪。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "rank",
+   "widget": "price"
+  },
+  "src": null
+ },
+ {
+  "slug": "mediterranean-waterfront",
+  "kind": "吃",
+  "title": "在悉尼过一个南法夏天",
+  "sub": "6 家水边的地中海餐厅",
+  "intro": "夏天到了，不用飞欧洲。这6家都在悉尼水边，适合约会、过生日，或者周末吃一顿长午餐。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "St Siandra｜Mosman",
+      "sub": "",
+      "text": "The Spit海滩边的阿马尔菲风餐厅，黄墙、陶土地砖，夏天沙滩上摆满条纹沙滩椅，还能坐船直接到。生蚝半打$36起，小羊肩$48，整只烤鸡$46。周一周二休息。",
+      "price": ""
+     },
+     {
+      "name": "Akti｜Woolloomooloo",
+      "sub": "",
+      "text": "码头上的希腊餐厅，蜜桃粉配一排白色阳伞。招牌是现烤皮塔饼、烤大虾和冒烟的小羊肩，分享套餐$80一位起。",
+      "price": ""
+     },
+     {
+      "name": "Bathers' Pavilion｜Balmoral",
+      "sub": "",
+      "text": "海滩上的白色老建筑，蓝白条纹卡座对着海湾。餐厅两道菜$105、三道菜$125，旁边的外卖亭买份炸鱼薯条坐在沙滩上吃也行。",
+      "price": ""
+     },
+     {
+      "name": "Martinez｜Circular Quay",
+      "sub": "",
+      "text": "名字来自戛纳的Hôtel Martinez，楼顶露台是蓝白花纹卡座，能看到海港大桥。工作日3点到6点happy hour，傍晚上去喝一杯spritz正好。",
+      "price": ""
+     },
+     {
+      "name": "Whalebridge｜Circular Quay",
+      "sub": "",
+      "text": "全露天，对着歌剧院和海港大桥。招牌马赛鱼汤和海鲜塔，剧前两道菜$62。没有室内座位，下雨天要留意。",
+      "price": ""
+     },
+     {
+      "name": "Club Amalfi｜Watsons Bay",
+      "sub": "",
+      "text": "Watsons Bay Hotel顶层平台每月一个周日变成海滩俱乐部，$89一位，含分享套餐、一杯Hugo Spritz和4小时DJ。下一场11月15日，之后是明年1月17日、2月21日、3月14日、4月11日。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "mediterranean-waterfront",
+   "vtitle": "南法/夏天",
+   "deck": "黄墙、条纹沙滩椅、蓝白卡座和一杯冰桃红。不用飞欧洲，这 6 家都在悉尼水边。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  },
+  "src": null
+ },
+ {
+  "slug": "nye-dinner-prices",
+  "kind": "吃",
+  "title": "跨年一顿饭，$6,500 值不值",
+  "sub": "海港边跨年晚餐价格表",
+  "intro": "今年悉尼跨年晚餐的价格陆续出来了。最贵的一位$3,250，两个人一顿$6,500。按各家官网公布的价格，从贵到便宜排一排。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "Bennelong｜$2,250到$3,250",
+      "sub": "",
+      "text": "在歌剧院帆形屋顶下面吃，晚上7点开始。吧台和长桌$2,250，主餐厅$2,750，楼上Dress Circle $3,250，能看到海港大桥。都含小食、四道菜和配酒，楼上是五道菜，香槟到店和零点各一杯。订位要全额付款，12月15日之后取消不退。",
+      "price": ""
+     },
+     {
+      "name": "Altitude｜$1,750到$2,500",
+      "sub": "",
+      "text": "香格里拉酒店36楼，从高处看整个海港。7点半入座，最长坐5小时，八道菜品鉴套餐配酒。$2,500保证靠窗，按5小时算，每小时$500。",
+      "price": ""
+     },
+     {
+      "name": "Aria｜$1,950",
+      "sub": "",
+      "text": "正对歌剧院和海港大桥，晚上8点场。六道菜配六款酒，有芦笋配鱼子酱、西澳黑马龙虾、乳鸽、M9+和牛、芒果香槟甜品、黑松露巧克力。同一家也有便宜的选法：5点早场$350，站立酒会$795。",
+      "price": ""
+     },
+     {
+      "name": "Whalebridge｜$1,200到$1,500",
+      "sub": "",
+      "text": "全露天，对着海港大桥，晚上6点半开始，香槟整晚无限量。有鱼子酱挞、生蚝虎虾拼盘、松露鹅肝肉冻，主菜烤珊瑚鳟和安格斯牛柳。$1,500是水边第一排。",
+      "price": ""
+     },
+     {
+      "name": "Sails｜$1,495",
+      "sub": "",
+      "text": "Lavender Bay水边，就在海港大桥旁边，晚上7点一场。六道菜含酒水，有蛙蟹挞配鱼子酱、珊瑚鳟刺身、干式熟成鸭胸、M9+西冷。",
+      "price": ""
+     },
+     {
+      "name": "几百块也能在海港边过",
+      "sub": "",
+      "text": "Akti $295，分享套餐加一杯香槟，最后有希腊新年蛋糕。Ripples Chowder Bay $335，五道菜含酒水，有龙虾卷和T骨牛排。Riva $395，五道菜，有龙虾意面和罗西尼牛柳。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "贵的那几家，买的主要是看烟花的位置；只想在海边吃顿好的过零点，几百块的也够了。"
+   }
+  ],
+  "feature": {
+   "cover": "nye-dinner-prices",
+   "vtitle": "跨年晚餐/价格表",
+   "deck": "两个人一顿跨年饭最贵 $6,500。贵的到底贵在哪？从歌剧院帆顶下到几百块的码头餐厅，价格一次看清。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "rank",
+   "widget": "price"
+  },
+  "src": null
+ },
+ {
+  "slug": "supermarket-ice-cream",
+  "kind": "吃",
+  "title": "超市雪糕怎么挑",
+  "sub": "营养师推荐的 8 款，最低 45 卡",
+  "intro": "天气热了，下午总想去冰柜拿一支。澳洲营养师Susie Burrell刚整理了一份超市冷冻甜品推荐，我把里面的8款按每支或每份的热量从低到高排好了，数字都对过Coles上的营养标签。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "最低卡：Bulla迷你冻酸奶条，45卡",
+      "sub": "",
+      "text": "酸奶做底，一支36克，糖6.5克，没有人工色素。一盒14支$10。",
+      "price": ""
+     },
+     {
+      "name": "水果最多：Solero迷你，55卡",
+      "sub": "",
+      "text": "22%是真水果，糖只有一茶匙多一点，小小一支不怕吃多。",
+      "price": ""
+     },
+     {
+      "name": "给小孩：Frosty Fruits少糖版，66卡",
+      "sub": "",
+      "text": "比原版少一半糖，用甜菊糖代替，39%是果汁。",
+      "price": ""
+     },
+     {
+      "name": "冻酸奶杯：Twisted迷你，83卡",
+      "sub": "",
+      "text": "一杯120毫升，用勺子吃，有益生菌酸奶，比冰棒更有满足感。",
+      "price": ""
+     },
+     {
+      "name": "巧克力脆皮：Peters Lil' Pops，90卡",
+      "sub": "",
+      "text": "有巧克力脆皮还不到100卡，糖9.3克。",
+      "price": ""
+     },
+     {
+      "name": "真冰淇淋：Bulla经典香草，一勺92卡",
+      "sub": "",
+      "text": "真正的冰淇淋要有至少10%乳脂，超市里不多。这款脂肪和糖都偏低，2升$6.9。",
+      "price": ""
+     },
+     {
+      "name": "高蛋白：Twisted高蛋白冰淇淋，每份102卡",
+      "sub": "",
+      "text": "一份10克蛋白质，零添加糖，一整杯306卡有30克蛋白质。",
+      "price": ""
+     },
+     {
+      "name": "超市自有牌：Coles香草豆冰淇淋，每份153卡",
+      "sub": "",
+      "text": "一份100毫升比较大，按克算糖比Bulla还少，1升$6.5。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "挑的时候记住两点：水果冰棒热量低，但一支最多能有5茶匙糖，看配料表；大支巧克力雪糕一支能到300卡，迷你装最好控制。"
+   }
+  ],
+  "feature": {
+   "cover": "supermarket-ice-cream",
+   "vtitle": "超市/雪糕",
+   "deck": "天热了总想去冰柜拿一支。按营养师的建议挑，从 45 卡的冻酸奶条到真正的香草冰淇淋，8 款按热量排好。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "rank"
+  },
+  "src": null
+ },
+ {
+  "slug": "luxury-hotel-prices",
+  "kind": "玩",
+  "title": "12 家高端酒店同一晚比价",
+  "sub": "周末一晚到底多贵",
+  "intro": "酒店价格天天变，所以我把12家放在同一晚比：2027年2月6日周六，两个人一间，含税。每家拆成三档：最便宜的入门房、看海看景的房间、最便宜的套房。",
+  "body": [
+   {
+    "p": "先说几个数字。12家入门房的中间价是$848一晚。最便宜的入门房是Kimpton Margot，$596。入门房就超过$1000的有3家：Crown Towers $1154、Capella $1355、Park Hyatt $2421。"
+   },
+   {
+    "p": "看歌剧院，两家差了4倍。"
+   },
+   {
+    "p": "Four Seasons的全海港景房$869，窗外一边是海港大桥一边是歌剧院，是这12家里最便宜的看海房。Park Hyatt离歌剧院最近，入门房$2421，看歌剧院的房间$3456。"
+   },
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "看景要多花多少钱",
+      "sub": "",
+      "text": "The Langham海港景$984，比入门房多$67。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "Crown Towers海港大桥景$1222，多$68。"
+   },
+   {
+    "p": "W Sydney达令港景$1018，多$91。"
+   },
+   {
+    "p": "InterContinental Coogee海景$901，多$123。"
+   },
+   {
+    "p": "Sofitel达令港景$951，多$267。"
+   },
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "套房最低多少钱",
+      "sub": "",
+      "text": "Kimpton Margot $805，QT Sydney $830，W Sydney $1063，The Fullerton $1182，The Langham $1219，Crown Towers $1969，Capella $3124。",
+      "price": ""
+     },
+     {
+      "name": "其他几家",
+      "sub": "",
+      "text": "Pullman Quay Grand每间都是公寓，一房$981，两房$1452。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "The Fullerton入门房$700，含行政酒廊的房间$973。"
+   },
+   {
+    "p": "Capella看不到海，入门房$1355。"
+   }
+  ],
+  "feature": {
+   "cover": "luxury-hotel-prices",
+   "vtitle": "酒店/比价",
+   "deck": "同一个周六晚上，两个人一间，12 家高端酒店放在一起比。看歌剧院的房间，两家能差四倍。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "essay"
+  },
+  "src": null
+ },
+ {
+  "slug": "chinese-suburbs",
+  "kind": "玩",
+  "title": "悉尼华人区是怎么形成的",
+  "sub": "车士活、伊士活、好市围的来历",
+  "intro": "在悉尼，问华人住哪，十个里有好几个会说车士活、伊士活、好市围或者宝活。2021年人口普查，这几个区在家说普通话或粤语的居民都占三到四成。它们不是一夜之间变成华人区的，翻了几篇研究，大致是三步。",
+  "body": [
+   {
+    "p": "第一步，种子。1966年，悉尼华人最多的十个区里，已经有今天车士活所在的Willoughby、伊士活所在的Ryde，还有宝活。很多小聚居点跟早年的华人菜园有关：1885年的悉尼名录里，华人菜园就分布在Willoughby、Canterbury、Marrickville一带，伊士活1920年代末也有14个华人菜园。1951年起来读书的东南亚和香港学生，不少留了下来。"
+   },
+   {
+    "p": "第二步，分流。白澳政策取消后，新移民按方言和出身去了不同的地方。香港、马来西亚、新加坡来的粤语专业人士家庭去了上北岸；大陆来的粤语移民和1980年代末留下的中国学生多去了好市围；华北、华东和上海来的普通话留学生多住宝活一带。"
+   },
+   {
+    "p": "第三步，滚雪球。学者发现，华人超市、餐馆、社团通常是人住多了才出现的，不是它们先把人吸引来。伊士活1990年代以前还是白人为主的老区，先开了一两家亚洲小店，后来越开越多。车士活2001年左右已经有50家香港人开的店。再加上两个加速器：好市围火车站周围二十几家补习班，放学后和周六全悉尼的华人家庭都来；这几个区又都长在大火车站旁边，进城方便。"
+   },
+   {
+    "p": "这些区以前是什么样？1951年好市围的Forest Road上是蔬果店和肉铺，1960年代末起先来的是希腊人、意大利人，是个工薪阶层的区；伊士活1960年代也是意大利人和希腊人先到，1947年照片里坐满孩子的Odeon戏院，1976年改成了今天的伊士活购物中心。"
+   },
+   {
+    "p": "还有一个变化：粤语区变成了普通话区。好市围2001年说粤语的18%，说普通话的11%；到2016年普通话已经32%。第二波大陆移民，正好落在第一波香港移民住熟了的地方。"
+   },
+   {
+    "p": "华人区也会搬家。1966年名单里的Waverley，后来就不算华人区了；Rhodes从化工厂变成公寓区，Zetland的华人居民一半以上是学生。研究者说，聚居区本来就是临时的，跟着每一代移民的阶段在变。"
+   }
+  ],
+  "feature": {
+   "cover": "chinese-suburbs",
+   "vtitle": "华人区/来历",
+   "deck": "十个华人里有好几个住在车士活、伊士活、好市围或者宝活。这些区不是一夜之间变成华人区的，大致走了三步。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "essay"
+  },
+  "src": null
+ },
+ {
+  "slug": "suburb-chinese-names",
+  "kind": "玩",
+  "title": "悉尼区名的中文为什么这么怪",
+  "sub": "车士活、宝活、好市围是怎么来的",
+  "intro": "刚来悉尼的时候，看到车士活、宝活、好市围这些名字，用普通话怎么念都对不上英文。其实换成粤语一读，就全对上了。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "wood念成「活」",
+      "sub": "",
+      "text": "车士活Chatswood、伊士活Eastwood、宝活Burwood。粤语里「活」读wut，跟wood几乎一样。香港把好莱坞叫「荷里活」，也是同一个道理。",
+      "price": ""
+     },
+     {
+      "name": "field念成「菲」",
+      "sub": "",
+      "text": "艾士菲Ashfield、史卓菲Strathfield。「卓」粤语读cheuk，比普通话的zhuo更接近strath。",
+      "price": ""
+     },
+     {
+      "name": "ville念成「围」，wick念成「域」",
+      "sub": "",
+      "text": "好市围Hurstville，「围」粤语读wai；兰域Randwick，「域」粤语读wik，跟wick几乎一模一样。用普通话读成「兰yu」，就完全听不出来了。",
+      "price": ""
+     },
+     {
+      "name": "town干脆翻成「镇」",
+      "sub": "",
+      "text": "宾士镇Bankstown、霹雳镇Blacktown，前面音译，后面意译。Bankstown还有一个写法叫「班士厅」。",
+      "price": ""
+     },
+     {
+      "name": "整词音译",
+      "sub": "",
+      "text": "巴拉马打Parramatta、马斯觉Mascot、赖德Ryde。「觉」粤语读gok，正好对上cot。Ryde还有一个更老的译名，只有一个字：孻。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "为什么都是粤语？悉尼最早的华人大多来自广东，很长一段时间里，华人社区以说粤语的人为主，这些译名在店铺招牌和中文报纸上慢慢叫开了。后来说普通话的新移民越来越多，又有了查茨伍德、伯伍德、赫斯特维尔这一套普通话译名，所以今天很多区都有两个中文名字。"
+   }
+  ],
+  "feature": {
+   "cover": "suburb-chinese-names",
+   "vtitle": "区名/为什么怪",
+   "deck": "刚来悉尼的人，看到车士活、宝活这些名字，用普通话怎么念都对不上。答案藏在粤语里。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "essay"
+  },
+  "src": null
+ },
+ {
+  "slug": "house-prices-nov-2026",
+  "kind": "玩",
+  "title": "悉尼房价跌回五年前",
+  "sub": "买房、还贷、租房的人各该做什么",
+  "intro": "Cotality刚发布10月数据：悉尼住宅中位价117.9万澳币，比2月高点低了10.1%，已经比2021年10月还低。高点到现在，中位价少了大约13万。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "为什么跌",
+      "sub": "",
+      "text": "澳储行今年加息5次，现金利率4.85%，2008年以来最高。利率一升，银行能批的钱就少，整个加息周期下来，同样收入能借的钱少了大约11.5%。",
+      "price": ""
+     },
+     {
+      "name": "有房贷的",
+      "sub": "",
+      "text": "平均浮动利率从约5.45%升到约6.7%，按30年本息还款算，每100万贷款每月多还约$806，50万约$403，150万约$1,209。老客户的利率常常比新客户高，拿别家给新客户的报价去问自己的银行，谈不下来就转贷。",
+      "price": ""
+     },
+     {
+      "name": "想买房的",
+      "sub": "",
+      "text": "平均挂牌39天，2020年8月以来最长；平均砍价4.7%，2019年5月以来最大；成交量比去年少三成。房子挂得越久越好谈。但年初拿到的预批额度要重新算，借得到的可能比当时少。独立屋一年跌了10.8%，公寓跌了5.6%。",
+      "price": ""
+     },
+     {
+      "name": "投资者",
+      "sub": "",
+      "text": "2027年7月1日起，2026年5月12日之后买的二手投资房，出租亏损不能再抵工资收入的税，新建房不受影响；资本利得税50%折扣取消，改成按通胀调整成本加30%最低税率。悉尼租金回报率3.5%，投资贷款利率接近7%，大多数投资房每月倒贴，这部分以后能不能抵税，算出来差很多。",
+      "price": ""
+     },
+     {
+      "name": "租房的",
+      "sub": "",
+      "text": "独立屋房租一年涨4.6%，公寓涨3.0%，还在涨。但全国空置率2.3%，2022年1月以来最高；近三个月房租只涨0.9%，2025年1月以来最低。续租时可以试着谈。",
+      "price": ""
+     },
+     {
+      "name": "饭桌上的三个数",
+      "sub": "",
+      "text": "首府城市7个月跌8.1%，40年来最快；悉尼过去一年没有一个区在涨，最好的Wollondilly也跌了1.4%；利率4.85%，18年来最高。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "下一次议息是12月8日。"
+   }
+  ],
+  "feature": {
+   "cover": "house-prices-nov-2026",
+   "vtitle": "悉尼/房价",
+   "deck": "最新数据出来了：悉尼住宅中位价比年初高点跌了一截。买房的、还贷的、租房的，各自该怎么看。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "essay"
+  },
+  "src": null
+ },
+ {
+  "slug": "southwest-metro",
+  "kind": "玩",
+  "title": "坐新地铁一站一站去吃",
+  "sub": "Sydenham 到 Bankstown 沿线 10 站",
+  "intro": "10月30日，Southwest Metro从Sydenham到Bankstown这段正式通车。Marrickville到市中心的Gadigal站只要12分钟，Bankstown到Central 28分钟，高峰4分钟一班。以前要换乘、绕路的几个区，现在坐一趟车就能串起来。",
+  "body": [
+   {
+    "h": "6 家值得专门坐车去的",
+    "items": [
+     {
+      "name": "Pepito's",
+      "sub": "Marrickville站",
+      "text": "出站就在Illawarra Rd，一间旧海鲜店改的秘鲁小酒馆。招牌是盖着炸鱿鱼的leche de tigre，还有炭火烤牛心串anticuchos。酒单主打秘鲁pisco。",
+      "price": ""
+     },
+     {
+      "name": "Dulwich Hill站 Olympic Meats",
+      "sub": "",
+      "text": "在Dudley St，离站不远。整块猪肉串在炭火上慢慢转着烤，厨师拿牛至枝刷油，配牛油炸薯条。周末饭点要排队，早点去。",
+      "price": ""
+     },
+     {
+      "name": "Hurlstone Park站 Frankly Nick's",
+      "sub": "",
+      "text": "两个老板的爸爸都开披萨店，两人17岁就开始拉面团。面团冷发酵48小时，招牌是放mortadella和burrata的Bourdain披萨。",
+      "price": ""
+     },
+     {
+      "name": "Le Dodo Affamer",
+      "sub": "Canterbury站",
+      "text": "Canterbury Rd上的毛里求斯菜，号称悉尼唯一一家传统做法的。推荐法式香料炖鸡salmi、羊肉炒面，还有翻过来才露出饭菜的\"魔法碗\"bol renversé。",
+      "price": ""
+     },
+     {
+      "name": "Haldon Street",
+      "sub": "Lakemba站",
+      "text": "整条街都是中东和南亚馆子。Royal Bait Al Mandi做也门mandi，要辣就点madfoon；隔几家的Afghan Sufra烤肉串配大饼，羊肉咖喱只有周末有。",
+      "price": ""
+     },
+     {
+      "name": "An和Banh Mi Bay Ngo",
+      "sub": "Bankstown站",
+      "text": "An Restaurant的牛肉河粉被Time Out评过悉尼最好的pho。Banh Mi Bay Ngo开了30多年，肉酱和蛋黄酱都是自己做的，最近重开的Opera Bar用的就是他们家的春卷。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "Campsie和Belmore站也有不少好吃的，下次再写。"
+   },
+   {
+    "h": "每一站吃什么",
+    "items": [
+     {
+      "name": "Sydenham至Bankstown",
+      "sub": "先看要点",
+      "text": "10个站：Marrickville、Dulwich Hill、Hurlstone Park、Canterbury、Campsie、Belmore、Lakemba、Wiley Park、Punchbowl、Bankstown；Wiley Park、Dulwich Hill、Hurlstone Park、Punchbowl、Canterbury第一次有电梯；11月1日上午10点至下午1点，Bankstown站和Dulwich Hill站有开通活动。",
+      "price": "10月30日 周五 凌晨4点31分首班",
+      "info": [
+       [
+        "班次",
+        "高峰4分钟一班，白天5分钟，晚上和周末10分钟"
+       ],
+       [
+        "时间",
+        "Bankstown到Central 28分钟，Marrickville到Gadigal 12分钟"
+       ]
+      ]
+     },
+     {
+      "name": "Marrickville",
+      "sub": "第1站",
+      "text": "Marrickville Pork Roll：236A Illawarra Road，悉尼最有名的越南法包之一，大部分$10以内，常要排队；Sit咖啡店：2/387 Illawarra Road，社会企业开的社区咖啡店，招牌是卷蛋饼。",
+      "price": "",
+      "info": []
+     },
+     {
+      "name": "Dulwich Hill",
+      "sub": "第2站",
+      "text": "Fred's Oil and Oregano：黎巴嫩面包店，招牌是百里香披萨；Small Talk：社区咖啡店，自家烤的糕点、佛卡夏和贝果；11月1日这站有开通活动。",
+      "price": "",
+      "info": []
+     },
+     {
+      "name": "Hurlstone Park",
+      "sub": "第3站｜小站",
+      "text": "车站旁的Crinan Street是一条小商业街，还留着老店面；南边就是Cooks River，沿河绿道有自行车道，Ewen Park在河边；希腊裔社区，有草地保龄球俱乐部HP Bowlo和Hurlstone Park Hotel。",
+      "price": "",
+      "info": []
+     },
+     {
+      "name": "Canterbury",
+      "sub": "第4站｜小站",
+      "text": "车站修复了老的砖砌烟囱，这次第一次装电梯；Pazar Food Collective：325 Canterbury Road，土耳其、中东和墨西哥菜，分享着吃，晚餐营业。",
+      "price": "",
+      "info": []
+     },
+     {
+      "name": "Belmore",
+      "sub": "第6站｜小站",
+      "text": "Burwood Road上一排1920年代的装饰艺术风格老店面；Belmore Sports Ground：Bulldogs橄榄球队的主场；Five Star Coffee and Nut Roaster：现烤坚果、橄榄、椰枣和玫瑰水，咖啡是自家拼配。",
+      "price": "",
+      "info": []
+     },
+     {
+      "name": "Wiley Park",
+      "sub": "第8站｜小站",
+      "text": "站名来自旁边的公园：1906年由J.V. Wiley捐给居民，有池塘和露天剧场；King Georges Road往南有一座越南高台教寺庙；车站外有一小排商店。",
+      "price": "",
+      "info": []
+     },
+     {
+      "name": "Punchbowl",
+      "sub": "第9站",
+      "text": "Al Yasmin：222 The Boulevarde，就在车站对面，早8点至晚9点45；一坐下先送面包、腌菜和蘸酱；柠檬蒜香鸡$26，素食拼盘$30够两人，卷饼约$10。",
+      "price": "",
+      "info": []
+     },
+     {
+      "name": "Campsie、Lakemba、Bankstown",
+      "sub": "大站简单说",
+      "text": "Campsie（第5站）：Beamish Street：中餐、韩国烤肉、马来菜都多，Albee's Kitchen的叻沙是老字号；新车站外有露天广场；Lakemba（第7站）：Haldon Street：黎巴嫩菜Jasmins、甜点店King of Sweets、Al Fayhaa的manoush饼；清真寺可以预约参观；Bankstown（终点站）：车站周边：越南菜集中的地方，法包和河粉选择多；11月1日有开通活动。",
+      "price": "",
+      "info": []
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "southwest-metro",
+   "vtitle": "新地铁/一站一站吃",
+   "deck": "Southwest Metro 通车了。从 Marrickville 的越南法棍到 Lakemba 的也门手抓饭，沿线 10 站，每站都有值得下车的理由。",
+   "date": "2026 年 12 月 1 日",
+   "read": 4,
+   "layout": "guide"
+  },
+  "src": null
+ },
+ {
+  "slug": "common-supply",
+  "kind": "吃",
+  "title": "悉尼版 Erewhon 凭什么天天排队",
+  "sub": "Bondi 的 Common Supply",
+  "intro": "开在 Bondi Beach 的健康超市兼餐厅，开业周末就排到街角。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "开业就排到街角",
+      "sub": "",
+      "text": "2025年10月在Bondi Beach的Campbell Parade开业，开业周末刚下普拉提课的本地人排满了整条街。很多人第一次来，就是想看看大家口中的悉尼版Erewhon长什么样。",
+      "price": ""
+     },
+     {
+      "name": "悉尼版Erewhon",
+      "sub": "",
+      "text": "Erewhon是洛杉矶最出名的高端健康超市，明星同款冰沙一杯卖到20多美元。Common Supply把咖啡吧、冰沙吧、热食和有机杂货放进一家店，一整面墙的冷压果汁很有既视感。",
+      "price": ""
+     },
+     {
+      "name": "不用籽油的蛋白餐盘",
+      "sub": "",
+      "text": "厨房完全不用籽油，只用橄榄油和牛油果油，正好踩中现在最火的健康话题。餐盘自己搭，草饲牛排、野生三文鱼配紫色味噌薯泥，一份大约25到30刀。",
+      "price": ""
+     },
+     {
+      "name": "16刀一杯的冰沙",
+      "sub": "",
+      "text": "招牌Choccy Supply是榛子酱、可可、香蕉加灵芝，一杯16刀。枫糖海盐拿铁、蘑菇可可、加胶原蛋白的拿铁，拿在手上就是Bondi的标配。",
+      "price": ""
+     },
+     {
+      "name": "像精品店一样的店",
+      "sub": "",
+      "text": "不锈钢台面配落地窗，点单全靠iPad自助，拿了就走。背后是开过Pocket和Makaveli的Bondi本地团队，很懂这里的人要什么。",
+      "price": ""
+     },
+     {
+      "name": "一年开了三家",
+      "sub": "",
+      "text": "2026年5月在CBD的Clarence Street开了第二家，7月去伦敦办快闪，9月在黄金海岸Nobby Beach开了昆州第一家。黄金海岸更大的旗舰店也已经在计划中。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "common-supply",
+   "vtitle": "悉尼版/Erewhon",
+   "deck": "16 块一杯的冰沙、不用籽油的蛋白餐盘、一整面墙的冷压果汁。这家 Bondi 的健康超市为什么天天排队。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  },
+  "src": null
+ },
+ {
+  "slug": "coffee-picks",
+  "kind": "喝",
+  "title": "8 家值得专门去的咖啡店",
+  "sub": "加蜂蜜的、放黑胶的、有东京味的",
+  "intro": "这 8 家不一定在你家附近，但都值得专门跑一趟：有的咖啡加蜂蜜，有的放黑胶唱片，有的像东京小巷里的喫茶店。",
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "Beta Coffee",
+      "sub": "加蜂蜜的咖啡，悉尼这家太会了",
+      "text": "Surry Hills的小咖啡吧，主理人是获奖咖啡师Chris Maybury，豆子在店里自己烘。招牌Cafe con Miel加了野生蜂蜜和肉桂，手冲单像酒单一样按时价排。",
+      "price": ""
+     },
+     {
+      "name": "Jinius",
+      "sub": "悉尼大桥下的面包店，葡挞加了味噌焦糖",
+      "text": "韩国面点师Yeongjin Park开的面包店兼咖啡馆，他之前是Tenacious Bakehouse的联合创始人，那款味噌焦糖葡挞就是他做的。招牌葡挞回来了，还有牛奶芝士甜甜圈、巧克力杏仁糖可颂和用韩国酒曲发酵的酸种面包。离海港大桥300米，Shop 8, 16 Hickson Road, Dawes Point，周三到周日开。",
+      "price": ""
+     },
+     {
+      "name": "Mecca Coffee Foley Street",
+      "sub": "悉尼这家冰咖啡，绝了！",
+      "text": "Mecca在Darlinghurst的旗舰店，吧台用西澳Pilbara一整块红色白云石切出来，天花板圆灯会变色。有拼配豆、生产者系列单品和香料冷萃，每天7点到4点。",
+      "price": ""
+     },
+     {
+      "name": "Phono Stage",
+      "sub": "悉尼Balmain，放黑胶的喫茶店",
+      "text": "店主Kevin Tu在悉尼做了15年咖啡，这是他自己开的第一家店，照着日本喫茶店的感觉来做。咖啡豆用Mecca，每周换一款滤泡豆。招牌是自制柚子蜂蜜抹茶。隔壁Penny Fours的可颂。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "13 Beattie Street, Balmain"
+       ],
+       [
+        "营业",
+        "每天早6点至下午3点"
+       ]
+      ]
+     },
+     {
+      "name": "Primary Coffee",
+      "sub": "悉尼这家咖啡店，后面就是烘豆房",
+      "text": "2017年在Potts Point开出第一家，这里是第二家。吧台在前，烘豆房在后，每周在店里烘豆。当季单品豆既做意式也做手冲。38 Chapel Street，每天下午3点关门。",
+      "price": ""
+     },
+     {
+      "name": "Sample Coffee Marrickville",
+      "sub": "车站旁这杯黑咖啡，值得错过一班车",
+      "text": "离Sydenham站50米的迷你咖啡吧，原来是一家泳衣厂的门面。单品豆用Modbar做意式和手冲，还有批量滴滤和冷萃，烘豆厂之后也会搬过来。",
+      "price": ""
+     },
+     {
+      "name": "Kiddo Coffee",
+      "sub": "悉尼Surry Hills新开的，王家卫风咖啡店",
+      "text": "泰国店主Zen以前在Bondi开过同名咖啡店，关店两年后，自己一个人用有限的预算开了这家。咖啡豆来自Summer Hill的Headlands。Momokawa是浓缩加植物奶油，撒玄米茶。Mary Street上的淡黄色店面。菠萝包、斑斓包，配一杯奶油咖啡。Cool kids never sleep。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "84-86 Mary Street, Surry Hills"
+       ],
+       [
+        "营业",
+        "周一至周五早7点至下午3点；周末早7点半至下午3点"
+       ]
+      ]
+     },
+     {
+      "name": "Overflow Room",
+      "sub": "Surry Hills，Algorithm 的新店",
+      "text": "Surry Hills有条小巷叫Marys Place，Algorithm刚在这里开了第三家店Overflow Room。老板Angelina说，走进这条巷子，有种被带到日本的感觉。 巷子一头连着Bourke St，另一头通往South Dowling St。店面只有几米宽，一大半空间给了开放式吧台，木头墙面加圆角，整个色调很暖。位子不多，不少人直接坐在门口的塑料箱上，或者靠着墙边坐在路沿上喝。 招牌还是Rhythm。冷萃咖啡上面盖一层很厚的奶油，奶油里有橙皮和香草的味道。豆子是Algorithm和悉尼烘焙商Headlands Coffee一起做的拼配，口感接近蒙布朗。 新菜单里有一杯黑芝麻奶油，上面放一块曲奇。还有",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "1 Marys Place, Surry Hills"
+       ],
+       [
+        "营业",
+        "每天 7am 至 2:30pm"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "coffee-picks",
+   "vtitle": "值得专门去的/咖啡店",
+   "deck": "加蜂蜜的咖啡、味噌焦糖葡挞、黑胶喫茶店、王家卫风的小店。8 家各有一个让你专门去的理由。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  },
+  "src": null
+ },
+ {
+  "slug": "new-openings",
+  "kind": "吃",
+  "title": "最近值得去的新店",
+  "sub": "日秘料理、教堂餐厅、鸡蛋仔专门店",
+  "intro": "这一年悉尼开了不少新店。这里挑的都是去过、写过的：有开在百年教堂里的餐厅，有 MasterChef 选手的第一家店，也有 Ho Jiak 的平价版。",
+  "body": [
+   {
+    "h": "吃饭",
+    "items": [
+     {
+      "name": "Amé",
+      "sub": "悉尼少见的日本秘鲁菜，Oxford Street新开",
+      "text": "Aalia、Nour、Ito背后的Esca集团新开的日秘料理，行政主厨Erik Ortolani专门去秘鲁做过调研。两种套餐：每人$89和$129。楼下是同一团队的酒吧Loa。Oxford Street和Foley Street的转角。红、橙、芥末黄、蓝色的纱帘从高处垂下。秘鲁鸭肉饭，铸铁锅上桌，底下有锅巴。鸡尾酒有咖喱菠萝Daiquiri、草莓奶潘趣。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "90 Oxford Street, Darlinghurst"
+       ],
+       [
+        "营业",
+        "每天晚5点半至9点；周三至周日另有午餐"
+       ]
+      ]
+     },
+     {
+      "name": "Aambra",
+      "sub": "悉尼这家餐厅，开在百年教堂里",
+      "text": "Rose Bay一座1904年奠基的教堂，2008年做完最后一次礼拜，空置多年后改成了黎凡特餐厅。原来的彩色玻璃窗都还在，穹顶有10米高。用澳洲本地海鲜做中东菜：整条蓝石斑做的烤鱼masgouf、Moreton Bay bug酥饼、干式熟成烤鸭。518A Old South Head Road，周一休息。",
+      "price": ""
+     },
+     {
+      "name": "Calamansi",
+      "sub": "悉尼MasterChef选手，开了第一家自己的店",
+      "text": "MasterChef选手Sarah Tiong第一家完全属于自己的餐厅，菜单受已故母亲的家常菜影响。招牌是娘惹咖喱鸡$36，几乎每桌都点。叉烧五花肉串$19、新加坡辣椒蟹可乐饼$24也受欢迎。Military Road上的小店。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "Shop 7/307 Military Road, Cremorne"
+       ],
+       [
+        "营业",
+        "周二至周六晚5点至10点"
+       ]
+      ]
+     },
+     {
+      "name": "Ho Liao",
+      "sub": "Ho Jiak开了平价版，就在Wynyard站对面",
+      "text": "Ho Jiak主厨Junda Khoo把各家店最受欢迎的菜挑出来，做成一份精选集。还有叻沙汤鸡肉鲜虾饺子和娘惹酸辣鱼。啤酒是朝日、札幌、虎牌这些亚洲啤酒。Carrington Street上的新店。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "2/50 Carrington Street，Wynyard站对面"
+       ],
+       [
+        "营业",
+        "周一至周六上午11点至晚11点，周日至晚10点"
+       ],
+       [
+        "price",
+        "不少菜在$20以内，螃蟹按时价"
+       ]
+      ]
+     },
+     {
+      "name": "Pig Mary",
+      "sub": "悉尼名店Ester隔壁，开了一家12座小酒吧",
+      "text": "Ester主厨Mat Lindsay开的小酒吧，主厨Pete Campbell之前在Poly。店名来自19世纪Chippendale的居民Mary O'Shea，她常去Ultimo的屠宰场捡下水喂猪，所以菜单以猪肉为主。Meagher Street街角的老房子。Gilda配土豆面包，$8一个。葡式猪排包Bifana，$24。一共12个座位，门外巷子里也有几个。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "42 Meagher Street, Chippendale"
+       ],
+       [
+        "营业",
+        "周一、周四、周五晚5点至10点；周六中午至晚10点（下午4点至5点休息）；周日中午至下午4点"
+       ]
+      ]
+     },
+     {
+      "name": "Razzie's",
+      "sub": "悉尼CBD新开的汉堡店，4款汉堡都在$16以内",
+      "text": "Ryan Song从洛杉矶搬来悉尼，吃不到想念的LA辣肉酱，就辞掉程序员工作自己做，和兄弟Eugene一起开店。汉堡$14.9至$15.9，薯条$5.5，洋葱圈$8，加一块肉饼$4。辣肉酱热狗即将推出。Kent Street上的小店面。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "Shop 1/355 Kent Street, Sydney"
+       ],
+       [
+        "营业",
+        "周三至周六上午11点至晚10点"
+       ]
+      ]
+     },
+     {
+      "name": "Rick Stein at Coogee Beach",
+      "sub": "英国名厨Rick Stein，在悉尼海边开了餐厅",
+      "text": "英国名厨Rick Stein和太太Sarah在悉尼的第一家餐厅，开在InterContinental酒店一楼，对着Coogee海滩。招牌是牛油炸鱼薯条、新加坡辣椒蟹和热海鲜拼盘。户外露台不用预订，直接去就行。242 Arden Street, Coogee。",
+      "price": ""
+     },
+     {
+      "name": "Stanley",
+      "sub": "这只烤鸭要做五天，直接拿两帽",
+      "text": "Manly码头上的粤菜馆，主厨Louis Tikaram，Brisbane名店的悉尼分店。招牌是柴火烤炉烤的北京烤鸭，还有活海鲜、点心拼盘和蟹肉炒饭。",
+      "price": ""
+     },
+     {
+      "name": "Kyu by Kyue",
+      "sub": "悉尼这家炸猪排饭，卷心菜免费续",
+      "text": "Willoughby那家Kyue Japanese的团队在Darlinghurst开的新店，主打大阪风格的炸物。黑豚炸猪排定食$32，200克猪排，配米饭和卷心菜沙拉，自己磨芝麻调酱。还有和牛炸牛排、9串大阪串炸和牛肉乌冬。303a Liverpool Street, Darlinghurst，周一休息。",
+      "price": ""
+     },
+     {
+      "name": "Eggette",
+      "sub": "Chinatown开了一家，鸡蛋仔专门店",
+      "text": "港式茶餐厅The Peak的戴家开的鸡蛋仔专门店，两兄弟打理。朱古力粒和红豆最受欢迎，还有阿华田、美禄、好立克、芝士、抹茶口味，也卖鸳鸯。George Street上的小店面。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "George Street 683至689号，Citymark Building地面层"
+       ],
+       [
+        "营业",
+        "每天上午11点半至晚8点半"
+       ]
+      ]
+     },
+     {
+      "name": "Tashkent",
+      "sub": "悉尼少见的乌兹别克餐厅，手抓饭、烤包子、拉面",
+      "text": "Dilly和丈夫Farrukh开的乌兹别克餐厅，厨房中间是一座馕坑。烤包子的面团要提前三天准备，当天卖完就没有了。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "Shop 39/23 Norton Street, Leichhardt"
+       ],
+       [
+        "营业",
+        "周二至周四下午4点半至9点；周五至周日中午至晚9点"
+       ]
+      ]
+     },
+     {
+      "name": "Jules",
+      "sub": "Time Out五星，北岸这家小馆杀疯了",
+      "text": "Lane Cove Birdwood Lane上的小餐厅，夫妻俩开的，澳洲食材加亚洲风味。招牌是龙虾汤泡蟹肉虾饺、土豆饼配味噌卡仕达和鳟鱼籽、XO酱大虾和巴斯克芝士蛋糕。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "两家亚洲新店",
+    "items": [
+     {
+      "name": "Ho Liao",
+      "sub": "",
+      "text": "悉尼马来西亚菜名店 Ho Jiak 的平价啤酒馆，不少菜在$20以内。招牌：叻沙汤鸡肉鲜虾饺子、炭烤瓦煲饭、烧鸭、娘惹酸辣鱼。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "2/50 Carrington Street，Wynyard 站对面"
+       ],
+       [
+        "营业",
+        "周一至周六上午11点至晚11点，周日至晚10点"
+       ],
+       [
+        "team",
+        "Ho Jiak 主厨 Junda Khoo"
+       ]
+      ]
+     },
+     {
+      "name": "Eggette",
+      "sub": "",
+      "text": "Chinatown 新开的鸡蛋仔专门店。朱古力粒和红豆最受欢迎，还有阿华田、美禄、好立克、芝士、抹茶口味，也卖鸳鸯。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "George Street 683至689号，Citymark Building 地面层"
+       ],
+       [
+        "营业",
+        "每天上午11点半至晚8点半"
+       ],
+       [
+        "team",
+        "The Peak Hong Kong Cafe 戴家两兄弟"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "CBD 午餐",
+    "items": [
+     {
+      "name": "Razzie's",
+      "sub": "",
+      "text": "灵感来自洛杉矶 In-N-Out 的 smash burger。招牌：辣肉酱汉堡、芝士辣酱薯条、洋葱圈，辣肉酱热狗即将推出。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "Shop 1/355 Kent Street"
+       ],
+       [
+        "营业",
+        "周三至周六上午11点至晚10点"
+       ],
+       [
+        "team",
+        "Song 家兄弟，从快闪店转为固定店"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "约会去处",
+    "items": [
+     {
+      "name": "Pig Mary",
+      "sub": "",
+      "text": "名餐厅 Ester 主厨开的小酒吧，只有12个座位。不接受预订。可以点葡萄牙猪排包、韭葱配血肠、Ester 的切达芝士派。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "42 Meagher Street, Chippendale"
+       ],
+       [
+        "营业",
+        "周一、周四、周五晚5点至10点；周六中午至晚10点；周日中午至下午4点"
+       ],
+       [
+        "team",
+        "Ester 主厨 Mat Lindsay"
+       ]
+      ]
+     },
+     {
+      "name": "Fitzroy Dining Room",
+      "sub": "",
+      "text": "老酒吧 The Old Fitz 楼上的餐厅，换了新主厨。虾仁酿西葫芦花、乡村猪肉冻、生蓝鳍金枪鱼，甜品是英式 trifle。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "129 Dowling Street（The Old Fitz 楼上）"
+       ],
+       [
+        "营业",
+        "周三至周五晚5点至10点；周六中午至晚10点；周日中午至晚9点"
+       ],
+       [
+        "team",
+        "主厨 Ben Richards，曾在 Ester、Ante"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "喝一杯",
+    "items": [
+     {
+      "name": "Bob Hawke Beer & Leisure",
+      "sub": "前总理开的啤酒厂，里面藏着中餐馆！",
+      "text": "Marrickville的80年代澳洲复古风啤酒厂，纪念前总理Bob Hawke。中餐小馆Lucky Prawn有虾多士和炸Viennetta冰淇淋，台球室兼小型纪念馆。",
+      "price": ""
+     },
+     {
+      "name": "The Grifter Brewing Co",
+      "sub": "青瓜味啤酒，真的绝了！",
+      "text": "Marrickville旧干洗厂改的大仓库酒馆，有台球桌。招牌Pale Ale和西瓜皮尔森Serpent's Kiss，还有青瓜味的C-Boogie，现在也有披萨。",
+      "price": ""
+     },
+     {
+      "name": "Heaps Normal Health Club",
+      "sub": "不喝酒也能蹦迪，这家酒吧太会玩了",
+      "text": "无酒精啤酒品牌Heaps Normal在Marrickville开的仓库酒吧和舞厅。有号称南半球第二大的迪斯科球、舞池和现场音乐，酒吧也有普通啤酒和葡萄酒。",
+      "price": ""
+     },
+     {
+      "name": "The Observer Hotel",
+      "sub": "悉尼百年老酒馆，重新开门了",
+      "text": "The Rocks的老酒馆，现在的楼1909年建成，是州级文物建筑，翻修了三年半，9月底重新开门。英国手压泵打的桶装艾尔啤酒，楼上有斯诺克、飞镖和国际象棋，每天都有烤肉，周日有四种。69 George Street, The Rocks。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "new-openings",
+   "vtitle": "最近的/新店",
+   "deck": "开在百年教堂里的餐厅、日本秘鲁菜、Ho Jiak 的平价版、唐人街的鸡蛋仔专门店。最近值得专门去的新店都在这里。",
+   "date": "2026 年 12 月 1 日",
+   "read": 5,
+   "layout": "list"
+  },
+  "src": null
  }
 ]

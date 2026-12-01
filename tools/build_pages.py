@@ -409,7 +409,7 @@ def feature_page(t, names, others):
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
 </main>
-<script src="/eat/feat.js?v=2"></script>
+<script src="/eat/feat.js?v=3"></script>
 </body>
 </html>
 """
