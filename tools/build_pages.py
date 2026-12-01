@@ -179,7 +179,7 @@ pg.querySelector('.shr').onclick=async()=>{{const u=location.href.split('#')[0];
 
 KIND = {'吃': ('#fbd9c9', '#8a3a1c'), '喝': ('#f7e6a3', '#6a5410'), '玩': ('#d8e8f6', '#1d4a73'), '街区': ('#d6eedc', '#1f5b33')}
 KIND_ORDER = ['吃', '喝', '玩', '街区']
-FEATURED = ['december-2026', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
+FEATURED = ['december-2026', 'five-stars', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
 
 TCSS = CSS + """
 .th{border-radius:22px;padding:22px 20px 20px}.th .k{font-size:12.5px;font-weight:700;letter-spacing:.08em}
