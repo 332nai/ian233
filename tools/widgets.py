@@ -252,8 +252,34 @@ document.getElementById('sm').style.left=(k*100)+'%%';document.getElementById('s
              '<div style="display:flex;justify-content:space-between;font-size:12px;color:#cfc9bf"><span>%d 月 %d 日</span><span>%d 月 %d 日</span></div><p class="big" id="st" style="font-size:20px;margin-top:10px"></p>') % (a[0] + 1, a[1], b[0] + 1, b[1])
     return box('现在是不是季节？', '黄线是今天。', inner) + js
 
+# ---------------------------------------------------------------- airport
+def airport(t):
+    inner = ('<div class="ap"><div class="apq"><span>几个人</span><div class="aps" id="apn">' + ''.join('<button data-v="%d"%s>%d</button>' % (i, ' class="on"' if i == 1 else '', i) for i in range(1, 7)) + '</div></div>'
+             '<div class="apq"><span>行李</span><div class="aps" id="apl"><button data-v="0" class="on">轻装</button><button data-v="1">大箱子</button></div></div>'
+             '<div class="apq"><span>最在意</span><div class="aps" id="apg"><button data-v="c" class="on">省钱</button><button data-v="t">省时间</button></div></div>'
+             '<ol id="apo"></ol></div>')
+    css = """<style>.ap .apq{display:flex;align-items:center;gap:10px;margin:8px 0}.ap .apq>span{flex:none;width:52px;font:600 13px var(--sans);color:#bdb6aa}
+.ap .aps{display:flex;flex-wrap:wrap;gap:6px}.ap .aps button{all:unset;cursor:pointer;min-width:30px;text-align:center;padding:5px 10px;background:transparent;color:#fff;border:1.5px solid #fff;font:700 13.5px var(--sans)}
+.ap .aps button.on{background:#FFE800;color:#141414;border-color:#FFE800}.ap ol{list-style:none;margin:14px 0 0;padding:0}
+.ap li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid #444}.ap li b{font:800 15.5px 'Noto Serif SC',serif}
+.ap li em{font-style:normal;font:800 16px var(--sans);text-align:right}.ap li small{grid-column:1/-1;color:#bdb6aa;font-size:12.5px}
+.ap li.best{background:#FFE800;margin:0 -10px;padding:10px;border-top-color:#FFE800}.ap li.best b,.ap li.best em,.ap li.best small{color:#141414}.ap li.no{opacity:.4}</style>"""
+    js = """<script>(function(){var O=[
+{n:'420 路巴士到 Mascot，再坐火车',pp:8,car:0,t:40,lug:0,d:'约 35 到 45 分钟，没有站台费'},
+{n:'从 Wolli Creek 走路，再坐火车',pp:4.5,car:0,t:45,lug:0,walk:1,d:'走 20 多分钟，只适合轻装'},
+{n:'机场火车直达',pp:23,car:0,t:18,lug:1,d:'约 13 到 20 分钟，含 $18.61 站台费'},
+{n:'出租车定价',pp:0,car:60,maxi:80,t:28,lug:1,d:'进 CBD 固定 $60，五人以上叫大车 $80'},
+{n:'Uber 或 DiDi',pp:0,car:50,maxi:80,t:28,lug:1,d:'一般 $40 到 $60，下雨和高峰会涨价'}];
+var st={n:1,l:0,g:'c'};function sel(id,k,num){var b=document.querySelectorAll('#'+id+' button');[].forEach.call(b,function(x){x.onclick=function(){[].forEach.call(b,function(y){y.classList.remove('on')});x.classList.add('on');st[k]=num?+x.dataset.v:x.dataset.v;draw()}})}
+function cost(o){if(o.car)return st.n>4?o.maxi:o.car;return o.pp*st.n}
+function draw(){var L=O.map(function(o){var ok=!(st.l&&o.walk);var c=cost(o);var score=st.g=='c'?c+(ok?0:9999)+(st.l&&!o.lug?25*st.n:0):o.t+(ok?0:9999)+c/1000;return {o:o,c:c,ok:ok,s:score}}).sort(function(a,b){return a.s-b.s});
+document.getElementById('apo').innerHTML=L.map(function(x,i){return '<li class="'+(i==0&&x.ok?'best':'')+(x.ok?'':' no')+'"><b>'+x.o.n+'</b><em>$'+Math.round(x.c)+'</em><small>'+(x.ok?x.o.d:'带大箱子不建议')+(st.n>1&&x.o.pp?'，'+st.n+' 人合计':'')+'</small></li>'}).join('')}
+sel('apn','n',1);sel('apl','l',1);sel('apg','g',0);draw()})()</script>"""
+    return box('几个人，怎么进城最划算', '', inner) + css + js
+
+
 def render(name, t):
-    fn = {'price': price, 'nye': nye, 'ham': ham, 'late': late, 'december': december, 'fruit': fruit, 'chinatown': chinatown, 'coffee': coffee,
+    fn = {'airport': airport, 'price': price, 'nye': nye, 'ham': ham, 'late': late, 'december': december, 'fruit': fruit, 'chinatown': chinatown, 'coffee': coffee,
           'bookings': bookings, 'cocktail': cocktail, 'books': books,
           'jacaranda': lambda t: season(t, (9, 20), (10, 28), '每年 10 月底开始开花', '去 McDougall Street 看紫色隧道'),
           'mango': lambda t: season(t, (8, 1), (2, 31), '九十月开始', '十二月到一月最好吃')}.get(name)
