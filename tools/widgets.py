@@ -278,8 +278,21 @@ sel('apn','n',1);sel('apl','l',1);sel('apg','g',0);draw()})()</script>"""
     return box('几个人，怎么进城最划算', '', inner) + css + js
 
 
+# ---------------------------------------------------------------- inflation bars
+def infl(t):
+    B = t.get('feature', {}).get('bars') or []
+    if not B:
+        return ''
+    mx = max(b[3] for b in B)
+    rows = ''.join('<div class="ib"><span>%s</span><i style="width:%d%%"></i><em>+%d%%</em><small>%s</small></div>' % (e(b[0]), max(8, b[3] / mx * 100), b[3], e(b[1] + ' 到 ' + b[2])) for b in sorted(B, key=lambda b: -b[3]))
+    css = """<style>.ib{display:grid;grid-template-columns:72px 1fr 54px;align-items:center;gap:4px 10px;padding:9px 0;border-top:1px solid #444}
+.ib span{font:700 14px var(--sans);color:#fff}.ib i{display:block;height:14px;background:#FFE800}.ib em{font-style:normal;font:800 15px var(--sans);color:#fff;text-align:right}
+.ib small{grid-column:2/-1;color:#bdb6aa;font-size:12px}</style>"""
+    return box('这十来年，什么涨得最多', '', rows) + css
+
+
 def render(name, t):
-    fn = {'airport': airport, 'price': price, 'nye': nye, 'ham': ham, 'late': late, 'december': december, 'fruit': fruit, 'chinatown': chinatown, 'coffee': coffee,
+    fn = {'infl': infl, 'airport': airport, 'price': price, 'nye': nye, 'ham': ham, 'late': late, 'december': december, 'fruit': fruit, 'chinatown': chinatown, 'coffee': coffee,
           'bookings': bookings, 'cocktail': cocktail, 'books': books,
           'jacaranda': lambda t: season(t, (9, 20), (10, 28), '每年 10 月底开始开花', '去 McDougall Street 看紫色隧道'),
           'mango': lambda t: season(t, (8, 1), (2, 31), '九十月开始', '十二月到一月最好吃')}.get(name)

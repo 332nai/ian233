@@ -1,5 +1,1470 @@
 [
  {
+  "slug": "world-on-a-train-line",
+  "kind": "出门吃",
+  "title": "坐火车吃遍二十个国家",
+  "sub": "悉尼各国菜去哪个区，为什么是那个区",
+  "intro": "在悉尼，想吃正宗的越南菜不去越南餐厅最多的 CBD，要去西南边的 Cabramatta；想吃黎巴嫩菜，要去 Lakemba 和 Granville。每一个吃饭的区背后，都是一段移民史：哪一年、因为什么、谁先来，然后亲戚朋友跟着来，开了第一家杂货店，再开了第一家餐厅。知道了这段历史，你就知道该点什么，也知道为什么这里的味道比城里好。",
+  "src": {
+   "text": "据澳洲统计局 2021 年人口普查、Fairfield 市政府、Parramatta 市政府、Time Out、SBS、McCrindle 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "先搞懂一个规律",
+    "items": [
+     {
+      "name": "为什么同一国的人会住在一起",
+      "sub": "链式移民",
+      "text": "新移民最需要的是会说自己语言的房东、老板、医生和杂货店。第一批人落脚在哪里，往往是因为那里有移民旅馆、便宜的房子或者工厂。后来的人跟着亲戚朋友来，一个区就慢慢变成了一个国家的样子。",
+      "price": ""
+     },
+     {
+      "name": "为什么好吃的在郊区，不在城里",
+      "sub": "吃给同乡的店",
+      "text": "城里的店要付高房租，做给所有人吃，口味会往中间靠。郊区的店做给同乡吃，同乡最挑剔，做得不对第二天就没人来。所以想吃正宗，就去这个国家的人自己买菜、自己吃饭的地方。",
+      "price": ""
+     },
+     {
+      "name": "一个区会换主人",
+      "sub": "一层叠一层",
+      "text": "Marrickville 五六十年代是希腊人的，八十年代以后越南人多了起来；Cabramatta 战后先住着欧洲移民，七十年代末以后才变成越南区。所以有些区能同时吃到两三个国家的老店。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "西南：越南、柬埔寨和老挝",
+    "items": [
+     {
+      "name": "Cabramatta",
+      "sub": "越南",
+      "text": "七十年代末越战结束后，大批越南难民来到悉尼，柬埔寨和老挝移民也跟着在这里落脚，把这里变成了东南亚的饮食和商业中心。2021 年人口普查，Cabramatta 有 37.8% 的人报的是越南血统，还有 27.9% 是华人，很多是从越南、柬埔寨来的潮州华人。所以这里的河粉店旁边就是潮州粿条店。点什么：牛肉河粉、脆皮鸡米粉、越南法包、甘蔗汁和三色冰。周末上午去，菜市场最热闹。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "火车到 Cabramatta 站，出站就是"
+       ]
+      ]
+     },
+     {
+      "name": "Canley Vale 和 Canley Heights",
+      "sub": "越南",
+      "text": "Cabramatta 隔壁，人少一点，店更新一点。Canley Heights 那条街晚上开到很晚，烤串、越南火锅和甜品店一家挨一家，适合晚饭。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "Canley Vale 站，或从 Cabramatta 开车 5 分钟"
+       ]
+      ]
+     },
+     {
+      "name": "Bankstown",
+      "sub": "越南和中东",
+      "text": "越南和黎巴嫩两边都有。越南河粉的老店不少，站前一带也有很多中东甜品店。2026 年 Southwest Metro 通车以后，从城里坐过来更方便了。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "M1 地铁到 Bankstown"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "南边：黎巴嫩和孟加拉",
+    "items": [
+     {
+      "name": "Lakemba",
+      "sub": "黎巴嫩和孟加拉",
+      "text": "七十年代黎巴嫩内战期间，大批黎巴嫩人来到悉尼西南，很多住进了 Canterbury Bankstown 一带。后来孟加拉、巴基斯坦和印尼的穆斯林社区也聚到这里。Lakemba 是悉尼最多元的区之一，88.5% 的居民父母都是在海外出生的。斋月期间的 Lakemba 夜市最有名，整条 Haldon Street 吃到半夜。平时来，吃黎巴嫩烤肉、炭烤鸡、孟加拉咖喱和甜品。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "地铁 M1 到 Lakemba 站"
+       ],
+       [
+        "最佳时间",
+        "斋月晚上，2027 年大约在 2 月到 3 月"
+       ]
+      ]
+     },
+     {
+      "name": "Greenacre 和 Punchbowl",
+      "sub": "黎巴嫩",
+      "text": "Lakemba 旁边，是黎巴嫩家庭开的炭烤店和面包店最集中的地方。点 manoush（一种烤饼，最常见的是撒满百里香芝麻的 zaatar 口味）、烤羊肉、鹰嘴豆泥。",
+      "price": ""
+     },
+     {
+      "name": "Granville",
+      "sub": "黎巴嫩",
+      "text": "另一个「小黎巴嫩」，在西边。悉尼人最爱的炭烤鸡连锁 El Jannah 就是从这里起家的：一只烤鸡，配一大坨蒜蓉酱和腌萝卜，是悉尼西区的一种生活方式。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "T1 或 T2 到 Granville 站"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "西边：印度、土耳其、阿富汗、斯里兰卡",
+    "items": [
+     {
+      "name": "Harris Park",
+      "sub": "印度",
+      "text": "新州最大的印度社区，2023 年正式命名为 Little India，有 50 多家餐厅。2000 年代以后，大批印度留学生和技术移民来到悉尼，因为离 Parramatta 近、房租便宜，很多人住在这里。Wigram Street 是主街。点什么：北印度的 thali 套餐、南印度的 dosa、孟买街头小吃 chaat，饭后去甜品店买一盒印度甜品。周六晚上去最热闹，纱丽店和甜品店都开到很晚。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "Parramatta 站走 10 分钟，或 Harris Park 站"
+       ]
+      ]
+     },
+     {
+      "name": "Auburn",
+      "sub": "土耳其",
+      "text": "1967 年澳洲和土耳其签了移民协议，第一批土耳其人很多落脚在 Auburn 一带，这里的清真寺是悉尼最大的之一。后来中东、阿富汗和中国移民也来了，Auburn 的超市本身就像一个联合国。点什么：土耳其早餐、土耳其冰淇淋（Mado 是老店，冰淇淋有嚼劲，可以拉长）、烤肉和 pide（一种船形烤饼）。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "T1 或 T2 到 Auburn 站"
+       ]
+      ]
+     },
+     {
+      "name": "Merrylands",
+      "sub": "阿富汗",
+      "text": "悉尼的阿富汗菜中心。点 kabuli pulao，是一种配羊肉、胡萝卜丝和葡萄干的抓饭，还有馕和阿富汗饺子 mantu。",
+      "price": ""
+     },
+     {
+      "name": "Toongabbie",
+      "sub": "斯里兰卡",
+      "text": "以斯里兰卡菜出名。点 kottu，就是把薄饼切碎和肉、蛋、菜一起在铁板上炒，还有 hoppers，一种碗形的米浆薄饼，中间可以打一个蛋。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "内西：意大利、葡萄牙、希腊",
+    "items": [
+     {
+      "name": "Leichhardt 和 Haberfield",
+      "sub": "意大利",
+      "text": "二战后大批意大利人移民悉尼，Leichhardt 一度被叫作小意大利，Norton Street 上都是咖啡馆和餐厅。今天很多意大利家庭搬到了 Haberfield 和 Five Dock，所以最好的意大利熟食店、甜品店和 mozzarella 作坊反而在那边。点什么：在 Bar Italia 坐露天喝咖啡吃 gelato，在 Haberfield 买新鲜的 mozzarella 和 cannoli。",
+      "price": ""
+     },
+     {
+      "name": "Petersham",
+      "sub": "葡萄牙",
+      "text": "悉尼的小葡萄牙，七八十年代葡萄牙移民聚在这里。点什么：葡式蛋挞（外皮比澳门的更脆、更焦）、葡式炭烤鸡、烤沙丁鱼。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "T2 到 Petersham 站"
+       ]
+      ]
+     },
+     {
+      "name": "Marrickville",
+      "sub": "希腊和越南",
+      "text": "五六十年代是希腊移民的大本营，希腊东正教堂、希腊熟食店至今都在。八十年代以后越南人多了起来，今天 Marrickville 最有名的是越南猪肉法包。一条街上能同时吃到希腊烤肉和越南河粉。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "城里和东边：泰国、印尼",
+    "items": [
+     {
+      "name": "Haymarket 泰国城",
+      "sub": "泰国",
+      "text": "唐人街旁边的 Campbell Street 和 Pitt Street 一带，泰国餐厅、杂货店、按摩店一家挨一家，被叫作 Thaitown。这里很多店是做给泰国留学生和打工族吃的，所以辣度和酸度都不打折。点什么：船面、泰北咖喱面 khao soi、泰式甜品。开到很晚，是城里最好的深夜食堂之一。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "Central 或 Town Hall 走 5 到 10 分钟"
+       ]
+      ]
+     },
+     {
+      "name": "Kingsford",
+      "sub": "印尼",
+      "text": "新南威尔士大学就在旁边，印尼和马来西亚留学生多，Anzac Parade 上的印尼小馆最集中。点什么：巴东牛肉 rendang、印尼炒饭、沙爹、印尼甜品。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "L3 轻轨到 Kingsford"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "北边和中西：韩国",
+    "items": [
+     {
+      "name": "Strathfield",
+      "sub": "韩国",
+      "text": "八九十年代韩国移民开始聚在这里，站前一带是悉尼的韩国城，韩式炸鸡、烤肉、汤饭和韩国超市都在。很多店开到半夜。",
+      "price": "",
+      "info": [
+       [
+        "怎么去",
+        "T1、T2 或 T9 到 Strathfield 站"
+       ]
+      ]
+     },
+     {
+      "name": "Lidcombe 和 Eastwood",
+      "sub": "韩国和中国",
+      "text": "Lidcombe 是近几年韩国菜最热的地方，汤饭、刀削面和韩式中华料理很多。Eastwood 一半是华人一半是韩国人，晚上可以从韩国烤肉吃到港式糖水。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "一天怎么排",
+    "items": [
+     {
+      "name": "西线一日",
+      "sub": "火车就能到",
+      "text": "上午 Cabramatta 吃河粉、逛菜市场，中午 Harris Park 吃印度 thali，下午 Auburn 吃土耳其冰淇淋，晚上 Granville 吃炭烤鸡。全程坐火车，一张 Opal 卡。",
+      "price": ""
+     },
+     {
+      "name": "内西半日",
+      "sub": "下午茶路线",
+      "text": "Petersham 买葡式蛋挞，走到 Marrickville 吃越南法包，再坐车去 Haberfield 买 mozzarella 和 cannoli。",
+      "price": ""
+     },
+     {
+      "name": "斋月晚上",
+      "sub": "只有一个月",
+      "text": "日落后去 Lakemba，Haldon Street 整条街都是摊位，人非常多，建议坐火车去，别开车。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "world-on-a-train-line",
+   "vtitle": "坐火车/吃遍世界",
+   "deck": "Cabramatta 有近四成人是越南血统，Harris Park 有 50 多家印度餐厅。每一个吃饭的区背后，都是一段移民史。",
+   "date": "2026 年 12 月 1 日",
+   "read": 7,
+   "layout": "area"
+  },
+  "tags": [
+   "大聚餐",
+   "带爸妈"
+  ]
+ },
+ {
+  "slug": "price-of-a-flat-white",
+  "kind": "悉尼生活",
+  "title": "一杯 flat white 十年涨了多少",
+  "sub": "咖啡、房租、火车票和工资的悉尼物价史",
+  "intro": "「一杯咖啡都要六块了」是悉尼人最常说的抱怨。但十多年前一杯是多少？房租、火车票和工资又各涨了多少？把这几样东西放在一起比，结果有点出乎意料：咖啡涨得其实不算多，真正跑赢工资的只有房租。",
+  "src": {
+   "text": "据 Domain 租金报告、Small Flat White 指数、Fair Work Commission、新州交通局、IPART、Square、CommBank、Broadsheet、Cotality 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "先看结论",
+    "items": [
+     {
+      "name": "房租涨得最多",
+      "sub": "+57%",
+      "text": "2016 年底，悉尼独立屋的中位数周租金是 $540，公寓是 $520。2026 年 6 月，独立屋涨到了创纪录的 $850，十年涨了 57%。",
+      "price": "",
+      "info": [
+       [
+        "2016",
+        "$540 每周"
+       ],
+       [
+        "2026",
+        "$850 每周"
+       ]
+      ]
+     },
+     {
+      "name": "工资和咖啡涨得差不多",
+      "sub": "+49% 和 +48%",
+      "text": "全国最低工资从 2016 年的每小时 $17.70 涨到 2026 年 7 月的 $26.44，涨了 49%。悉尼一杯小杯 flat white 从 2014 年的 $3.34 涨到 2026 年 10 月的 $4.95，涨了 48%。按最低工资算，买一杯咖啡要工作的时间，十年几乎没变。",
+      "price": ""
+     },
+     {
+      "name": "火车票涨得最少",
+      "sub": "+28%",
+      "text": "10 公里以内的火车票，高峰时段 2016 年是 $3.38，2025 年 7 月起是 $4.33，只涨了 28%，比工资涨得慢得多。坐公共交通，其实是越来越划算的。",
+      "price": "",
+      "info": [
+       [
+        "2016",
+        "$3.38"
+       ],
+       [
+        "2025",
+        "$4.33"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "咖啡：为什么你觉得是六块",
+    "items": [
+     {
+      "name": "悉尼其实是全国最便宜的",
+      "sub": "全国最便宜",
+      "text": "按 Small Flat White 指数，2026 年 10 月悉尼一杯小杯 flat white 平均 $4.95，是全国最便宜的首府城市，全国平均是 $5.16。这个结论十年前就一样：2014 年的调查里，悉尼也是全国最便宜的，平均 $3.34。",
+      "price": ""
+     },
+     {
+      "name": "那为什么体感是六块",
+      "sub": "统计口径不同",
+      "text": "另一份统计说，悉尼和珀斯的 flat white 平均要 $6.50 左右。两个数字差这么多，很可能是统计的店不一样：一个包括了大量郊区小店，一个更偏向城里的咖啡馆。你在 CBD 和内城喝的，就是贵的那一半。郊区最便宜：Canterbury 平均 $4.67，Botany $4.68。",
+      "price": ""
+     },
+     {
+      "name": "2026 年 10 月为什么突然涨价",
+      "sub": "附加费禁令",
+      "text": "2026 年 10 月 1 日起，储备银行禁止商家对刷卡收附加费。之前很多咖啡店刷卡会加收一点手续费，现在不能加了，有 17% 的店直接把价格提高了，最常见是涨 5 毛。店主说刷卡附加费不是唯一原因，但成了压垮骆驼的最后一根稻草。",
+      "price": ""
+     },
+     {
+      "name": "一杯咖啡的钱都去哪了",
+      "sub": "人工最贵",
+      "text": "人工是咖啡店最大的成本，常常占到一杯价钱的一半左右。过去 20 年，咖啡生豆的价格涨了大约三倍，但一杯 flat white 只涨了一倍。跟伦敦的 $7、新加坡的 $8、迪拜的 $9.50 比，悉尼的咖啡其实算便宜。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "房租：涨得最快的是最近五年",
+    "items": [
+     {
+      "name": "前五年几乎没动",
+      "sub": "2016 到 2021",
+      "text": "2016 到 2021 年，全国中位数租金五年只涨了 $55，12.2%。悉尼在 2017 到 2019 年还因为新公寓太多，租金跌回过 2016 年的水平。",
+      "price": ""
+     },
+     {
+      "name": "后五年涨了四成",
+      "sub": "2021 到 2026",
+      "text": "2021 到 2026 年，全国租金涨了 40.6%，平均每周多付 $204。2026 年 3 月，中位数家庭大约三分之一的收入都花在了房租上，五年前是 27% 左右。",
+      "price": ""
+     },
+     {
+      "name": "2026 年还在涨",
+      "sub": "最新",
+      "text": "2026 年 6 月这一季，悉尼独立屋租金一个季度就涨了 $50，是四年来最大的季度涨幅。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "啤酒：一年涨两次",
+    "items": [
+     {
+      "name": "为什么啤酒总在涨",
+      "sub": "酒税",
+      "text": "澳洲的酒税每年 2 月和 8 月按通胀自动上调两次，几十年来一直如此。所以酒吧里的啤酒价格几乎只涨不跌。",
+      "price": ""
+     },
+     {
+      "name": "六年涨了快四块",
+      "sub": "+38%",
+      "text": "2020 年 1 月，全国一品脱啤酒平均 $9.96；到 2026 年是 $13.76，大约每 18 个月涨一块钱。全国卖得最好的 Great Northern，一品脱从 $8.21 涨到了 $11.73，涨了 43%。",
+      "price": "",
+      "info": [
+       [
+        "2020",
+        "$9.96 一品脱"
+       ],
+       [
+        "2026",
+        "$13.76"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "p": "把这几样放在一起看，悉尼这十年的故事其实很简单：吃喝和交通大致跟着工资走，只有住房一路领先。所以觉得悉尼贵的时候，问题通常不在那杯咖啡上。"
+   }
+  ],
+  "feature": {
+   "cover": "price-of-a-flat-white",
+   "vtitle": "一杯咖啡/十年",
+   "deck": "一杯咖啡十年涨了 48%，最低工资涨了 49%，房租涨了 57%，火车票只涨了 28%。悉尼真正变贵的是什么。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "essay",
+   "widget": "infl",
+   "bars": [
+    [
+     "房租",
+     "2016 年独立屋每周 $540",
+     "$850",
+     57
+    ],
+    [
+     "最低工资",
+     "2016 年每小时 $17.70",
+     "$26.44",
+     49
+    ],
+    [
+     "咖啡",
+     "2014 年一杯 $3.34",
+     "$4.95",
+     48
+    ],
+    [
+     "火车票",
+     "2016 年城区高峰 $3.38",
+     "$4.33",
+     28
+    ]
+   ]
+  }
+ },
+ {
+  "slug": "sydney-slang-100",
+  "kind": "悉尼生活",
+  "title": "悉尼人说话听不懂？先背这 108 个词",
+  "sub": "arvo、servo、bottle-o 和 yeah nah",
+  "intro": "刚来悉尼，英语再好也会被一句「Are you keen for a schooner this arvo？」难住。悉尼人说话爱缩短、爱反着说，还有一堆只在这里用的词。下面按场景整理了 108 个最常听到的，每个都附上一句怎么用。",
+  "src": {
+   "text": "据 Macquarie Dictionary、Australian National Dictionary Centre、ABC 等公开资料和日常用法整理"
+  },
+  "body": [
+   {
+    "h": "先记住三个规律",
+    "items": [
+     {
+      "name": "能缩短就缩短",
+      "sub": "加 o 或 ie",
+      "text": "悉尼人喜欢把词截短再加 o、ie 或 y：afternoon 变 arvo，breakfast 变 brekkie，service station 变 servo，bottle shop 变 bottle-o。听到一个奇怪的词，先想想它是不是某个长词的头。",
+      "price": ""
+     },
+     {
+      "name": "反着说才是真意思",
+      "sub": "听语气",
+      "text": "yeah nah 是不，nah yeah 是是。夸人有时候用骂人的词，朋友之间说 you're an idiot 可能是亲热。",
+      "price": ""
+     },
+     {
+      "name": "越熟越随便",
+      "sub": "是好事",
+      "text": "刚认识的人会客气地说 thank you very much，熟了就只剩 ta 和 cheers。对方开始跟你说俚语，说明把你当自己人了。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "一天里",
+    "items": [
+     {
+      "name": "arvo",
+      "sub": "下午",
+      "text": "See you this arvo，今天下午见。",
+      "price": ""
+     },
+     {
+      "name": "brekkie",
+      "sub": "早餐",
+      "text": "周末 brekkie 是悉尼人的头等大事。",
+      "price": ""
+     },
+     {
+      "name": "smoko",
+      "sub": "工间休息",
+      "text": "原意是抽烟休息，现在泛指喝茶吃东西的小休息。",
+      "price": ""
+     },
+     {
+      "name": "sickie",
+      "sub": "请病假",
+      "text": "chuck a sickie，没病也请一天病假，周五和周一最多。",
+      "price": ""
+     },
+     {
+      "name": "trackies",
+      "sub": "运动裤",
+      "text": "周末穿着 trackies 去买咖啡完全正常。",
+      "price": ""
+     },
+     {
+      "name": "thongs",
+      "sub": "人字拖",
+      "text": "不是丁字裤。悉尼人穿着它进超市、进餐厅。",
+      "price": ""
+     },
+     {
+      "name": "sunnies",
+      "sub": "墨镜",
+      "text": "悉尼紫外线强，sunnies 一年四季都要戴。",
+      "price": ""
+     },
+     {
+      "name": "cozzie",
+      "sub": "泳衣",
+      "text": "悉尼叫 cozzie 或 swimmers，昆州叫 togs。",
+      "price": ""
+     },
+     {
+      "name": "budgie smugglers",
+      "sub": "三角泳裤",
+      "text": "字面意思是「偷运鹦鹉的」，自己想象。",
+      "price": ""
+     },
+     {
+      "name": "jumper",
+      "sub": "毛衣",
+      "text": "不是跳的人，是套头毛衣。",
+      "price": ""
+     },
+     {
+      "name": "doona",
+      "sub": "被子",
+      "text": "羽绒被，冬天说「把 doona 拿出来」。",
+      "price": ""
+     },
+     {
+      "name": "esky",
+      "sub": "冷藏箱",
+      "text": "去海滩烧烤必带，装啤酒和冰块。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "吃喝",
+    "items": [
+     {
+      "name": "avo",
+      "sub": "牛油果",
+      "text": "smashed avo，牛油果泥吐司，悉尼早午餐的代表。",
+      "price": ""
+     },
+     {
+      "name": "sanga",
+      "sub": "三明治",
+      "text": "也写作 sanger。",
+      "price": ""
+     },
+     {
+      "name": "snag",
+      "sub": "香肠",
+      "text": "烧烤上那根。",
+      "price": ""
+     },
+     {
+      "name": "sausage sizzle",
+      "sub": "香肠烧烤摊",
+      "text": "一片白面包夹一根香肠加洋葱，学校和 Bunnings 门口常见。",
+      "price": ""
+     },
+     {
+      "name": "democracy sausage",
+      "sub": "投票日香肠",
+      "text": "投票站门口卖的香肠，澳洲选举传统，2027 年 3 月州选举又能吃到。",
+      "price": ""
+     },
+     {
+      "name": "barbie",
+      "sub": "烧烤",
+      "text": "throw a shrimp on the barbie 是给美国人听的，本地人说 prawn。",
+      "price": ""
+     },
+     {
+      "name": "chook",
+      "sub": "鸡",
+      "text": "活鸡和烤鸡都可以，超市的烤鸡叫 chook。",
+      "price": ""
+     },
+     {
+      "name": "bikkie",
+      "sub": "饼干",
+      "text": "Tim Tam 就是一种 bikkie。",
+      "price": ""
+     },
+     {
+      "name": "lollies",
+      "sub": "糖果",
+      "text": "所有糖果都叫 lollies，不只是棒棒糖。",
+      "price": ""
+     },
+     {
+      "name": "choccy",
+      "sub": "巧克力",
+      "text": "choccy biccy，巧克力饼干。",
+      "price": ""
+     },
+     {
+      "name": "Maccas",
+      "sub": "麦当劳",
+      "text": "读 mackers。",
+      "price": ""
+     },
+     {
+      "name": "Macca's run",
+      "sub": "去买麦当劳",
+      "text": "半夜饿了 Maccas run。",
+      "price": ""
+     },
+     {
+      "name": "cuppa",
+      "sub": "一杯茶",
+      "text": "Fancy a cuppa？要不要喝杯茶。",
+      "price": ""
+     },
+     {
+      "name": "babycino",
+      "sub": "小孩喝的奶泡",
+      "text": "一小杯热奶泡撒巧克力粉，咖啡店给小朋友的。",
+      "price": ""
+     },
+     {
+      "name": "schooner",
+      "sub": "悉尼标准啤酒杯",
+      "text": "425 毫升，在悉尼点啤酒默认就是它。",
+      "price": ""
+     },
+     {
+      "name": "middy",
+      "sub": "小杯啤酒",
+      "text": "285 毫升，比 schooner 小。",
+      "price": ""
+     },
+     {
+      "name": "pint",
+      "sub": "一品脱",
+      "text": "570 毫升，悉尼酒吧也有，但不是默认。",
+      "price": ""
+     },
+     {
+      "name": "tinnie",
+      "sub": "罐装啤酒",
+      "text": "也指小铝船，钓鱼用的。",
+      "price": ""
+     },
+     {
+      "name": "stubby",
+      "sub": "小瓶啤酒",
+      "text": "375 毫升的玻璃瓶。",
+      "price": ""
+     },
+     {
+      "name": "goon",
+      "sub": "盒装便宜酒",
+      "text": "4 升一盒的散装葡萄酒，学生时代的回忆。",
+      "price": ""
+     },
+     {
+      "name": "shout",
+      "sub": "请客",
+      "text": "It's my shout，这轮我请。悉尼酒吧的规矩是轮流请。",
+      "price": ""
+     },
+     {
+      "name": "BYO",
+      "sub": "自带酒水",
+      "text": "很多亚洲餐厅可以 BYO，收一点开瓶费。",
+      "price": ""
+     },
+     {
+      "name": "bottle-o",
+      "sub": "酒铺",
+      "text": "澳洲超市不卖酒，买酒要去 bottle-o。",
+      "price": ""
+     },
+     {
+      "name": "servo",
+      "sub": "加油站",
+      "text": "service station 的简称，半夜买零食也去 servo。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "人",
+    "items": [
+     {
+      "name": "mate",
+      "sub": "朋友，兄弟",
+      "text": "对谁都可以叫，包括陌生人和公交司机。",
+      "price": ""
+     },
+     {
+      "name": "bloke",
+      "sub": "男人",
+      "text": "一个普通的男人，a good bloke 是夸人。",
+      "price": ""
+     },
+     {
+      "name": "tradie",
+      "sub": "技工",
+      "text": "水管工、电工、木匠的统称，开 ute，收入不低。",
+      "price": ""
+     },
+     {
+      "name": "sparky",
+      "sub": "电工",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "chippy",
+      "sub": "木匠",
+      "text": "不是炸薯条店。",
+      "price": ""
+     },
+     {
+      "name": "brickie",
+      "sub": "泥瓦匠",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "ambo",
+      "sub": "救护员",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "firie",
+      "sub": "消防员",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "garbo",
+      "sub": "收垃圾的",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "postie",
+      "sub": "邮递员",
+      "text": "骑小摩托在人行道上跑的那位。",
+      "price": ""
+     },
+     {
+      "name": "journo",
+      "sub": "记者",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "pollie",
+      "sub": "政客",
+      "text": "常带点不屑。",
+      "price": ""
+     },
+     {
+      "name": "rellies",
+      "sub": "亲戚",
+      "text": "圣诞节最怕 rellies 来。",
+      "price": ""
+     },
+     {
+      "name": "Pom",
+      "sub": "英国人",
+      "text": "也说 Pommy，半开玩笑。",
+      "price": ""
+     },
+     {
+      "name": "Kiwi",
+      "sub": "新西兰人",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "bogan",
+      "sub": "土气的人",
+      "text": "大概是「土味」的意思，有点贬义，但也有人自嘲。",
+      "price": ""
+     },
+     {
+      "name": "larrikin",
+      "sub": "爱恶作剧的人",
+      "text": "不守规矩但讨人喜欢，算是澳洲人的自我形象。",
+      "price": ""
+     },
+     {
+      "name": "dag",
+      "sub": "土但可爱的人",
+      "text": "You're such a dag，你真是个活宝。",
+      "price": ""
+     },
+     {
+      "name": "hoon",
+      "sub": "飙车族",
+      "text": "晚上在路上轰油门的。",
+      "price": ""
+     },
+     {
+      "name": "Westie",
+      "sub": "西区人",
+      "text": "指悉尼西区的人，带刻板印象，自己人说可以，外人慎用。",
+      "price": ""
+     },
+     {
+      "name": "Shire",
+      "sub": "Sutherland Shire",
+      "text": "悉尼南边的郡，以海滩和保守出名。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "地方和东西",
+    "items": [
+     {
+      "name": "the Coathanger",
+      "sub": "海港大桥",
+      "text": "字面意思是衣架，因为形状。",
+      "price": ""
+     },
+     {
+      "name": "Paddo",
+      "sub": "Paddington",
+      "text": "悉尼人喜欢把区名缩短再加 o。",
+      "price": ""
+     },
+     {
+      "name": "Parra",
+      "sub": "Parramatta",
+      "text": "读 parra。",
+      "price": ""
+     },
+     {
+      "name": "the 'Gong",
+      "sub": "Wollongong",
+      "text": "悉尼南边的城市。",
+      "price": ""
+     },
+     {
+      "name": "Newy",
+      "sub": "Newcastle",
+      "text": "悉尼北边的城市。",
+      "price": ""
+     },
+     {
+      "name": "ute",
+      "sub": "皮卡",
+      "text": "utility vehicle，tradie 必备。",
+      "price": ""
+     },
+     {
+      "name": "rego",
+      "sub": "车辆注册",
+      "text": "车要每年交 rego。",
+      "price": ""
+     },
+     {
+      "name": "uni",
+      "sub": "大学",
+      "text": "没人说 university。",
+      "price": ""
+     },
+     {
+      "name": "Woolies",
+      "sub": "Woolworths 超市",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "Bunnings",
+      "sub": "五金店",
+      "text": "不是俚语，但周末去 Bunnings 吃香肠是悉尼人的固定活动。",
+      "price": ""
+     },
+     {
+      "name": "Hills Hoist",
+      "sub": "旋转晾衣架",
+      "text": "后院那个像伞一样的晾衣架，澳洲发明。",
+      "price": ""
+     },
+     {
+      "name": "U-ey",
+      "sub": "掉头",
+      "text": "chuck a U-ey，读作「优伊」，开车掉头。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "天气和动物",
+    "items": [
+     {
+      "name": "scorcher",
+      "sub": "大热天",
+      "text": "40 度的日子。",
+      "price": ""
+     },
+     {
+      "name": "Southerly buster",
+      "sub": "南风变天",
+      "text": "悉尼夏天下午热了一整天，突然刮起南风，十分钟气温掉十度。",
+      "price": ""
+     },
+     {
+      "name": "bluebottle",
+      "sub": "僧帽水母",
+      "text": "夏天被冲上海滩的蓝色水母，被蛰会疼，用海水冲。",
+      "price": ""
+     },
+     {
+      "name": "bin chicken",
+      "sub": "白鹮",
+      "text": "翻垃圾桶的大白鸟，悉尼人又恨又爱。",
+      "price": ""
+     },
+     {
+      "name": "maggie",
+      "sub": "喜鹊",
+      "text": "magpie，春天会俯冲啄人，叫 swooping season。",
+      "price": ""
+     },
+     {
+      "name": "mozzie",
+      "sub": "蚊子",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "roo",
+      "sub": "袋鼠",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "the bush",
+      "sub": "野外",
+      "text": "城外的林子都叫 bush，不一定是灌木。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "形容和反应",
+    "items": [
+     {
+      "name": "heaps",
+      "sub": "很多，非常",
+      "text": "heaps good，非常好；thanks heaps，非常感谢。",
+      "price": ""
+     },
+     {
+      "name": "keen",
+      "sub": "想去，有兴趣",
+      "text": "Are you keen？去不去？",
+      "price": ""
+     },
+     {
+      "name": "stoked",
+      "sub": "超开心",
+      "text": "I'm stoked，开心坏了。",
+      "price": ""
+     },
+     {
+      "name": "reckon",
+      "sub": "觉得",
+      "text": "I reckon，我觉得。",
+      "price": ""
+     },
+     {
+      "name": "no worries",
+      "sub": "没事，不客气",
+      "text": "万能回答，谢谢、对不起、拜托都可以用它回。",
+      "price": ""
+     },
+     {
+      "name": "no wuckas",
+      "sub": "没事",
+      "text": "no worries 的玩笑说法。",
+      "price": ""
+     },
+     {
+      "name": "too easy",
+      "sub": "没问题",
+      "text": "点完单店员常说 too easy。",
+      "price": ""
+     },
+     {
+      "name": "she'll be right",
+      "sub": "会没事的",
+      "text": "一种乐观到有点随便的态度。",
+      "price": ""
+     },
+     {
+      "name": "sweet as",
+      "sub": "好的",
+      "text": "as 后面不接东西，表示「非常」。",
+      "price": ""
+     },
+     {
+      "name": "how good",
+      "sub": "太好了吧",
+      "text": "How good is this weather？",
+      "price": ""
+     },
+     {
+      "name": "fair dinkum",
+      "sub": "真的，地道的",
+      "text": "比较老派。",
+      "price": ""
+     },
+     {
+      "name": "deadset",
+      "sub": "真的，绝对",
+      "text": "Deadset legend，真是个好人。",
+      "price": ""
+     },
+     {
+      "name": "dodgy",
+      "sub": "不靠谱",
+      "text": "dodgy 的二手车、dodgy 的房东。",
+      "price": ""
+     },
+     {
+      "name": "suss",
+      "sub": "可疑",
+      "text": "也可以作动词，suss it out，搞清楚。",
+      "price": ""
+     },
+     {
+      "name": "ripper",
+      "sub": "棒极了",
+      "text": "You little ripper！",
+      "price": ""
+     },
+     {
+      "name": "flat out",
+      "sub": "忙得不行",
+      "text": "不是躺平，是忙疯了。",
+      "price": ""
+     },
+     {
+      "name": "knackered",
+      "sub": "累坏了",
+      "text": "",
+      "price": ""
+     },
+     {
+      "name": "crook",
+      "sub": "病了",
+      "text": "I'm feeling crook，我不舒服。",
+      "price": ""
+     },
+     {
+      "name": "chockers",
+      "sub": "挤满了",
+      "text": "火车 chockers。",
+      "price": ""
+     },
+     {
+      "name": "yeah nah",
+      "sub": "不了",
+      "text": "先客气地说 yeah，真正的意思是后面的 nah。",
+      "price": ""
+     },
+     {
+      "name": "nah yeah",
+      "sub": "是的",
+      "text": "反过来，意思是肯定。",
+      "price": ""
+     },
+     {
+      "name": "cheers",
+      "sub": "谢谢，再见",
+      "text": "下车跟司机说 cheers，是谢谢。",
+      "price": ""
+     },
+     {
+      "name": "ta",
+      "sub": "谢谢",
+      "text": "最短的谢谢。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "动作",
+    "items": [
+     {
+      "name": "rock up",
+      "sub": "到场",
+      "text": "Just rock up，直接来就行。",
+      "price": ""
+     },
+     {
+      "name": "bail",
+      "sub": "放鸽子",
+      "text": "He bailed，他临时不来了。",
+      "price": ""
+     },
+     {
+      "name": "dob in",
+      "sub": "告发",
+      "text": "最不受欢迎的行为之一，叫 dobber。",
+      "price": ""
+     },
+     {
+      "name": "whinge",
+      "sub": "抱怨",
+      "text": "whinging Pom，爱抱怨的英国人。",
+      "price": ""
+     },
+     {
+      "name": "spit the dummy",
+      "sub": "发脾气",
+      "text": "像婴儿吐掉奶嘴一样大发脾气。",
+      "price": ""
+     },
+     {
+      "name": "have a go",
+      "sub": "试一试",
+      "text": "Have a go，试试看；have a go at someone，是骂人。",
+      "price": ""
+     },
+     {
+      "name": "hit the frog and toad",
+      "sub": "上路",
+      "text": "押韵俚语，toad 押 road，比较老派。",
+      "price": ""
+     },
+     {
+      "name": "pash",
+      "sub": "亲吻",
+      "text": "比较口语。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "sydney-slang-100",
+   "vtitle": "悉尼话/108 个词",
+   "deck": "arvo 是下午，servo 是加油站，yeah nah 是不。听懂悉尼人说话，从这 108 个词开始。",
+   "date": "2026 年 12 月 1 日",
+   "read": 7,
+   "layout": "list"
+  }
+ },
+ {
+  "slug": "sydney-2027",
+  "kind": "悉尼生活",
+  "title": "2027 年悉尼会变成什么样",
+  "sub": "已经定下来的选举、地铁、收费、禁令和大赛",
+  "intro": "2027 年的悉尼，有些变化已经写进了日历：3 月选州长，10 月办橄榄球世界杯，过路费的规则会改，面包袋上的塑料夹子会消失。有些事大家等了很久，却还要再等：去新机场的地铁和 Powerhouse 老馆都推迟了。下面按时间顺序整理，每一条都写清楚跟你有什么关系。",
+  "src": {
+   "text": "据新州政府、新州选举委员会、Sydney Metro、新州交通局、IPART、新州环保局、World Rugby、新州美术馆等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "刚刚变了的",
+    "items": [
+     {
+      "name": "刷卡不能再收附加费",
+      "sub": "2026 年 10 月",
+      "text": "2026 年 10 月 1 日起，储备银行禁止商家对刷卡加收附加费。好处是账单上少了那 1% 到 2%；代价是有 17% 的咖啡店干脆把价格提高了，最常见是 5 毛。周日和公众假期的附加费不受这条规定影响，还是可以收。",
+      "price": ""
+     },
+     {
+      "name": "西悉尼新机场开了",
+      "sub": "2026 年 10 月",
+      "text": "2026 年 10 月 25 日，西悉尼国际机场迎来第一班客机，是 Jetstar 飞黄金海岸。Air New Zealand 10 月 26 日开飞奥克兰，新加坡航空 11 月 23 日开飞新加坡。新机场 24 小时运营，没有宵禁。",
+      "price": ""
+     },
+     {
+      "name": "地铁通到了 Bankstown",
+      "sub": "2026 年 11 月",
+      "text": "Southwest Metro 已经通车，地铁一条线从西北的 Tallawong 穿过 CBD 一直开到西南的 Bankstown，全长 66 公里。Lakemba、Campsie 这些吃饭的区，从城里坐过去更快了。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "2027 上半年",
+    "items": [
+     {
+      "name": "3 月 13 日州选举",
+      "sub": "3 月 13 日",
+      "text": "原定 3 月 27 日，但那天是复活节周六，所以提前两周。投票是强制的，不去会被罚款。投票站门口照例有烧烤香肠卖。",
+      "price": "",
+      "info": [
+       [
+        "日期",
+        "2027 年 3 月 13 日，周六"
+       ]
+      ]
+     },
+     {
+      "name": "Qantas 进驻新机场",
+      "sub": "3 月 28 日",
+      "text": "Qantas 从 2027 年 3 月 28 日起开始在西悉尼机场飞，之前只有 Jetstar。",
+      "price": ""
+     },
+     {
+      "name": "Parramatta 轻轨二期动工",
+      "sub": "2027 年初",
+      "text": "二期大约 10 公里，经过 Camellia、Rydalmere、Ermington、Melrose Park、Wentworth Point，一直通到 Olympic Park，一共 14 个站，2027 年初开始主体施工。施工沿线会有一段时间的封路和改道。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "2027 年 7 月",
+    "items": [
+     {
+      "name": "过路费规则改了",
+      "sub": "7 月 1 日",
+      "text": "2027 年 7 月起：海港大桥和海港隧道的年度涨价幅度从 4% 降到 3.25%；摩托车在全部收费公路上逐步只付小车的一半；大货车逐步按小车的 3.15 倍收费，目的是把货车从居民区的小路上赶回高速。每周 $60 的过路费封顶已经变成永久政策。",
+      "price": ""
+     },
+     {
+      "name": "车费照例调整",
+      "sub": "7 月前后",
+      "text": "Opal 车费每年 7 月前后调整一次。IPART 定的上限到 2028 年 7 月，火车和地铁扣除通胀后最多涨 0.7% 到 4.1%，大部分巴士和轻轨的上限不涨。",
+      "price": ""
+     },
+     {
+      "name": "最低工资照例调整",
+      "sub": "7 月 1 日",
+      "text": "Fair Work Commission 每年 6 月公布，7 月 1 日生效。2026 年最低工资是每小时 $26.44。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "2027 下半年",
+    "items": [
+     {
+      "name": "橄榄球世界杯",
+      "sub": "10 月到 11 月",
+      "text": "2027 年 10 月 1 日到 11 月 13 日在澳洲举行，24 支队伍 52 场比赛。悉尼是最大的赢家：5 场小组赛、2 场十六强、2 场八强、2 场半决赛、季军赛和决赛都在悉尼奥林匹克公园的 Stadium Australia。10 月 9 日新西兰对澳洲就在悉尼打。一共 250 万张票，其中 100 万张在 $100 以下。",
+      "price": "",
+      "info": [
+       [
+        "决赛",
+        "11 月 13 日，Stadium Australia"
+       ]
+      ]
+     },
+     {
+      "name": "面包袋的塑料夹子消失",
+      "sub": "2027 年底",
+      "text": "新州塑料计划 2.0：2027 年底开始禁止塑料面包夹和比萨盒里那个三脚小支架，带提手的塑料袋也一起禁。2028 年起外卖店必须接受顾客自带杯子；到 2030 年，鱼形酱油瓶要么改成能回收的，要么消失。",
+      "price": ""
+     },
+     {
+      "name": "去新机场的地铁",
+      "sub": "可能 2028",
+      "text": "原计划跟机场同时开，现在推迟到 2027 年底，政府承认最晚可能拖到 2028 年年中。在那之前，去西悉尼机场只能开车或者坐接驳巴士。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "还要再等的",
+    "items": [
+     {
+      "name": "海港大桥双向收费",
+      "sub": "2028 年底",
+      "text": "从 1970 年起，大桥和隧道只收往南的钱。等 Western Harbour Tunnel 2028 年底开通，大桥、隧道和 Eastern Distributor 都改成双向收费，Cross City Tunnel 降价 20%。住北岸、天天过桥的人，每月要多付不少。",
+      "price": ""
+     },
+     {
+      "name": "Powerhouse 老馆",
+      "sub": "2028 年以后",
+      "text": "Ultimo 的 Powerhouse 博物馆原定 2027 年重开，现在预计要到 2028 年底或 2029 年初。2026 年 11 月新开的 Parramatta 新馆可以先去。",
+      "price": ""
+     },
+     {
+      "name": "Metro West",
+      "sub": "2032 年",
+      "text": "从 Westmead 经 Parramatta 到城里 Hunter Street 的地铁西线，计划 2032 年开通，Five Dock、Burwood North、The Bays 都会有站。",
+      "price": ""
+     },
+     {
+      "name": "米其林",
+      "sub": "不在悉尼",
+      "text": "2026 年 10 月澳洲第一本米其林指南在南澳发布，悉尼和墨尔本都没进。2027 年悉尼还是没有米其林星。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "2027 年可以去看的",
+    "items": [
+     {
+      "name": "村上隆展",
+      "sub": "到 7 月 18 日",
+      "text": "新州美术馆新馆，2026 年 12 月 5 日开到 2027 年 7 月 18 日，是这位艺术家在澳洲的大型个展。",
+      "price": ""
+     },
+     {
+      "name": "海滩救生季",
+      "sub": "到 4 月 27 日",
+      "text": "2026 到 2027 年的救生员巡逻季一直到 2027 年 4 月 27 日。在两面红黄旗中间游泳。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "sydney-2027",
+   "vtitle": "2027 年的/悉尼",
+   "deck": "3 月选州长，7 月过路费改规则，10 月橄榄球世界杯，年底面包袋夹子消失。2027 年悉尼已经定下来的变化。",
+   "date": "2026 年 12 月 1 日",
+   "read": 5,
+   "layout": "guide"
+  }
+ },
+ {
+  "slug": "sydney-tourist-traps",
+  "kind": "出门玩",
+  "title": "游客在悉尼最常踩的 10 个坑",
+  "sub": "和本地人的替代方案，每一个都算了钱",
+  "intro": "悉尼最贵的往往不是最好的。花 $300 爬大桥，看到的风景跟 $40 的桥塔差不多；花 $100 坐游船，不如 $9 坐渡轮去 Manly。下面是游客最常踩的 10 个坑，每一个都写清楚坑在哪里、本地人怎么做、能省多少钱。爸妈和朋友来悉尼之前，转给他们。",
+  "src": {
+   "text": "据 BridgeClimb、Sydney Tower Eye、悉尼歌剧院、新州交通局、Featherdale、新州救生协会等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "花冤枉钱的",
+    "items": [
+     {
+      "name": "花 $300 多爬海港大桥",
+      "sub": "省 $300",
+      "text": "BridgeClimb 白天登顶成人 $354 到 $384，要三个多小时。想要同样的视野，去大桥东南角的桥塔，2026 年 5 月改成了 BridgeMuseum，平时成人 $39.95，12 月 25 日到 1 月 4 日旺季 $49.95。爬 200 级台阶到将近 90 米高，正对歌剧院。完全不想花钱，就沿着大桥东侧的人行道走过去，免费。",
+      "price": "",
+      "info": [
+       [
+        "爬桥",
+        "$354 起"
+       ],
+       [
+        "桥塔",
+        "$39.95"
+       ],
+       [
+        "走过去",
+        "免费"
+       ]
+      ]
+     },
+     {
+      "name": "当天买悉尼塔门票",
+      "sub": "省 $13",
+      "text": "Sydney Tower Eye 当天买成人 $42，平日提前一天上网买只要 $29。或者干脆不上去：天文台山 Observatory Hill 和 Mrs Macquarie's Chair 都能免费看海港全景。",
+      "price": "",
+      "info": [
+       [
+        "当天",
+        "$42"
+       ],
+       [
+        "提前",
+        "$29"
+       ]
+      ]
+     },
+     {
+      "name": "花钱坐海港游船",
+      "sub": "省 $50 以上",
+      "text": "最好的海港游船是公交渡轮。从环形码头坐 F1 去 Manly，30 分钟，经过歌剧院、海港大桥、悉尼港口，刷 Opal 不到 $10，周末还有每天封顶。去 Taronga 动物园也坐渡轮。",
+      "price": ""
+     },
+     {
+      "name": "在达令港吃饭",
+      "sub": "走 10 分钟",
+      "text": "达令港的餐厅贵在位置，味道普通。往东走 10 分钟就是唐人街和泰国城，往西过桥是 Pyrmont，同样的钱吃得好很多。",
+      "price": ""
+     },
+     {
+      "name": "机场坐火车付站台费",
+      "sub": "每人 $18.61",
+      "text": "从机场坐火车，每人每次多付 $18.61 站台费。一个人坐 420 路巴士到 Mascot 再转火车就能省掉；两个人以上直接排出租车，进 CBD 现在固定 $60。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "会白跑一趟的",
+    "items": [
+     {
+      "name": "想抱考拉",
+      "sub": "新州违法",
+      "text": "在新州，任何动物园都不能让游客抱考拉，这是法律。别信网上说悉尼能抱考拉的旅行团。想近距离接触，西边的 Featherdale 野生动物园可以摸一摸；真的想抱，要去昆士兰。",
+      "price": ""
+     },
+     {
+      "name": "只在外面看歌剧院",
+      "sub": "进去看",
+      "text": "歌剧院的官方导览一小时，提前订成人 $50，当天买 $55。更好的办法是买一场演出的便宜票，坐在里面听一场音乐会，比导览更值。至少也去 Opera Bar 坐着喝一杯，看着大桥。",
+      "price": ""
+     },
+     {
+      "name": "周末中午去 Bondi",
+      "sub": "早点去",
+      "text": "周末中午 Bondi 人挤人，停车一小时十块左右还找不到位。早上 7 点前去，或者走海岸步道去旁边的 Bronte 和 Tamarama，人少一半。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "会受伤的",
+    "items": [
+     {
+      "name": "不在红黄旗中间游泳",
+      "sub": "命比钱重要",
+      "text": "悉尼的海滩有很强的离岸流，看起来平静的水面反而最危险。永远在两面红黄旗中间游，那是救生员看得到的范围。救生员巡逻季到 2027 年 4 月 27 日，过了这个日期和每天的巡逻时间，大部分海滩没人看着。被离岸流卷走，不要往岸边硬游，举手呼救，或者顺着平行于岸的方向游出来。",
+      "price": ""
+     },
+     {
+      "name": "阴天不涂防晒",
+      "sub": "阴天也晒",
+      "text": "悉尼夏天的紫外线指数常常到 11 以上，是极高级别，阴天也一样，十几分钟就能晒伤。出门前涂 SPF50，每两小时补一次，戴帽子和墨镜。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "还有一条额外的：小费不是必须的。澳洲的服务员有最低工资，给不给小费完全随意。账单上周日和公众假期的附加费是合法的，但从 2026 年 10 月起，刷卡附加费已经不能收了，看到可以问一句。"
+   }
+  ],
+  "feature": {
+   "cover": "sydney-tourist-traps",
+   "vtitle": "游客最常/踩的坑",
+   "deck": "$300 爬大桥不如 $40 上桥塔，$100 坐游船不如 $9 坐渡轮去 Manly。游客在悉尼最常踩的 10 个坑，每一个都算了钱。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  },
+  "tags": [
+   "带爸妈"
+  ]
+ },
+ {
   "slug": "521-ratings",
   "kind": "出门吃",
   "title": "给 521 家店打完分，我发现了这些规律",
