@@ -667,6 +667,17 @@ def build(repo):
         if not os.path.exists(f) or open(f, encoding='utf8').read() != text:
             open(f, 'w', encoding='utf8').write(text)
         keep.add(str(d['id']))
+    import covers_gen
+    sp = os.path.join(repo, 'eat/sp')
+    os.makedirs(sp, exist_ok=True)
+    for d in D:
+        a = covers_gen.spot(d['n'], d['t'] + ' ' + (d.get('d') or ''), 's%d' % d['id'], d['t']).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+        f = os.path.join(sp, '%d.svg' % d['id'])
+        if not os.path.exists(f) or open(f, encoding='utf8').read() != a:
+            open(f, 'w', encoding='utf8').write(a)
+    for x in os.listdir(sp):
+        if x[:-4] not in keep and x[:-4] not in {str(d['id']) for d in D}:
+            os.remove(os.path.join(sp, x))
     gone = [x for x in os.listdir(root) if x not in keep]
     for x in gone:  # places taken off the site
         shutil.rmtree(os.path.join(root, x))
