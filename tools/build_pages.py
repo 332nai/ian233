@@ -364,7 +364,7 @@ def feature_page(t, names, others):
                     pins.append([n, it['pin'][0], it['pin'][1], name])
             info = it.get('info') or []
             if it.get('price'):
-                info = info + [['提示', it['price']]]
+                info = info + [['人均' if it['price'].startswith('人均') else ('价格' if '$' in it['price'] else '时间'), it['price'].replace('人均约 ', '约 ').replace('人均', '')]]
             dl = ('<dl>%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(a), e(b)) for a, b in info)) if info else ''
             sub = it.get('sub') or ''
             uid += 1
@@ -522,7 +522,7 @@ def topics_index(T):
 .chip a{display:flex;justify-content:center;align-items:center;padding:9px 4px;background:#fff;border:1.5px solid #141414;font:700 14px var(--sans);white-space:nowrap}
 @media(min-width:700px){.chip{grid-template-columns:repeat(6,1fr)}}
 .tgr{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-.tgr button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;background:#ece6db;font:600 13px var(--sans);color:#3a3631}
+.tgr button{all:unset;cursor:pointer;padding:5px 11px;border-radius:0;background:#ece6db;font:600 13px var(--sans);color:#3a3631}
 .tgr button.on{background:#141414;color:#fff}.tgr button:focus-visible{outline:2px solid #0078BF}
 .tgres{margin-top:26px;padding-top:14px;border-top:2px solid #141414}.tgg{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:14px}
 body.tgon .hz,body.tgon .hd2,body.tgon .mu,body.tgon .ks{display:none!important}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
