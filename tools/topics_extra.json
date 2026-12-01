@@ -7690,5 +7690,951 @@
   "tags": [
    "新店"
   ]
+ },
+ {
+  "slug": "blue-mountains",
+  "kind": "出门玩",
+  "title": "蓝山一日游吃什么",
+  "sub": "从 Leura 到 Blackheath，一路吃过去",
+  "intro": "蓝山离市区大约一小时车程，一百多年来一直是悉尼人周末出城的首选。看完三姐妹峰、走完步道，最该操心的其实是吃什么。这几家从早到晚排好了，开车或者坐火车到 Katoomba 都能走。",
+  "src": {
+   "text": "据 Destination NSW、Time Out、Australian Traveller 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "早上",
+    "items": [
+     {
+      "name": "Black Cockatoo Bakery",
+      "sub": "Katoomba 和 Lawson",
+      "text": "酸种面包做得扎实，酥皮点心层次分明，双层巧克力曲奇夹心和柠檬蛋白挞是招牌。开了两家，在 Katoomba 和 Lawson。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "176 Lurline Street, Katoomba"
+       ]
+      ]
+     },
+     {
+      "name": "Fidelity Coffee",
+      "sub": "Katoomba",
+      "text": "Katoomba 公认咖啡最好的一家。出发去步道前在这里买一杯，比景区里的稳很多。",
+      "price": ""
+     },
+     {
+      "name": "Little Sista",
+      "sub": "Leura",
+      "text": "复古装修的意式三明治小店，佛卡夏夹慢烤羊肉配酸奶酱，或者叠满意大利冷切肉，甜品装在罐头里。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "4/130 Megalong Street, Leura"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "中午",
+    "items": [
+     {
+      "name": "Victory Cafe",
+      "sub": "Blackheath",
+      "text": "开在 Blackheath 中心的老 Victory 剧院里，一边是咖啡馆，一边是古董店，吃完可以顺便逛。",
+      "price": ""
+     },
+     {
+      "name": "Tempus",
+      "sub": "Katoomba",
+      "text": "在 Echo Point 路上，按季节换菜单，看完三姐妹峰走过去就到。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "33 Echo Point Road, Katoomba"
+       ]
+      ]
+     },
+     {
+      "name": "Megalong Valley Tearooms",
+      "sub": "Megalong Valley",
+      "text": "开车下到山谷里的老茶室，适合想避开人群、慢慢吃一顿的时候。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "下午和晚上",
+    "items": [
+     {
+      "name": "Hydro Majestic",
+      "sub": "Medlow Bath",
+      "text": "悬崖边的百年老酒店，下午茶配一杯澳洲起泡酒，窗外就是 Megalong 山谷。想过生日或者带爸妈，这是最稳的一家。",
+      "price": ""
+     },
+     {
+      "name": "Mountain Culture",
+      "sub": "Katoomba",
+      "text": "蓝山第一家精酿酒吧，2019 年开在一栋 1912 年的老报馆里。走了一天，这里的啤酒和汉堡最解乏。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "23 Parke Street, Katoomba"
+       ]
+      ]
+     },
+     {
+      "name": "The Bootlegger Bar",
+      "sub": "Katoomba",
+      "text": "在 Katoomba 有名的装饰艺术风老楼 Niagara 里，路易斯安那风格的酒吧，适合不急着下山的晚上。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "不想开车就从 Central 坐蓝山线火车到 Katoomba，刷 Opal 就行，大约两个小时。山上比市区冷好几度，夏天也带件外套。"
+   }
+  ],
+  "feature": {
+   "cover": "blue-mountains",
+   "vtitle": "蓝山/吃什么",
+   "deck": "看完三姐妹峰，最该操心的是吃什么。从早上的酸种面包到晚上的精酿，蓝山一天这样吃。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "guide"
+  },
+  "tags": [
+   "出城",
+   "带爸妈"
+  ]
+ },
+ {
+  "slug": "hunter-valley",
+  "kind": "出门玩",
+  "title": "Hunter Valley 酒庄怎么选",
+  "sub": "澳洲最老的产酒区，一天去三四家",
+  "intro": "Hunter Valley 在悉尼西北边，开车大约两个小时，1820 年代就开始种葡萄，是澳洲最老的产酒区，现在有一百五十多个酒窖门店。选择太多反而难挑，下面按你想要的体验分好了。",
+  "src": {
+   "text": "据 Destination NSW、Gourmet Traveller、Halliday Wine Companion 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "第一次去",
+    "items": [
+     {
+      "name": "Audrey Wilkinson",
+      "sub": "风景最好",
+      "text": "山顶酒庄，三百六十度看葡萄园，是 Hunter 最好看的一家。带块野餐垫坐在草地上，比在吧台品酒更舒服。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "De Beyers Road, Pokolbin"
+       ]
+      ]
+     },
+     {
+      "name": "Mount Pleasant",
+      "sub": "老牌名庄",
+      "text": "Hunter 历史最久的名庄之一，老派的赛美蓉和西拉都是标杆。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "401 Marrowbone Road, Pokolbin"
+       ]
+      ]
+     },
+     {
+      "name": "Brokenwood",
+      "sub": "红酒",
+      "text": "红酒口碑最稳的一家，想喝好西拉就来这里。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "401 McDonalds Road, Pokolbin"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "想要小而精",
+    "items": [
+     {
+      "name": "Gundog Estate",
+      "sub": "小酒庄",
+      "text": "品酒室很小，服务很贴心，狗也欢迎。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "101 McDonalds Road, Pokolbin"
+       ]
+      ]
+     },
+     {
+      "name": "Harkham Wines",
+      "sub": "自然酒",
+      "text": "做自然酒，门店很随性，想试点不一样的就来。",
+      "price": ""
+     },
+     {
+      "name": "Lovedale 一带",
+      "sub": "人少",
+      "text": "这一片都是家族小酒庄，人少，常常能直接和酿酒师聊天。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "吃饭和带狗",
+    "items": [
+     {
+      "name": "Margan",
+      "sub": "Broke",
+      "text": "自家菜园和果园供应的帽子餐厅，夯土建筑的品酒室也很好看。想在酒庄吃一顿正经午饭，首选这家。",
+      "price": ""
+     },
+     {
+      "name": "Krinklewood",
+      "sub": "Broke",
+      "text": "生物动力法种植的有机酒庄，园子是法式普罗旺斯风格。",
+      "price": ""
+     },
+     {
+      "name": "Pepper Tree Wines",
+      "sub": "带狗",
+      "text": "可以带狗，草坪很大，适合全家一起去。",
+      "price": "",
+      "info": [
+       [
+        "地址",
+        "86 Halls Road, Pokolbin"
+       ],
+       [
+        "营业",
+        "每天早 9 点到下午 5 点"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "p": "一天最多去三四家，再多就喝不出区别了。热门酒庄品酒要提前预约。要喝酒就别自己开车，报个一日游或者订司机，大家都能放心品。"
+   }
+  ],
+  "feature": {
+   "cover": "hunter-valley",
+   "vtitle": "Hunter/酒庄",
+   "deck": "一百五十多家酒窖门店，第一次去该挑哪几家？按风景、红酒、小酒庄和带狗分好了。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "guide"
+  },
+  "tags": [
+   "出城",
+   "去约会"
+  ]
+ },
+ {
+  "slug": "southern-highlands",
+  "kind": "出门玩",
+  "title": "南高地周末怎么过",
+  "sub": "Bowral、Berrima、Mittagong",
+  "intro": "南高地在悉尼西南边，开车大约九十分钟，海拔将近七百米，比市区凉快。老石头房子、古董店、凉爽气候的葡萄酒，加上越来越好的餐厅，这里已经是很多悉尼人最常去的周末目的地。",
+  "src": {
+   "text": "据 Destination NSW、Gourmet Traveller、Concrete Playground 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "吃一顿好的",
+    "items": [
+     {
+      "name": "Eschalot",
+      "sub": "Berrima",
+      "text": "在 Berrima 开了二十年，是南高地的老招牌。点 Feed Me 套餐，交给主厨安排。",
+      "price": ""
+     },
+     {
+      "name": "Paste",
+      "sub": "Mittagong",
+      "text": "曼谷米其林餐厅 Paste 的夫妻主厨开在 Mittagong 的分店，一帽泰菜，专门为它跑一趟也值得。",
+      "price": ""
+     },
+     {
+      "name": "Onesta Cucina",
+      "sub": "Bowral",
+      "text": "家族经营的意大利菜，每天换菜单，土豆面疙瘩配羊肉酱是常客的最爱。",
+      "price": ""
+     },
+     {
+      "name": "Bistro Sociale",
+      "sub": "Bowral",
+      "text": "开在 Berida 酒店里的法式小馆，鸭肝酱、煎春鸡和炭烤大牛排。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "酒庄和酒",
+    "items": [
+     {
+      "name": "Bendooley Estate",
+      "sub": "Berrima",
+      "text": "餐厅开在 Berkelouw 古书仓库里，四周是整墙旧书，冬天有壁炉。",
+      "price": ""
+     },
+     {
+      "name": "Centennial Vineyards",
+      "sub": "Bowral",
+      "text": "菜单上很多食材来自酒庄自己的农场，配一杯凉爽气候的黑皮诺。",
+      "price": ""
+     },
+     {
+      "name": "Joadja Distillery",
+      "sub": "Joadja",
+      "text": "小批量威士忌和金酒，周末有导览和品鉴。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "早上",
+    "items": [
+     {
+      "name": "The Press Shop",
+      "sub": "Bowral",
+      "text": "老建筑里的早午餐店，用本地食材，Bowral 最受欢迎的咖啡馆之一。",
+      "price": ""
+     },
+     {
+      "name": "周末农夫市集",
+      "sub": "Bowral 和 Moss Vale",
+      "text": "Bowral 和 Moss Vale 周末都有农夫市集，本地蔬果、手工面包和鲜花，回悉尼前买一车。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "southern-highlands",
+   "vtitle": "南高地/周末",
+   "deck": "海拔七百米的凉快周末：米其林夫妻的泰菜、古书仓库里的餐厅、农夫市集，南高地这样过。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "guide"
+  },
+  "tags": [
+   "出城",
+   "带爸妈"
+  ]
+ },
+ {
+  "slug": "new-fish-market",
+  "kind": "在家吃",
+  "title": "新鱼市场怎么逛",
+  "sub": "Blackwattle Bay 新馆",
+  "intro": "2026 年 1 月 19 日，新的悉尼鱼市场在 Blackwattle Bay 开门，就在老市场隔壁。新馆超过两万六千平方米，有 42 家零售店和 19 家海鲜批发商，是南半球最大的鱼市场。波浪形屋顶上装了四百块太阳能板，晚上会亮灯。",
+  "src": {
+   "text": "据 Sydney Fish Market、NSW 政府、Urban List、Time Out 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "买海鲜",
+    "items": [
+     {
+      "name": "老字号海鲜摊",
+      "sub": "买生鲜",
+      "text": "Claudio's、Peter's Fish Market、Nicholas Seafood 都从老市场搬了过来，Christies Seafood 和 Musumeci Seafood 也在。生蚝、大虾、龙虾这些，越早去挑的越好。",
+      "price": ""
+     },
+     {
+      "name": "Blackwattle Deli",
+      "sub": "配菜",
+      "text": "熟食和配菜，买完海鲜在这里补齐柠檬、酱料和面包。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "坐下来吃",
+    "items": [
+     {
+      "name": "Lua",
+      "sub": "东南亚菜",
+      "text": "越南裔名厨 Luke Nguyen 的东南亚菜旗舰店。",
+      "price": ""
+     },
+     {
+      "name": "Tam Jiak",
+      "sub": "马来西亚菜",
+      "text": "Ho Jiak 主厨 Junda Khoo 的马来西亚菜。",
+      "price": ""
+     },
+     {
+      "name": "Ichie",
+      "sub": "日料",
+      "text": "日本料理和清酒吧，有拉面、丼饭和海鲜烧烤。",
+      "price": ""
+     },
+     {
+      "name": "touch_wood 和 Little Red Wine Bar",
+      "sub": "全天和喝一杯",
+      "text": "Dirty Red 团队开的全天餐厅，旁边是市场里第一家小酒吧，有杯卖葡萄酒和小盘冷切。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "甜的和咖啡",
+    "items": [
+     {
+      "name": "Cow & The Moon",
+      "sub": "冰淇淋",
+      "text": "从 Enmore 搬过来的冠军意式冰淇淋，每天现做，也有纯素和无麸质口味。",
+      "price": ""
+     },
+     {
+      "name": "Luneburger",
+      "sub": "面包",
+      "text": "德式面包老店。",
+      "price": ""
+     },
+     {
+      "name": "Stitch Coffee",
+      "sub": "咖啡",
+      "text": "自家烘豆，冷萃和抹茶是招牌。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "市场在 Bank Street 和 Pyrmont Bridge Road 路口。每天早上 7 点开门，周末晚上开得更晚，各家店营业时间不一样。圣诞前一周人最多，订海鲜拼盘要提前。"
+   }
+  ],
+  "feature": {
+   "cover": "new-fish-market",
+   "vtitle": "新鱼市场/怎么逛",
+   "deck": "新鱼市场开了快一年：哪几家摊买海鲜，哪几家餐厅坐下吃，冰淇淋和咖啡去哪。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "guide"
+  },
+  "tags": [
+   "新店",
+   "过节"
+  ]
+ },
+ {
+  "slug": "asian-grocers",
+  "kind": "在家吃",
+  "title": "悉尼亚超怎么选",
+  "sub": "东方超市、Thai Kee 和几个华人区",
+  "intro": "在悉尼买中餐食材不难，难的是知道去哪家。大连锁、唐人街老店、新开的大卖场，各有所长；再按菜系分，去对的区，能买到的东西差很多。",
+  "src": {
+   "text": "据 Shopping Centre News、Secret Sydney、Time Out 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "连锁和老店",
+    "items": [
+     {
+      "name": "东方超市 Tong Li",
+      "sub": "分店最多",
+      "text": "悉尼最有名的华人超市之一，在 Chatswood、唐人街、Ashfield、Rhodes、Burwood、Campsie 都有店，日常补货最方便。",
+      "price": ""
+     },
+     {
+      "name": "Thai Kee IGA",
+      "sub": "唐人街",
+      "text": "Market City 里的老牌亚超，中日韩和东南亚货都齐。",
+      "price": ""
+     },
+     {
+      "name": "Gong Grocer",
+      "sub": "CBD",
+      "text": "World Square 里的八百平方米新店，由 Thai Kee 的前合伙人开，装修更新，进口零食和特色货多。",
+      "price": ""
+     },
+     {
+      "name": "Kmall09",
+      "sub": "Lidcombe",
+      "text": "在 Lidcombe 购物中心，号称澳洲最大的亚洲超市，吃的、美妆、日用都有，每天早上 8 点半到晚上 9 点。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "按区去",
+    "items": [
+     {
+      "name": "Chatswood",
+      "sub": "北岸",
+      "text": "北岸的第二唐人街。Chatswood Chase 楼下的 Asian City 超市蔬果很全，North Willoughby 的 Horyen 还带肉铺。",
+      "price": ""
+     },
+     {
+      "name": "Eastwood 和 Campsie",
+      "sub": "中韩",
+      "text": "中韩超市密集，买韩国食材和中式调料都方便。",
+      "price": ""
+     },
+     {
+      "name": "Cabramatta",
+      "sub": "越南",
+      "text": "越南和东南亚食材最全，香草和河粉配料一次买齐。",
+      "price": ""
+     },
+     {
+      "name": "Harris Park 和 Lakemba",
+      "sub": "南亚和中东",
+      "text": "印度香料去 Harris Park，中东食材和清真肉铺去 Lakemba、Auburn。",
+      "price": ""
+     },
+     {
+      "name": "Melrose Central",
+      "sub": "新开",
+      "text": "Melrose Park 今年新开的商场，里面有韩国超市和亚洲美食街。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "大米、油、冷冻饺子这些重的，一个月去一次大店买齐；平时缺葱姜蒜，附近的 Woolworths 和 Coles 也有。不想跑可以用 Umall 这类线上亚超送货上门。"
+   }
+  ],
+  "feature": {
+   "cover": "asian-grocers",
+   "vtitle": "亚超/怎么选",
+   "deck": "东方超市、Thai Kee、新开的 Gong Grocer 和 Kmall09，再按菜系去对的区，悉尼买菜这样跑。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  }
+ },
+ {
+  "slug": "farmers-markets",
+  "kind": "在家吃",
+  "title": "周末去哪个农夫市集",
+  "sub": "周六和周日各有好去处",
+  "intro": "悉尼周末早上最舒服的事，是拎个袋子去农夫市集。见得到种菜的人，买得到当季的蔬果、面包和花，顺便喝杯咖啡、吃个早饭。市集大多中午前收摊，去晚了好东西就没了。",
+  "src": {
+   "text": "据 Destination NSW、Home Beautiful、Qantas Travel Insider 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "周六",
+    "items": [
+     {
+      "name": "Carriageworks Farmers Market",
+      "sub": "Eveleigh",
+      "text": "开在 1880 年代的火车厂里，由主厨 Mike McEnearney 策划，是悉尼最有名的农夫市集，摊位多，还有现场音乐。",
+      "price": "",
+      "info": [
+       [
+        "时间",
+        "每周六早 8 点到下午 1 点"
+       ],
+       [
+        "交通",
+        "Redfern 站走 10 分钟"
+       ]
+      ]
+     },
+     {
+      "name": "Orange Grove Market",
+      "sub": "Leichhardt",
+      "text": "在 Leichhardt 的小学操场里，本地农户、面包师和有机蔬果，周边居民的固定行程。",
+      "price": ""
+     },
+     {
+      "name": "Northside Produce Market",
+      "sub": "North Sydney",
+      "text": "每月第一和第三个周六，在 North Sydney 的公园里，花摊、有机肉、手工意面都好。",
+      "price": "",
+      "info": [
+       [
+        "时间",
+        "每月第 1 和第 3 个周六，早 8 点到中午 12 点"
+       ]
+      ]
+     },
+     {
+      "name": "Bondi Farmers Market",
+      "sub": "Bondi",
+      "text": "在 Bondi Beach 公立小学，风雨无阻，买完走几步就是海滩。",
+      "price": ""
+     },
+     {
+      "name": "Paddy's Markets",
+      "sub": "Haymarket",
+      "text": "唐人街旁的大仓库，周六变成蔬果市场，价格最便宜。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "周日",
+    "items": [
+     {
+      "name": "Marrickville Organic Food & Farmers Market",
+      "sub": "Marrickville",
+      "text": "每周日早上，有机蔬果之外还有古着、家居和植物，逛起来像赶集。",
+      "price": ""
+     },
+     {
+      "name": "Manly Fresh Produce Markets",
+      "sub": "Manly",
+      "text": "离 Manly 码头几步路，坐渡轮去正好顺路吃早饭。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "带上自己的袋子，有的摊只收现金。想买最好的面包和海鲜，开门半小时内到。"
+   }
+  ],
+  "feature": {
+   "cover": "farmers-markets",
+   "vtitle": "农夫/市集",
+   "deck": "周六去 Carriageworks 还是 Orange Grove？周日去哪？悉尼最值得早起的几个农夫市集。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  },
+  "tags": [
+   "应季",
+   "带孩子"
+  ]
+ },
+ {
+  "slug": "outdoor-cinema",
+  "kind": "出门玩",
+  "title": "夏天露天电影院",
+  "sub": "带上野餐，在星空下看电影",
+  "intro": "悉尼的夏天，最惬意的晚上是带一篮野餐，坐在草地上等天黑，然后看一场露天电影。这几家各有特色，日期和票价也不一样。",
+  "src": {
+   "text": "据 Moonlight Cinema、Destination NSW、Sydney Expert 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "",
+    "items": [
+     {
+      "name": "Moonlight Cinema",
+      "sub": "Centennial Park",
+      "text": "1995 年开始的老牌露天电影院，今年是第三十个年头。在 Centennial Park 的 Belvedere 圆形草坪上，可以自带吃的喝的，想舒服点就升级豆袋座。",
+      "price": "$27.50 起",
+      "info": [
+       [
+        "日期",
+        "2026 年 11 月 25 日到 2027 年 3 月 28 日"
+       ],
+       [
+        "场次",
+        "周二到周日，开场前 90 分钟开门"
+       ]
+      ]
+     },
+     {
+      "name": "Westpac OpenAir",
+      "sub": "Mrs Macquaries Point",
+      "text": "在 Mrs Macquaries Point，银幕背后就是歌剧院和海港大桥，有餐厅套票和预留座位，适合约会。",
+      "price": "",
+      "info": [
+       [
+        "日期",
+        "每年夏天，具体排期看官网"
+       ]
+      ]
+     },
+     {
+      "name": "MovinBed",
+      "sub": "Pyrmont",
+      "text": "在 Pyrmont Bay Park，躺在床上看电影。",
+      "price": "",
+      "info": [
+       [
+        "日期",
+        "2026 年 12 月 4 日到 2027 年 3 月 28 日"
+       ],
+       [
+        "开门",
+        "晚上 6 点半"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "p": "天黑得晚，电影一般 8 点多才开始。带件薄外套和驱蚊水，草地上夜里会凉。"
+   }
+  ],
+  "feature": {
+   "cover": "outdoor-cinema",
+   "vtitle": "露天/电影院",
+   "deck": "一篮野餐，一块草地，等天黑。悉尼这个夏天的露天电影院，日期和票价都在这里。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "list"
+  },
+  "tags": [
+   "应季",
+   "去约会"
+  ]
+ },
+ {
+  "slug": "lunar-new-year-2027",
+  "kind": "出门玩",
+  "title": "2027 年春节在悉尼",
+  "sub": "羊年，大年初一是 2 月 6 日",
+  "intro": "2027 年的大年初一是 2 月 6 日，星期六，羊年。悉尼的农历新年庆祝是亚洲以外规模最大的之一，从城里到西区、北区，好几个华人区都会办自己的庆典。",
+  "src": {
+   "text": "据悉尼市政府、Ryde 市政府、Destination NSW 等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "去哪看热闹",
+    "items": [
+     {
+      "name": "Sydney Lunar Festival",
+      "sub": "城里",
+      "text": "悉尼市政府主办的农历新年节，通常有街头派对、舞狮、龙舟和灯笼装置，主场在唐人街和 Darling Harbour 一带。2027 年的节目单会在新年前公布。",
+      "price": ""
+     },
+     {
+      "name": "Cabramatta 农历新年庆典",
+      "sub": "Cabramatta",
+      "text": "西区越南和华人社区最热闹的一天，有舞狮、文化表演和亚洲街头小吃。",
+      "price": "",
+      "info": [
+       [
+        "日期",
+        "2027 年 2 月 20 日，周六"
+       ],
+       [
+        "地点",
+        "Arthur Street"
+       ]
+      ]
+     },
+     {
+      "name": "Eastwood 农历新年节",
+      "sub": "Eastwood",
+      "text": "Ryde 市政府在 Eastwood 办的街头节，2026 年办在 2 月 28 日，晚上在 Eastwood Oval 最热闹。2027 年的日期还没公布。",
+      "price": ""
+     },
+     {
+      "name": "Market City",
+      "sub": "Haymarket",
+      "text": "唐人街的商场每年都有一个多月的免费活动，适合带孩子。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "吃年夜饭",
+    "items": [
+     {
+      "name": "提前订位",
+      "sub": "订位",
+      "text": "大年三十是 2 月 5 日，周五。好的粤菜酒楼和包间一月中就会订满，带爸妈的话越早越好。",
+      "price": ""
+     },
+     {
+      "name": "团年饭外卖",
+      "sub": "在家吃",
+      "text": "很多酒楼会推出年菜套餐和盆菜，可以外带回家吃，比堂食好订。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "lunar-new-year-2027",
+   "vtitle": "春节/羊年",
+   "deck": "大年初一是 2 月 6 日，周六。唐人街、Cabramatta、Eastwood，悉尼过羊年去哪看舞狮、在哪吃年夜饭。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "guide"
+  },
+  "tags": [
+   "过节",
+   "带爸妈"
+  ]
+ },
+ {
+  "slug": "first-month-sydney",
+  "kind": "悉尼生活",
+  "title": "刚来悉尼第一个月要办的事",
+  "sub": "手机、银行、税号、Medicare",
+  "intro": "刚落地悉尼，事情一大堆，顺序对了能省很多麻烦。下面按先后排好，具体要求以官方网站为准，每个人的签证情况不同。",
+  "src": {
+   "text": "据 Services Australia、Service NSW、澳洲税务局及各大学新生指南整理"
+  },
+  "body": [
+   {
+    "h": "第一周",
+    "items": [
+     {
+      "name": "手机卡",
+      "sub": "第一天",
+      "text": "机场和超市都能买到预付费 SIM 卡。先有本地号码，后面开银行账户、收验证码都要用。",
+      "price": ""
+     },
+     {
+      "name": "银行账户",
+      "sub": "六周以内",
+      "text": "到澳洲六周以内开户，一般只需要护照；过了六周要凑够多份身份证明，会麻烦很多。四大银行都可以网上先申请，到了再去网点核验。",
+      "price": ""
+     },
+     {
+      "name": "税号 TFN",
+      "sub": "尽早",
+      "text": "在澳洲税务局网站上免费申请。没有税号，工资会按最高税率预扣。",
+      "price": ""
+     },
+     {
+      "name": "Opal 卡",
+      "sub": "交通",
+      "text": "火车、巴士、渡轮、轻轨都能用，也可以直接刷银行卡或手机。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "第二到四周",
+    "items": [
+     {
+      "name": "Medicare",
+      "sub": "医疗",
+      "text": "永久居民和部分签证可以登记公立医疗。是否符合资格，看 Services Australia 的说明。",
+      "price": ""
+     },
+     {
+      "name": "myGov",
+      "sub": "政府账户",
+      "text": "把税务、Medicare 等政府服务连到一个账户里，以后报税、查记录都在这里。",
+      "price": ""
+     },
+     {
+      "name": "驾照",
+      "sub": "Service NSW",
+      "text": "在新州，拿永久居民身份的人需要在三个月内换新州驾照；临时签证持有人一般可以在签证有效期内用海外驾照，非英文驾照要带翻译件。具体去 Service NSW 确认。",
+      "price": ""
+     },
+     {
+      "name": "家庭医生",
+      "sub": "看病",
+      "text": "找一个固定的 GP，不少诊所可以直接用 Medicare 结账。半夜不舒服可以先打 healthdirect 热线问。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "p": "孩子上学的话，澳洲学年从 2 月到 12 月，分四个学期，公立学校按住址划片。"
+   }
+  ],
+  "feature": {
+   "cover": "first-month-sydney",
+   "vtitle": "第一个月/要办的事",
+   "deck": "手机卡、银行、税号、Opal、Medicare、驾照。刚到悉尼的第一个月，按这个顺序办最省事。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "guide"
+  }
+ },
+ {
+  "slug": "beaches-guide",
+  "kind": "出门玩",
+  "title": "悉尼海滩怎么选",
+  "sub": "安全、交通和适合谁",
+  "intro": "悉尼有一百多个海滩，但适合游泳的、适合带孩子的、适合拍照的，不是同一批。2026 至 2027 年的救生员巡逻季从 9 月 26 日到明年 4 月 26 日，下水前先看这几条。",
+  "src": {
+   "text": "据 Surf Life Saving NSW、NSW 政府、Waverley 市政府等公开资料整理"
+  },
+  "body": [
+   {
+    "h": "先记住",
+    "items": [
+     {
+      "name": "在红黄旗之间游",
+      "sub": "最重要",
+      "text": "红黄旗标出的是有人看守、相对安全的区域。没有旗就别下水。",
+      "price": ""
+     },
+     {
+      "name": "看巡逻时间",
+      "sub": "巡逻",
+      "text": "志愿救生员周末和公众假期在新州 129 个海滩巡逻，平日由市政府的救生员看守。Bondi、Bronte、Tamarama 所在的 Waverley 夏天每天早 6 点到晚 7 点都有人。",
+      "price": ""
+     },
+     {
+      "name": "离岸流和蓝瓶僧帽水母",
+      "sub": "危险",
+      "text": "看起来最平静、没有浪的那一段，往往就是离岸流。被冲走别硬游回岸，举手求救。蓝色小水母蜇人很疼，海滩上有警示牌就小心。",
+      "price": ""
+     },
+     {
+      "name": "下载 Beachsafe",
+      "sub": "工具",
+      "text": "官方应用能查每个海滩的巡逻时间、水质和警示。今年 6 月 Coogee 发生过鲨鱼伤人事件，留意现场的通知。",
+      "price": ""
+     }
+    ]
+   },
+   {
+    "h": "按需求选",
+    "items": [
+     {
+      "name": "Bondi",
+      "sub": "第一次来",
+      "text": "最有名也最挤，旁边有 Icebergs 海水泳池。从 Bondi Junction 坐 333 路巴士。",
+      "price": ""
+     },
+     {
+      "name": "Bronte",
+      "sub": "带孩子",
+      "text": "有海水泳池和大草坪，烧烤台多，适合一家人待一天。",
+      "price": ""
+     },
+     {
+      "name": "Manly 和 Shelly Beach",
+      "sub": "坐渡轮",
+      "text": "从 Circular Quay 坐渡轮过去，路上就是风景。Shelly Beach 在海湾里，水很平，适合浮潜。",
+      "price": ""
+     },
+     {
+      "name": "Balmoral",
+      "sub": "风平浪静",
+      "text": "在海港里面，几乎没有浪，最适合小孩和不太会游泳的人。",
+      "price": ""
+     },
+     {
+      "name": "Cronulla",
+      "sub": "坐火车",
+      "text": "T4 线火车直达，是唯一能坐火车到的大海滩。",
+      "price": ""
+     }
+    ]
+   }
+  ],
+  "feature": {
+   "cover": "beaches-guide",
+   "vtitle": "海滩/怎么选",
+   "deck": "在红黄旗之间游，看巡逻时间，认得离岸流。悉尼几个海滩，带孩子、坐渡轮、坐火车各去哪。",
+   "date": "2026 年 12 月 1 日",
+   "read": 3,
+   "layout": "guide"
+  },
+  "tags": [
+   "应季",
+   "带孩子"
+  ]
  }
 ]
