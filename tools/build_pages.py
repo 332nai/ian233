@@ -493,7 +493,10 @@ def topic_page(t, names, others):
 """
 
 
-def topics_index(T):
+KSLUG = {'出门吃': 'eat', '喝一杯': 'drink', '出门玩': 'play', '逛街区': 'area', '在家吃': 'home', '悉尼生活': 'life'}
+
+
+def topics_index(T, kind=None):
     def meta(t):
         f = t.get('feature') or {}
         return f.get('deck', t['sub']), f.get('read', 5), f.get('vtitle', t['title'])
@@ -506,13 +509,16 @@ def topics_index(T):
     hero = by.get(FEATURED[0])
     must = [by[s] for s in FEATURED[1:3] if s in by]
     used = {hero['slug']} | {t['slug'] for t in must}
-    chips = ''.join('<a href="#k-%d">%s<i>%d</i></a>' % (i, k, sum(1 for t in T if in_kind(t, k))) for i, k in enumerate(KIND_ORDER) if any(in_kind(t, k) for t in T))
+    chips = ''.join('<a%s href="/eat/t/k/%s/">%s<i>%d</i></a>' % (' class="on" aria-current="page"' if k == kind else '', KSLUG.get(k, 'eat'), k, sum(1 for t in T if in_kind(t, k))) for i, k in enumerate(KIND_ORDER) if any(in_kind(t, k) for t in T))
     secs = ''
     for i, k in enumerate(KIND_ORDER):
         ts = [t for t in T if in_kind(t, k)]
         if ts:
-            secs += '<section class="ks" id="k-%d"><div class="ksh"><h2>%s</h2><p>%s</p></div><div class="krow">%s</div></section>' % (i, k, KIND_LINE[k], ''.join(card(t) for t in ts))
-    tags = [g for g in TAG_ORDER if any(g in (t.get('tags') or []) for t in T)]
+            secs += '<section class="ks" id="k-%d"><div class="ksh"><h2><a href="/eat/t/k/%s/">%s</a></h2><p>%s</p><a class="kall" href="/eat/t/k/%s/">全部 %d 篇</a></div><div class="krow">%s</div></section>' % (i, KSLUG.get(k, 'eat'), k, KIND_LINE[k], KSLUG.get(k, 'eat'), len(ts), ''.join(card(t) for t in ts))
+    pool = [t for t in T if in_kind(t, kind)] if kind else T
+    if kind:
+        secs = '<section class="ks kpg"><div class="tgg">%s</div></section>' % ''.join(card(t) for t in pool)
+    tags = [g for g in TAG_ORDER if any(g in (t.get('tags') or []) for t in pool)]
     tagrow = '<nav class="tgr">' + ''.join('<button data-t="%s">%s</button>' % (g, g) for g in tags) + '</nav>'
     deck, rd, vt = meta(hero)
     css = """
@@ -524,6 +530,10 @@ def topics_index(T):
 .tgr{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .tgr button{all:unset;cursor:pointer;padding:5px 11px;border-radius:0;background:#ece6db;font:600 13px var(--sans);color:#3a3631}
 .tgr button.on{background:#141414;color:#fff}.tgr button:focus-visible{outline:2px solid #0078BF}
+.chip a.on{background:#141414;color:#fff}.chip a.on i{color:#FFE800}
+.mh .up{font:600 14px var(--sans);color:#8a8580}.mh .up:after{content:' /'}
+.ksh{position:relative}.ksh h2 a{color:inherit}.ksh .kall{position:absolute;right:0;top:4px;font:600 13.5px var(--sans);color:#a3301f}
+.kpg{border-top:0;margin-top:20px;padding-top:0}.kpg .tgg{margin-top:0}
 .tgres{margin-top:26px;padding-top:14px;border-top:2px solid #141414}.tgg{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:14px}
 body.tgon .hz,body.tgon .hd2,body.tgon .mu,body.tgon .ks{display:none!important}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
 .hz{display:block;position:relative;margin:18px -18px 0;height:min(74vh,600px);min-height:440px;overflow:hidden;background:#F7F3EC}
@@ -543,17 +553,23 @@ body.tgon .hz,body.tgon .hd2,body.tgon .mu,body.tgon .ks{display:none!important}
 .krow .kc{flex:none;width:min(44vw,210px);scroll-snap-align:start}
 @media(min-width:700px){.krow{flex-wrap:wrap;overflow:visible}.krow .kc{width:calc(33.3% - 10px)}}
 """
-    h = head('专题 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '')
+    if kind:
+        body = secs
+    else:
+        body = ('<a class="hz" href="/eat/t/%s/"><img src="/eat/cv/%s.svg" alt=""><span class="nw">本期主打</span><h2 class="vt">%s</h2></a>'
+                '<a class="hd2" href="/eat/t/%s/" style="display:block"><b>%s</b><p>%s</p><span>%s，读完约 %d 分钟</span></a>'
+                '<section class="mu"><h2>本周必读</h2>%s</section>%s') % (hero['slug'], hero['slug'], '<br>'.join(e(x) for x in vt.split('/')), hero['slug'], e(hero['title']), e(deck), e(hero['kind']), rd, ''.join(card(t, 'mc') for t in must), secs)
+    if kind:
+        h = head('%s 专题 悉尼小报' % kind, '悉尼小报专题，%s：%s。' % (kind, KIND_LINE[kind]), SITE + '/eat/t/k/%s/' % KSLUG[kind], '')
+    else:
+        h = head('专题 悉尼小报', '悉尼吃喝玩乐专题：海景餐厅、深夜食堂、精酿地图、跨年烟花、各区吃什么。', SITE + '/eat/t/', '')
     h = h.replace('</head>', '<style>' + css + '</style>\n</head>', 1)
     return h + f"""<main>
- <div class="mh"><h1>专题</h1></div>
+ <div class="mh">{('<a class="up" href="/eat/t/">专题</a><h1>' + e(kind) + '</h1><p>' + e(KIND_LINE[kind]) + '，' + str(len(pool)) + ' 篇</p>') if kind else '<h1>专题</h1>'}</div>
  <nav class="chip">{chips}</nav>
  {tagrow}
  <section class="tgres" hidden><div class="ksh"><h2></h2></div><div class="tgg"></div></section>
- <a class="hz" href="/eat/t/{hero['slug']}/"><img src="/eat/cv/{hero['slug']}.svg" alt=""><span class="nw">本期主打</span><h2 class="vt">{'<br>'.join(e(x) for x in vt.split('/'))}</h2></a>
- <a class="hd2" href="/eat/t/{hero['slug']}/" style="display:block"><b>{e(hero['title'])}</b><p>{e(deck)}</p><span>{e(hero['kind'])}，读完约 {rd} 分钟</span></a>
- <section class="mu"><h2>本周必读</h2>{''.join(card(t, 'mc') for t in must)}</section>
- {secs}
+ {body}
  <div class="more"><a href="/eat/">首页</a><a href="/eat/app/#map">地图</a><a href="/eat/ai/">问 AI 搭子</a></div>
  <footer>悉尼小报 ian233.com</footer>
 </main>
@@ -600,6 +616,12 @@ def build_topics(repo, D):
         if t.get('feature'):
             shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'covers', t['feature']['cover'] + '.svg'), os.path.join(cv, t['slug'] + '.svg'))
     open(os.path.join(root, 'index.html'), 'w', encoding='utf8').write(topics_index(T))
+    for k, sl in KSLUG.items():
+        if any(in_kind(t, k) for t in T):
+            kp = os.path.join(root, 'k', sl)
+            os.makedirs(kp, exist_ok=True)
+            open(os.path.join(kp, 'index.html'), 'w', encoding='utf8').write(topics_index(T, k))
+    keep.add('k')
     for x in os.listdir(root):
         if os.path.isdir(os.path.join(root, x)) and x not in keep:
             shutil.rmtree(os.path.join(root, x))
