@@ -177,8 +177,18 @@ pg.querySelector('.shr').onclick=async()=>{{const u=location.href.split('#')[0];
 """
 
 
-KIND = {'吃': ('#fbd9c9', '#8a3a1c'), '喝': ('#f7e6a3', '#6a5410'), '玩': ('#d8e8f6', '#1d4a73'), '街区': ('#d6eedc', '#1f5b33')}
-KIND_ORDER = ['吃', '喝', '玩', '街区']
+KIND = {'排行榜': ('#fbd9c9', '#8a3a1c'), '新店速递': ('#ffd6ec', '#8a1d55'), '应季吃': ('#fff3a8', '#6a5410'), '过节去哪': ('#d8e8f6', '#1d4a73'),
+        '和谁去': ('#f3dccb', '#7a3b1a'), '逛街区': ('#d6eedc', '#1f5b33'), '周末出城': ('#d4ecf0', '#13525e'), '在家吃': ('#efe4d0', '#5e4a24'),
+        '悉尼生活': ('#e4e0f3', '#3b2f73'), '喝一杯': ('#f7e6a3', '#6a5410')}
+KIND_ORDER = ['排行榜', '新店速递', '应季吃', '过节去哪', '和谁去', '逛街区', '周末出城', '在家吃', '悉尼生活', '喝一杯']
+KIND_LINE = {'排行榜': '排名和比价', '新店速递': '最近开了什么', '应季吃': '这个月该吃什么', '过节去哪': '日历上的大日子',
+             '和谁去': '带爸妈、去约会、带孩子、一个人', '逛街区': '一个区一个区地吃过去', '周末出城': '开车一两小时的周末',
+             '在家吃': '买菜、超市和外卖', '悉尼生活': '华人视角的城市知识', '喝一杯': '咖啡、精酿和鸡尾酒'}
+CH_KINDS = {'eat': ['排行榜', '新店速递', '应季吃', '和谁去', '在家吃'], 'drink': ['喝一杯'], 'play': ['过节去哪', '悉尼生活', '周末出城'], 'area': ['逛街区']}
+
+
+def in_kind(t, k):
+    return t['kind'] == k or (k == '和谁去' and bool(t.get('tags')))
 FEATURED = ['december-2026', 'five-stars', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
 
 TCSS = CSS + """
@@ -439,7 +449,7 @@ def topic_page(t, names, others):
         txt = e(left)
         if hit:
             txt = '<a href="/eat/s/%d/">%s</a>' % (hit, txt)
-        elif t['kind'] != '玩' and re.search(r'[A-Za-z]', name) and len(name) <= 40:
+        elif t['kind'] not in ('过节去哪', '悉尼生活', '应季吃') and re.search(r'[A-Za-z]', name) and len(name) <= 40:
             sub = (it or {}).get('sub') or ''
             m = re.search(r',\s*([A-Za-z][A-Za-z ]+)$', sub) or re.search(r'[\u2003\s]([A-Z][A-Za-z ]+)$', sub)
             where = m.group(1) if m else AREA.get(t['slug'], '')
@@ -483,22 +493,21 @@ def topics_index(T):
     def meta(t):
         f = t.get('feature') or {}
         return f.get('deck', t['sub']), f.get('read', 5), f.get('vtitle', t['title'])
-    def card(t, cls='kc'):
+    def card(t, cls='kc', lab=None):
         deck, rd, vt = meta(t)
+        lab = lab or t['kind']
         return ('<a class="%s" href="/eat/t/%s/"><span class="kv"><img src="/eat/cv/%s.svg" alt="" loading="lazy"></span>'
-                '<span class="kk">%s，读完约 %d 分钟</span><b>%s</b><span class="kd">%s</span></a>') % (cls, t['slug'], t['slug'], e(t['kind']), rd, e(t['title']), e(deck))
+                '<span class="kk">%s，读完约 %d 分钟</span><b>%s</b><span class="kd">%s</span></a>') % (cls, t['slug'], t['slug'], e(lab), rd, e(t['title']), e(deck))
     by = {t['slug']: t for t in T}
     hero = by.get(FEATURED[0])
     must = [by[s] for s in FEATURED[1:3] if s in by]
     used = {hero['slug']} | {t['slug'] for t in must}
-    names = {'吃': '吃', '喝': '喝', '玩': '玩', '街区': '街区指南'}
-    lines = {'吃': '价格表、榜单和值得专门跑一趟的店', '喝': '咖啡、精酿和鸡尾酒', '玩': '节日、花季、展览和老悉尼的故事', '街区': '一个区一个区地吃过去'}
-    chips = ''.join('<a href="#k-%d">%s<i>%d</i></a>' % (i, names[k], sum(1 for t in T if t['kind'] == k)) for i, k in enumerate(KIND_ORDER))
+    chips = ''.join('<a href="#k-%d">%s<i>%d</i></a>' % (i, k, sum(1 for t in T if in_kind(t, k))) for i, k in enumerate(KIND_ORDER) if any(in_kind(t, k) for t in T))
     secs = ''
     for i, k in enumerate(KIND_ORDER):
-        ts = [t for t in T if t['kind'] == k]
+        ts = [t for t in T if in_kind(t, k)]
         if ts:
-            secs += '<section class="ks" id="k-%d"><div class="ksh"><h2>%s</h2><p>%s</p></div><div class="krow">%s</div></section>' % (i, names[k], lines[k], ''.join(card(t) for t in ts))
+            secs += '<section class="ks" id="k-%d"><div class="ksh"><h2>%s</h2><p>%s</p></div><div class="krow">%s</div></section>' % (i, k, KIND_LINE[k], ''.join(card(t, lab='，'.join(t.get('tags') or []) if k == '和谁去' else None) for t in ts))
     deck, rd, vt = meta(hero)
     css = """
 .mh{padding:18px 0 4px}.mh h1{margin:0;font:900 56px/1 "Noto Serif SC",serif;letter-spacing:.02em}
@@ -557,7 +566,7 @@ def build_topics(repo, D):
     os.makedirs(root, exist_ok=True)
     keep = set()
     for i, t in enumerate(T):
-        others = [o for o in T if o['slug'] != t['slug'] and (o['kind'] == t['kind'] or o['slug'] in FEATURED[:3])][:4]
+        others = [o for o in T if o['slug'] != t['slug'] and (o['kind'] == t['kind'] or set(o.get('tags') or []) & set(t.get('tags') or []) or o['slug'] in FEATURED[:3])][:4]
         p = os.path.join(root, t['slug'])
         os.makedirs(p, exist_ok=True)
         open(os.path.join(p, 'index.html'), 'w', encoding='utf8').write(topic_page(t, names, others))
@@ -573,7 +582,7 @@ def build_topics(repo, D):
             shutil.rmtree(os.path.join(root, x))
     order = [s for s in FEATURED if any(t['slug'] == s for t in T)] + [t['slug'] for t in T if t['slug'] not in FEATURED]
     by = {t['slug']: t for t in T}
-    idx = [{'slug': s, 'kind': by[s]['kind'], 'title': by[s]['title'], 'sub': by[s]['sub'], 'deck': (by[s].get('feature') or {}).get('deck', ''), 'cv': bool(by[s].get('feature'))} for s in order]
+    idx = [{'slug': s, 'kind': by[s]['kind'], 'tags': by[s].get('tags', []), 'title': by[s]['title'], 'sub': by[s]['sub'], 'deck': (by[s].get('feature') or {}).get('deck', ''), 'cv': bool(by[s].get('feature'))} for s in order]
     open(os.path.join(repo, 'eat/topics.json'), 'w', encoding='utf8').write(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
     print('eat/t/<slug>/              %4d topic pages' % len(T))
     return [t['slug'] for t in T]
@@ -601,12 +610,12 @@ CCSS = TCSS + """
 
 def channel_page(ch, D, T):
     slug, name, line, cats, bg, fg = ch
-    kind = {'eat': '吃', 'drink': '喝', 'play': '玩', 'area': '街区'}[slug]
+    kinds = CH_KINDS[slug]
     chips = ''.join('<a href="/eat/app/?c=%s#list">%s<span>%d</span></a>' % (c, CNAME[c], sum(1 for d in D if d.get('c') == c)) for c in cats)
     picks = sorted([d for d in D if d.get('c') in cats and d.get('r') == '5'], key=lambda d: d.get('dt') or '', reverse=True)[:8]
     pk = ''.join('<a href="/eat/s/%d/"><i style="background:%s;color:%s">%s</i><div><b>%s</b><span>%s %s</span></div><em>★★★★★</em></a>' % (
         d['id'], pal(d['t'])[0], pal(d['t'])[1], e(dish(d)[:2]), e(d['n']), e(d['t']), e(plain(d['a']))) for d in picks)
-    ts = [t for t in T if t['kind'] == kind]
+    ts = [t for t in T if t['kind'] in kinds]
     tl = ''.join('<a class="tc" href="/eat/t/%s/" style="background:%s;color:%s"><b>%s</b><span>%s</span></a>' % (t['slug'], bg, fg, e(t['title']), e(t['sub'])) for t in ts)
     url = '%s/eat/c/%s/' % (SITE, slug)
     h = head('%s 悉尼小报' % name, '悉尼小报 %s：%s' % (name, line), url, '')

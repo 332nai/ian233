@@ -10,6 +10,7 @@ OUT = os.path.join(REPO, 'eat/og')
 CACHE = os.path.join(REPO, 'tools/og_cache.json')
 PORT = 8791
 KIND = {'吃': ('#fbd9c9', '#8a3a1c', '面 饭'), '喝': ('#f7e6a3', '#6a5410', '咖啡'), '玩': ('#d8e8f6', '#1d4a73', '星'), '街区': ('#d6eedc', '#1f5b33', '韩')}
+from build_pages import KIND as TK
 
 
 def plain(a):
@@ -27,7 +28,7 @@ def jobs():
     src = os.path.join(REPO, 'tools/topics.json')
     T = json.load(open(src, encoding='utf8')) if os.path.exists(src) else []
     for t in T:
-        bg, fg, _ = KIND[t['kind']]
+        bg, fg = TK.get(t['kind'], KIND['吃'][:2])
         yield 't-' + t['slug'], 'topic', {'bg': bg, 'fg': fg, 'seed': '/eat/t/%s/' % t['slug'], 'pat': t['title'], 'kind': t['kind'], 'title': t['title'], 'sub': t['sub']}
     for slug, name, line in [('eat', '吃', '餐厅、小馆、甜品，按菜系找'), ('drink', '喝', '咖啡、精酿、鸡尾酒'), ('play', '玩', '烟花、花季、水果季、老街故事'), ('area', '街区', '一个区一个区地吃过去')]:
         bg, fg, pat = KIND[{'eat': '吃', 'drink': '喝', 'play': '玩', 'area': '街区'}[slug]]
