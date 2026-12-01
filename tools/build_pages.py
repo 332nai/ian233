@@ -533,7 +533,7 @@ def topics_index(T, kind=None):
 .chip a.on{background:#141414;color:#fff}.chip a.on i{color:#FFE800}
 .mh .up{font:600 14px var(--sans);color:#8a8580}.mh .up:after{content:' /'}
 .ksh{position:relative}.ksh h2 a{color:inherit}.ksh .kall{position:absolute;right:0;top:4px;font:600 13.5px var(--sans);color:#a3301f}
-.kpg{border-top:0;margin-top:20px;padding-top:0}.kpg .tgg{margin-top:0}
+.kpg{border-top:0;margin-top:20px;padding-top:0}.kpg .tgg{margin-top:0;grid-template-columns:1fr;gap:30px}.kpg .kv{aspect-ratio:4/3}.kpg .kc b{font-size:21px}.kpg .kd{font-size:15px;-webkit-line-clamp:2}
 .tgres{margin-top:26px;padding-top:14px;border-top:2px solid #141414}.tgg{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:14px}
 body.tgon .hz,body.tgon .hd2,body.tgon .mu,body.tgon .ks{display:none!important}.chip a i{font-style:normal;color:#FF48B0;margin-left:6px}
 .hz{display:block;position:relative;margin:18px -18px 0;height:min(74vh,600px);min-height:440px;overflow:hidden;background:#F7F3EC}
