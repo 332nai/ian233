@@ -1059,14 +1059,22 @@ const svg=$('#map'), wrap=$('#mapWrap');
 let vb;
 function fit(){const r0=wrap.getBoundingClientRect();const PW=isDT()?470:0;const r={width:r0.width-PW,height:r0.height};const xs=pins.map(p=>p[1].xy[0]),ys=pins.map(p=>p[1].xy[1]);const x0=Math.min(...xs)-20,x1=Math.max(...xs)+20,y0=Math.min(...ys)-40,y1=Math.max(...ys)+40;let w=x1-x0,h=y1-y0;const cx=(x0+x1)/2,cy=(y0+y1)/2;if(w/h<r.width/r.height)w=h*r.width/r.height;else h=w*r.height/r.width;if(PW){const W2=w*r0.width/r.width;vb={x:cx-w/2,y:cy-h/2,w:W2,h};}else vb={x:cx-w/2,y:cy-h/2,w,h};setVB()}
 function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const s=vb.w/wrap.getBoundingClientRect().width;
-  pins.forEach(([g,d])=>g.setAttribute('transform',`translate(${d.xy[0]},${d.xy[1]}) scale(${s})`));
+  spreadPins(s);pins.forEach(([g,d])=>g.setAttribute('transform',`translate(${d.xy[0]+(d._ox||0)},${d.xy[1]+(d._oy||0)}) scale(${s})`));
   document.querySelectorAll('.lab').forEach(t=>{t.setAttribute('font-size',12*s);t.style.display=(t.dataset.m==='1'&&vb.w>320)?'none':''});placeLabels();try{clusterize()}catch(e){};schedList();try{schedPeek()}catch(e){}const o=Math.max(0,Math.min(1,(vb.w-200)/250));document.querySelectorAll('.wat').forEach(w=>w.style.opacity=o)}
+
+/* fan out pins that still sit on top of each other when zoomed in */
+function spreadPins(s){const vis=[];pins.forEach(([g,d])=>{d._ox=0;d._oy=0;if(d.xy&&g.style.display!=='none')vis.push(d)});
+ if(vb.w>=95)return;const R=22,used=new Set();vis.sort((a,b)=>a.xy[0]-b.xy[0]);
+ for(let i=0;i<vis.length;i++){if(used.has(i))continue;const grp=[vis[i]];used.add(i);
+  for(let j=i+1;j<vis.length&&(vis[j].xy[0]-vis[i].xy[0])/s<R;j++){if(used.has(j))continue;if(Math.hypot(vis[j].xy[0]-vis[i].xy[0],vis[j].xy[1]-vis[i].xy[1])/s<R){grp.push(vis[j]);used.add(j)}}
+  if(grp.length<2)continue;const cx=grp.reduce((a,d)=>a+d.xy[0],0)/grp.length,cy=grp.reduce((a,d)=>a+d.xy[1],0)/grp.length,rad=Math.max(13,grp.length*5)*s;
+  grp.forEach((d,k)=>{const a=-Math.PI/2+k*2*Math.PI/grp.length;d._ox=cx+rad*Math.cos(a)-d.xy[0];d._oy=cy+rad*Math.sin(a)-d.xy[1]})}}
 function placeLabels(){const show=vb.w<150;const r=wrap.getBoundingClientRect();const sx=r.width/vb.w;const boxes=[];
   if(show)document.querySelectorAll('.lab').forEach(l=>{if(l.style.display==='none')return;const x=(+l.getAttribute('x')-vb.x)*sx,y=(+l.getAttribute('y')-vb.y)*sx,w=l.textContent.length*6.5;boxes.push([x-w/2,y-12,x+w/2,y+3])});
-  if(show)pins.forEach(([g,d])=>{if(g.style.display==='none')return;const x=(d.xy[0]-vb.x)*sx,y=(d.xy[1]-vb.y)*sx;boxes.push([x-6,y-6,x+6,y+6])});
+  if(show)pins.forEach(([g,d])=>{if(g.style.display==='none')return;const x=(d.xy[0]+(d._ox||0)-vb.x)*sx,y=(d.xy[1]+(d._oy||0)-vb.y)*sx;boxes.push([x-6,y-6,x+6,y+6])});
   const ord=pins.slice().sort((a,b)=>RO.indexOf(a[1].r)-RO.indexOf(b[1].r));
   ord.forEach(([g,d])=>{const t=g.querySelector('.pl');if(!t)return;t.style.display='none';if(!show||g.style.display==='none')return;
-    const x=(d.xy[0]-vb.x)*sx,y=(d.xy[1]-vb.y)*sx;if(x<-120||y<-30||x>r.width+120||y>r.height+30)return;
+    const x=(d.xy[0]+(d._ox||0)-vb.x)*sx,y=(d.xy[1]+(d._oy||0)-vb.y)*sx;if(x<-120||y<-30||x>r.width+120||y>r.height+30)return;
     const ls=t.querySelectorAll('tspan');let w=0;ls.forEach(s=>w=Math.max(w,[...s.textContent].reduce((a,c)=>a+(/[㐀-鿿]/.test(c)?11.5:6.4),0)));
     const top=y-(ls.length>1?13:9),bh=ls.length*13+2;
     const R=[x+9,top,x+11+w,top+bh],L=[x-11-w,top,x-9,top+bh];
@@ -1074,7 +1082,7 @@ function placeLabels(){const show=vb.w<150;const r=wrap.getBoundingClientRect();
     let side=null;if(free(R))side='R';else if(free(L))side='L';if(!side)return;
     boxes.push(side==='R'?R:L);const X=side==='R'?10:-10;t.setAttribute('text-anchor',side==='R'?'start':'end');ls.forEach(s=>s.setAttribute('x',X));t.style.display=''})}
 function zoomAt(f,px,py){const r=wrap.getBoundingClientRect();const mx=vb.x+(px-r.left)/r.width*vb.w,my=vb.y+(py-r.top)/r.height*vb.h;
-  const nw=Math.min(Math.max(vb.w*f,25),2200),k=nw/vb.w;vb={x:mx-(mx-vb.x)*k,y:my-(my-vb.y)*k,w:nw,h:vb.h*k};setVB()}
+  const nw=Math.min(Math.max(vb.w*f,8),2200),k=nw/vb.w;vb={x:mx-(mx-vb.x)*k,y:my-(my-vb.y)*k,w:nw,h:vb.h*k};setVB()}
 const pts=new Map();let moved=false,last=null,downT=null;
 svg.addEventListener('pointerdown',e=>{try{svg.setPointerCapture(e.pointerId)}catch(_){};pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;downT=e.target;last=null});
 svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const r=wrap.getBoundingClientRect();
@@ -1709,7 +1717,7 @@ setTimeout(()=>{try{XV()}catch(e){}},60);
 {const f=()=>{const n=D.filter(d=>d.r!=='X').length,el=document.querySelector('#dr .dr-f span');if(el)el.textContent=''};f();const o=applyLang;applyLang=function(){o.apply(this,arguments);f()}}
 /* ===== map redesign: clusters, smooth zoom, locate, peek cards, selection ===== */
 function animVB(b,ms){const a={...vb},t0=performance.now();ms=RM?1:(ms||420);cancelAnimationFrame(window._avb);const st=n=>{let t=Math.min(1,(n-t0)/ms);t=1-Math.pow(1-t,3);vb={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,w:a.w+(b.w-a.w)*t,h:a.h+(b.h-a.h)*t};setVB();if(t<1)window._avb=requestAnimationFrame(st)};window._avb=requestAnimationFrame(st)}
-function zoomTo(f,px,py){const r=wrap.getBoundingClientRect(),mx=vb.x+(px-r.left)/r.width*vb.w,my=vb.y+(py-r.top)/r.height*vb.h,nw=Math.min(Math.max(vb.w*f,25),2200),k=nw/vb.w;animVB({x:mx-(mx-vb.x)*k,y:my-(my-vb.y)*k,w:nw,h:vb.h*k})}
+function zoomTo(f,px,py){const r=wrap.getBoundingClientRect(),mx=vb.x+(px-r.left)/r.width*vb.w,my=vb.y+(py-r.top)/r.height*vb.h,nw=Math.min(Math.max(vb.w*f,8),2200),k=nw/vb.w;animVB({x:mx-(mx-vb.x)*k,y:my-(my-vb.y)*k,w:nw,h:vb.h*k})}
 $('#zin').onclick=()=>zoomTo(.55,...ctr());$('#zout').onclick=()=>zoomTo(1.8,...ctr());
 function clusterize(){const C=$('#clus');if(!C||!vb)return;const r=wrap.getBoundingClientRect();if(!r.width)return;const sx=r.width/vb.w,s=vb.w/r.width;
  pins.forEach(([g])=>g.classList.remove('inc'));const me=$('#me');if(me)me.setAttribute('transform',`translate(${me.dataset.x},${me.dataset.y}) scale(${s})`);
