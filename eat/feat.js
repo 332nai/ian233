@@ -14,11 +14,21 @@ function ready(){
   }
   var tg=document.getElementById('fmt'),w=document.getElementById('fmw');
   if(tg)tg.onclick=function(){w.classList.toggle('min');tg.textContent=w.classList.contains('min')?'展开地图':'收起地图';setTimeout(function(){M&&M.invalidateSize()},350)};
-  var vs=[].slice.call(document.querySelectorAll('.ve[data-n]'));
+  var vs=[].slice.call(document.querySelectorAll('.ve[data-n]')),HL=M?L.layerGroup().addTo(M):null,curp=null;
+  function clearGeo(){if(HL)HL.clearLayers();if(curp){curp.classList.remove('on');curp=null}}
+  function showGeo(el){var d;try{d=JSON.parse(el.dataset.geo)}catch(e){return}
+    if(curp===el)return;clearGeo();curp=el;el.classList.add('on');
+    if(cur){var o=document.getElementById('fp'+cur);o&&o.classList.remove('on');var ov=document.querySelector('.ve[data-n="'+cur+'"]');ov&&ov.classList.remove('on');cur=0}
+    var b=[];(d.line||[]).forEach(function(ln){L.polyline(ln,{color:'#FF48B0',weight:9,opacity:.85,lineCap:'butt'}).addTo(HL);ln.forEach(function(x){b.push(x)})});
+    (d.at||[]).forEach(function(a){L.marker([a[0],a[1]],{icon:L.divIcon({className:'',html:'<div class="fat">'+a[2]+'</div>',iconSize:[0,0]}),interactive:false}).addTo(HL);b.push([a[0],a[1]])});
+    if(!b.length||w.classList.contains('min'))return;var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(b.length===1)M[rm?'setView':'flyTo'](b[0],15,{duration:.8});else M[rm?'fitBounds':'flyToBounds'](b,{padding:[50,50],maxZoom:16,duration:.8})}
+  if(M&&'IntersectionObserver'in window){var gio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)showGeo(x.target)})},{rootMargin:'-45% 0px -45% 0px'});
+    [].forEach.call(document.querySelectorAll('.fp[data-geo]'),function(p){gio.observe(p)})}
   if(M&&'IntersectionObserver'in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var n=+x.target.dataset.n;if(n===cur)return;
       if(cur){var o=document.getElementById('fp'+cur);o&&o.classList.remove('on');var ov=document.querySelector('.ve[data-n="'+cur+'"]');ov&&ov.classList.remove('on')}
-      cur=n;var a=document.getElementById('fp'+n);a&&a.classList.add('on');x.target.classList.add('on');
+      clearGeo();cur=n;var a=document.getElementById('fp'+n);a&&a.classList.add('on');x.target.classList.add('on');
       var p=mk[n];if(p&&!w.classList.contains('min')){var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;M[rm?'setView':'flyTo']([p[1],p[2]],Math.min(Math.max(M.getZoom(),14),15),{duration:.8})}})},{rootMargin:'-45% 0px -45% 0px'});
     vs.forEach(function(v){io.observe(v)});
   }
