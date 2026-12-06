@@ -193,7 +193,7 @@ CH_KINDS = {'eat': ['出门吃', '在家吃'], 'drink': ['喝一杯'], 'play': [
 
 def in_kind(t, k):
     return t['kind'] == k
-FEATURED = ['december-2026', 'marrickville-history', 'weekend-day-trips', 'classic-day-trips', 'five-stars', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
+FEATURED = ['december-2026', 'concord-history', 'marrickville-history', 'weekend-day-trips', 'classic-day-trips', 'five-stars', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
 
 TCSS = CSS + """
 .th{border-radius:22px;padding:22px 20px 20px}.th .k{font-size:12.5px;font-weight:700;letter-spacing:.08em}
@@ -331,10 +331,11 @@ def feature_page(t, names, others):
         nm = nm.partition('｜')[0]
         return names.get(re.sub(r'\s+', '', re.split(r'[（(]', nm)[0]).lower())
     cand = [COORD[h] for b in t['body'] for it in b.get('items', []) for h in [hit_of(it['name'])] if h and COORD.get(h)]
-    local = t['slug'].startswith(('area-', 'marrickville-'))
+    local = t['slug'].startswith(('area-', 'marrickville-', 'concord-'))
     mid = [sorted(c[0] for c in cand)[len(cand) // 2], sorted(c[1] for c in cand)[len(cand) // 2]] if cand else None
     def near(c):
-        return not local or (abs(c[0] - mid[0]) < .03 and abs(c[1] - mid[1]) < .035)
+        w = .045 if t['slug'].startswith('concord-') else .03
+        return not local or (abs(c[0] - mid[0]) < w and abs(c[1] - mid[1]) < w + .005)
     pins, secs, cur, n, uid, toc = [], [], None, 0, 0, []
     def push(html):
         nonlocal cur
