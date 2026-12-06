@@ -193,7 +193,7 @@ CH_KINDS = {'eat': ['出门吃', '在家吃'], 'drink': ['喝一杯'], 'play': [
 
 def in_kind(t, k):
     return t['kind'] == k
-FEATURED = ['december-2026', 'five-stars', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
+FEATURED = ['december-2026', 'marrickville-history', 'weekend-day-trips', 'classic-day-trips', 'five-stars', 'christmas-ham', 'nye-fireworks', 'mango-desserts', 'view-restaurants', 'late-night', 'hardest-bookings', 'marrickville-beer', 'beach-brunch', 'area-concord']
 
 TCSS = CSS + """
 .th{border-radius:22px;padding:22px 20px 20px}.th .k{font-size:12.5px;font-weight:700;letter-spacing:.08em}
