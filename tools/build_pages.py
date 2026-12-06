@@ -299,7 +299,7 @@ FCSS = """
 .fmapw figcaption button{flex:none;border:1.5px solid #141414;padding:3px 10px;font:700 12.5px var(--sans);color:#141414}
 .fpin.on{background:var(--ye);color:#141414;transform:scale(1.35);border-color:#141414}
 .fat{position:relative;display:inline-block;background:#141414;color:#fff;font:700 12px/1.3 var(--sans);padding:4px 7px;white-space:nowrap;border:2px solid var(--ye);box-shadow:0 2px 6px rgba(0,0,0,.3);transform:translate(-50%,-100%)}.fat:after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ye)}
-.fp[data-geo]{position:relative}.fp[data-geo].on{box-shadow:-4px 0 0 var(--ye);padding-left:10px;margin-left:-14px}
+.fph{margin:26px -20px 6px;padding:0}.fph img{display:block;width:100%;height:auto;background:#e8e4dc}.fph figcaption{padding:8px 20px 0;font:400 13.5px/1.6 "Noto Serif SC",serif;color:#555}.fph figcaption span{display:block;font-size:11.5px;color:#999}.fp[data-geo]{position:relative}.fp[data-geo].on{box-shadow:-4px 0 0 var(--ye);padding-left:10px;margin-left:-14px}
 .ve.on{border-left-color:var(--pk)}
 .fchips{display:flex;gap:8px;margin:28px -18px 0;padding:0 18px;overflow-x:auto;scrollbar-width:none}.fchips::-webkit-scrollbar{display:none}
 .fchips button{flex:none;padding:7px 13px;border:1.5px solid #141414;background:#fff;font:700 13.5px var(--sans)}
@@ -349,6 +349,9 @@ def feature_page(t, names, others):
             if blk.get('at') or blk.get('line'):
                 geo = ' data-geo="%s"' % e(json.dumps({'at': blk.get('at') or [], 'line': blk.get('line') or []}, ensure_ascii=False, separators=(',', ':')))
             push('<p class="fp"%s>%s</p>' % (geo, e(blk['p'])))
+            continue
+        if blk.get('img'):
+            push('<figure class="fph"><img src="%s" alt="%s" loading="lazy" width="%d" height="%d"><figcaption>%s<span>%s</span></figcaption></figure>' % (e(blk['img']), e(blk['cap']), blk['w'], blk['h'], e(blk['cap']), e(blk['credit'])))
             continue
         if blk.get('quote'):
             push('<blockquote class="pq">%s</blockquote>' % e(blk['quote']))
